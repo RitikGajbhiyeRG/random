@@ -155,20 +155,13 @@ function FarmerCircleEmblem() {
   );
 }
 
-const SPLASH_KEY = 'akk_splash_seen';
-
 export function SplashScreen() {
   const { pathname } = useLocation();
   const isAdminRoute = pathname.startsWith('/admin');
 
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return false;
-    if (window.location.pathname.startsWith('/admin')) return false;
-    try {
-      return !sessionStorage.getItem(SPLASH_KEY);
-    } catch {
-      return true;
-    }
+    return !window.location.pathname.startsWith('/admin');
   });
 
   const rootRef = useRef(null);
@@ -177,11 +170,6 @@ export function SplashScreen() {
   const dismiss = () => {
     if (finishedRef.current) return;
     finishedRef.current = true;
-    try {
-      sessionStorage.setItem(SPLASH_KEY, '1');
-    } catch {
-      // ignore storage errors
-    }
     if (!rootRef.current || prefersReducedMotion()) {
       setVisible(false);
       return;
