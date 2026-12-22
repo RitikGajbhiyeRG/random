@@ -184,7 +184,7 @@ export function AdvisoryPage() {
       </div>
 
       {/* Block 1: Dosage Calculator */}
-      <section className="bg-white rounded-2xl border border-[#173F2A]/10 p-5 sm:p-7 shadow-card space-y-5">
+      <section className="bg-[#FAFBF6] rounded-2xl border border-[#173F2A]/15 p-5 sm:p-7 shadow-card space-y-5">
         <div className="flex items-center gap-4">
           <DosageIllustration />
           <div>
@@ -308,7 +308,7 @@ export function AdvisoryPage() {
       {/* Block 2: Soil Testing Booking */}
       <form
         onSubmit={handleSoilSubmit}
-        className="bg-white rounded-2xl border border-[#173F2A]/10 p-5 sm:p-7 shadow-card space-y-4"
+        className="bg-[#FDF9EE] rounded-2xl border border-[#D99B35]/20 p-5 sm:p-7 shadow-card space-y-4"
       >
         <div className="flex items-center gap-4">
           <SoilTestIllustration />

@@ -263,7 +263,7 @@ export function AccountPage() {
     );
 
     return (
-      <div className="bg-[#FCFCF8] lg:min-h-[calc(100dvh-75px)] flex items-center py-8 sm:py-10 lg:py-6">
+      <div className="bg-[#EAF1E6] lg:min-h-[calc(100dvh-75px)] flex items-center py-8 sm:py-10 lg:py-6">
         <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             {/* LEFT: Editorial Farm Photo Card */}
@@ -336,12 +336,12 @@ export function AccountPage() {
             </div>
 
             {/* RIGHT: Elevated Clean Tabbed Auth Form Card */}
-            <div className="md:col-span-7 bg-white rounded-3xl border border-[#173F2A]/10 shadow-card-hover p-5 sm:p-7 flex flex-col justify-center">
+            <div className="md:col-span-7 bg-[#FAFBF6] rounded-3xl border border-[#173F2A]/15 shadow-card-hover p-5 sm:p-7 flex flex-col justify-center">
               {/* 2-Tab Segmented Switcher (Login | Sign Up) */}
               <div
                 role="tablist"
                 aria-label="Account Access Options"
-                className="grid grid-cols-2 bg-[#F3F5F4] rounded-2xl p-1 gap-1 mb-5"
+                className="grid grid-cols-2 bg-[#DFE9DA] rounded-2xl p-1 gap-1 mb-5"
               >
                 {[
                   { id: 'login', label: language === 'mr' ? 'लॉगिन' : language === 'hi' ? 'लॉगिन' : 'Login', icon: LogIn },

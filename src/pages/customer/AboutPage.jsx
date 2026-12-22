@@ -157,7 +157,7 @@ export function AboutPage() {
   const progressPct = (activeIdx / (CHAPTERS.length - 1)) * 100;
 
   return (
-    <div className="bg-[#FCFCF8] pb-12 lg:pb-0 lg:min-h-[calc(100dvh-75px)] lg:flex lg:flex-col lg:justify-center">
+    <div className="bg-[#EAF1E6] pb-12 lg:pb-0 lg:min-h-[calc(100dvh-75px)] lg:flex lg:flex-col lg:justify-center">
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-7 lg:py-3 space-y-5 lg:space-y-4 xl:space-y-6">
         {/* Clean Light-Theme Editorial Header */}
         <header className="text-center max-w-4xl mx-auto space-y-1">
@@ -210,8 +210,8 @@ export function AboutPage() {
                       onClick={() => setActiveIdx(idx)}
                       className={`relative w-full text-left rounded-2xl px-4 py-2.5 transition-all border cursor-pointer ${
                         isActive
-                          ? 'bg-white border-[#173F2A]/20 shadow-card'
-                          : 'bg-transparent border-transparent hover:bg-[#F5F3E9]/80'
+                          ? 'bg-[#FAFBF6] border-[#173F2A]/20 shadow-card'
+                          : 'bg-transparent border-transparent hover:bg-[#DFE9DA]/80'
                       }`}
                     >
                       {/* Timeline Node Dot */}
@@ -222,7 +222,7 @@ export function AboutPage() {
                             ? 'bg-[#173F2A] border-[#D99B35] ring-4 ring-[#D99B35]/25 scale-110'
                             : isPast
                             ? 'bg-[#173F2A] border-[#173F2A]'
-                            : 'bg-[#FCFCF8] border-[#173F2A]/30'
+                            : 'bg-[#EAF1E6] border-[#173F2A]/30'
                         }`}
                       >
                         {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#FAE9C6]" />}

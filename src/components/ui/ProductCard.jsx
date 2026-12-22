@@ -146,8 +146,8 @@ export function ProductCard({ product, view = 'grid', showBuyNow = false }) {
   }
 
   return (
-    <div className="group h-full flex flex-col bg-white rounded-2xl border border-[#173F2A]/10 shadow-card hover:shadow-card-hover overflow-hidden transition-all duration-300 md:hover:-translate-y-1 active:scale-[0.99]">
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#F3F5F4]">
+    <div className="group h-full flex flex-col bg-[#FCFDF9] rounded-2xl border border-[#173F2A]/15 shadow-card hover:shadow-card-hover overflow-hidden transition-all duration-300 md:hover:-translate-y-1 active:scale-[0.99]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#E5ECE0]">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
           <ImageWithFallback
             src={product.images?.[0]}
@@ -189,8 +189,8 @@ export function ProductCard({ product, view = 'grid', showBuyNow = false }) {
           <span className="font-medium uppercase tracking-wide text-[#6B7D72] truncate">
             {product.brand}
           </span>
-          <span className="inline-flex items-center gap-0.5 text-[#D99B35] font-semibold shrink-0">
-            <Star className="w-3 h-3 fill-current" />
+          <span className="inline-flex items-center gap-0.5 bg-[#FCF3DC] text-[#926015] px-1.5 py-0.5 rounded-full font-semibold shrink-0">
+            <Star className="w-3 h-3 fill-current text-[#D99B35]" />
             {product.rating}
           </span>
         </div>
@@ -252,7 +252,7 @@ export function ProductCard({ product, view = 'grid', showBuyNow = false }) {
                     ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
                     : inCart
                     ? 'bg-[#D99B35] text-[#0B1F15] hover:bg-[#EBB95A]'
-                    : 'bg-[#EEF5F0] text-[#173F2A] hover:bg-[#D5E6DB] active:scale-[0.94]'
+                    : 'bg-[#E2EFE4] text-[#173F2A] hover:bg-[#CBE2CE] active:scale-[0.94]'
                 }`}
               >
                 {inCart ? <Check className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}
@@ -295,7 +295,7 @@ export function ProductCard({ product, view = 'grid', showBuyNow = false }) {
                   ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
                   : inCart
                   ? 'bg-[#173F2A] text-white hover:bg-[#1F5638]'
-                  : 'bg-[#EEF5F0] text-[#173F2A] hover:bg-[#173F2A] hover:text-white active:scale-[0.96]'
+                  : 'bg-[#E2EFE4] text-[#173F2A] hover:bg-[#173F2A] hover:text-white active:scale-[0.96]'
               }`}
             >
               {inCart ? <Check className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}

@@ -53,7 +53,7 @@ export function ContactPage() {
           <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
             <a
               href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-              className="bg-white rounded-2xl p-4 sm:p-5 border border-[#173F2A]/10 shadow-card flex items-start gap-3 hover:border-[#173F2A]/30 transition-colors"
+              className="bg-[#FDF8EB] rounded-2xl p-4 sm:p-5 border border-[#D99B35]/25 shadow-card flex items-start gap-3 hover:border-[#D99B35]/60 transition-colors"
             >
               <Phone className="w-5 h-5 text-[#D99B35] shrink-0 mt-0.5" />
               <div className="min-w-0">
@@ -69,7 +69,7 @@ export function ContactPage() {
               href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`}
               target="_blank"
               rel="noreferrer"
-              className="bg-white rounded-2xl p-4 sm:p-5 border border-[#173F2A]/10 shadow-card flex items-start gap-3 hover:border-emerald-400 transition-colors"
+              className="bg-[#ECF7F0] rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-card flex items-start gap-3 hover:border-emerald-400 transition-colors"
             >
               <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
               <div className="min-w-0">
@@ -81,7 +81,7 @@ export function ContactPage() {
             </a>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 border border-[#173F2A]/10 shadow-card flex items-start gap-3.5">
+          <div className="bg-[#FAFBF6] rounded-2xl p-5 border border-[#173F2A]/15 shadow-card flex items-start gap-3.5">
             <Mail className="w-5 h-5 text-[#D99B35] shrink-0 mt-0.5" />
             <div>
               <h3 className="text-sm font-bold text-[#173F2A]">
@@ -91,7 +91,7 @@ export function ContactPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 border border-[#173F2A]/10 shadow-card flex items-start gap-3.5">
+          <div className="bg-[#FAFBF6] rounded-2xl p-5 border border-[#173F2A]/15 shadow-card flex items-start gap-3.5">
             <MapPin className="w-5 h-5 text-[#D99B35] shrink-0 mt-0.5" />
             <div>
               <h3 className="text-sm font-bold text-[#173F2A]">
@@ -106,7 +106,7 @@ export function ContactPage() {
         <div className="lg:col-span-2">
           <form
             onSubmit={handleSubmit}
-            className="bg-white rounded-2xl p-6 sm:p-8 border border-[#173F2A]/10 shadow-card space-y-4"
+            className="bg-[#FAFBF6] rounded-2xl p-6 sm:p-8 border border-[#173F2A]/15 shadow-card space-y-4"
           >
             <h2 className="text-xl font-bold text-[#173F2A]">
               {language === 'mr' ? 'संदेश पाठवा' : language === 'hi' ? 'संदेश भेजें' : 'Send a Message'}

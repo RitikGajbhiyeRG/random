@@ -261,7 +261,7 @@ export function AdminLayout() {
   return (
     <div
       className={`min-h-screen flex pb-16 lg:pb-0 transition-colors ${
-        darkMode ? 'bg-[#0F1E16] text-[#E6EEE8]' : 'bg-[#F5F3E9]/60 text-[#25332B]'
+        darkMode ? 'bg-[#0F1E16] text-[#E6EEE8]' : 'bg-[#E9EFE5] text-[#25332B]'
       }`}
     >
       {/* Desktop Sidebar */}
@@ -285,7 +285,7 @@ export function AdminLayout() {
           className={`sticky top-0 z-30 backdrop-blur-md border-b px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 ${
             darkMode
               ? 'bg-[#13261C]/95 border-white/10'
-              : 'bg-[#FCFCF8]/95 border-[#173F2A]/10'
+              : 'bg-[#F3F7EF]/95 border-[#173F2A]/15'
           }`}
         >
           <div className="flex items-center gap-2.5 min-w-0">

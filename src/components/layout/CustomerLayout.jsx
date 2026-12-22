@@ -162,7 +162,7 @@ export function CustomerLayout() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FCFCF8] text-[#25332B] pb-[calc(68px+env(safe-area-inset-bottom))] md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#EAF1E6] text-[#25332B] pb-[calc(68px+env(safe-area-inset-bottom))] md:pb-0">
       {/* Optional Admin-Controlled Notice Banner */}
       {settings.noticeEnabled && settings.noticeBanner && (
         <div className="bg-[#173F2A] text-[#FAE9C6] text-[11px] sm:text-xs font-semibold text-center px-4 py-1.5">
@@ -171,7 +171,7 @@ export function CustomerLayout() {
       )}
 
       {/* Main Sticky Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#173F2A]/5">
+      <header className="sticky top-0 z-40 bg-[#F4F8F0]/95 backdrop-blur-md border-b border-[#173F2A]/15 shadow-sm">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="h-[72px] flex items-center justify-between gap-4">
             {/* Left Group: Logo + Navigation Menu */}
@@ -192,7 +192,7 @@ export function CustomerLayout() {
               {/* Left-Aligned Pill Navigation (Desktop) */}
               <nav
                 aria-label="Primary Navigation"
-                className="hidden lg:flex items-center h-10 bg-[#F3F5F4] border border-[#173F2A]/10 rounded-full p-1 gap-0.5 shrink-0"
+                className="hidden lg:flex items-center h-10 bg-[#DFE9DA] border border-[#173F2A]/15 rounded-full p-1 gap-0.5 shrink-0"
               >
                 {navItems.map((item) => (
                   <NavLink
@@ -201,8 +201,8 @@ export function CustomerLayout() {
                     end={item.to === '/'}
                     className={({ isActive }) =>
                       `h-8 inline-flex items-center px-3 xl:px-3.5 2xl:px-4 rounded-full text-[13px] leading-none whitespace-nowrap transition-all ${isActive
-                        ? 'bg-white text-[#173F2A] font-semibold shadow-sm'
-                        : 'text-[#4A5B51] hover:text-[#173F2A] font-medium'
+                        ? 'bg-[#173F2A] text-[#FAE9C6] font-semibold shadow-sm'
+                        : 'text-[#2E4337] hover:text-[#173F2A] hover:bg-white/60 font-medium'
                       }`
                     }
                   >
@@ -228,7 +228,7 @@ export function CustomerLayout() {
                 <button
                   type="button"
                   onClick={() => setLangMenuOpen((v) => !v)}
-                  className="h-10 px-2.5 rounded-full border border-[#173F2A]/15 bg-white hover:bg-[#F3F5F4] text-[#173F2A] inline-flex items-center gap-1 text-xs font-semibold transition-colors"
+                  className="h-10 px-2.5 rounded-full border border-[#173F2A]/15 bg-[#FAFBF6] hover:bg-[#DFE9DA] text-[#173F2A] inline-flex items-center gap-1 text-xs font-semibold transition-colors"
                   aria-label="Select Language"
                   aria-expanded={langMenuOpen}
                 >
@@ -772,7 +772,7 @@ export function CustomerLayout() {
       {/* Sticky Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FCFCF8]/95 backdrop-blur-md border-t border-[#173F2A]/10 pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F3F7EF]/95 backdrop-blur-md border-t border-[#173F2A]/15 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_18px_-8px_rgba(23,63,42,0.16)]"
       >
         <div className="grid grid-cols-5 h-[68px]">
           {mobileTabs.map((tab) => {

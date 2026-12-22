@@ -160,9 +160,9 @@ export function HomePage() {
   const shelfProducts = activeShelf === 'featured' ? featuredProducts : bestSellers;
 
   return (
-    <div ref={pageRef} className="space-y-12 sm:space-y-16 lg:space-y-20 pb-8">
+    <div ref={pageRef} className="pb-10">
       {/* Hero Section — Contained Full-Background Banner Aligned with Page Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 sm:pb-12">
         <div
           ref={heroRef}
           className="relative w-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] flex items-center rounded-2xl sm:rounded-3xl bg-[#091D13] overflow-hidden shadow-card"
@@ -264,7 +264,7 @@ export function HomePage() {
       </section>
 
       {/* Product Categories — Compact infinite slider */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-14 overflow-x-clip">
         <div data-reveal="" className="mb-5 sm:mb-7">
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#173F2A]">
             {t('shopByCategory')}
@@ -284,9 +284,9 @@ export function HomePage() {
                 to={`/category/${cat.slug}`}
                 aria-hidden={isClone ? 'true' : undefined}
                 tabIndex={isClone ? -1 : undefined}
-                className={`group flex flex-col rounded-xl sm:rounded-2xl bg-white p-2 sm:p-2.5 border border-[#173F2A]/10 shadow-card hover:shadow-card-hover transition-all duration-300 active:scale-[0.98] ${extraClass}`}
+                className={`group flex flex-col rounded-xl sm:rounded-2xl bg-[#FAFBF6] p-2 sm:p-2.5 border border-[#173F2A]/15 shadow-card hover:shadow-card-hover transition-all duration-300 active:scale-[0.98] ${extraClass}`}
               >
-                <div className="relative rounded-lg sm:rounded-xl overflow-hidden aspect-[16/10] bg-[#F5F3E9]">
+                <div className="relative rounded-lg sm:rounded-xl overflow-hidden aspect-[16/10] bg-[#E5ECE0]">
                   <ImageWithFallback
                     src={imgSrc}
                     alt={getLocalized(cat.name)}
@@ -315,13 +315,13 @@ export function HomePage() {
               <div
                 className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-12"
                 style={{
-                  background: 'linear-gradient(90deg, #FCFCF8 0%, rgba(252,252,248,0) 100%)',
+                  background: 'linear-gradient(90deg, #EAF1E6 0%, rgba(234,241,230,0) 100%)',
                 }}
               />
               <div
                 className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-12"
                 style={{
-                  background: 'linear-gradient(270deg, #FCFCF8 0%, rgba(252,252,248,0) 100%)',
+                  background: 'linear-gradient(270deg, #EAF1E6 0%, rgba(234,241,230,0) 100%)',
                 }}
               />
               <div className="category-marquee-track">
@@ -339,8 +339,9 @@ export function HomePage() {
         })()}
       </section>
 
-      {/* Unified Product Showcase — Featured & Best Sellers tabs */}
-      <section ref={shelfGridRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Unified Product Showcase — Featured & Best Sellers tabs (Warm Harvest-Cream Band) */}
+      <section ref={shelfGridRef} className="bg-[#F4EDE0] border-y border-[#D99B35]/20 py-12 sm:py-14 lg:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div data-reveal="" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-[#D99B35]">
@@ -364,7 +365,7 @@ export function HomePage() {
           <div
             role="tablist"
             aria-label="Product showcase"
-            className="inline-flex self-start sm:self-auto items-center bg-[#F3F5F4] border border-[#173F2A]/10 rounded-full p-1 gap-0.5"
+            className="inline-flex self-start sm:self-auto items-center bg-[#E7DCC6] border border-[#D99B35]/25 rounded-full p-1 gap-0.5"
           >
             {[
               {
@@ -412,16 +413,18 @@ export function HomePage() {
         <div className="mt-8 text-center">
           <Link
             to="/products"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#173F2A]/20 bg-white hover:bg-[#173F2A] text-[#173F2A] hover:text-white text-sm font-semibold shadow-card transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#173F2A]/20 bg-[#FCFDF9] hover:bg-[#173F2A] text-[#173F2A] hover:text-white text-sm font-semibold shadow-card transition-colors"
           >
             {t('viewAll')} {t('navProducts')}
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+        </div>
       </section>
 
-      {/* Why Choose Our Krushi Kendra — Compact 2x2 grid on mobile */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Why Choose Our Krushi Kendra — Soft Sage-Mint Band + Pastel Cards */}
+      <section className="bg-[#DAE8D4]/75 border-b border-[#173F2A]/10 py-12 sm:py-14 lg:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div data-reveal="" className="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
           <h2 className="text-xl sm:text-3xl font-extrabold text-[#173F2A] leading-snug">
             {t('whyChooseTitle')}
@@ -431,6 +434,8 @@ export function HomePage() {
           {[
             {
               icon: ShieldCheck,
+              cardCls: 'bg-[#F3F9F2] border-[#173F2A]/15',
+              iconCls: 'bg-[#D6EBD8] text-[#173F2A]',
               title: language === 'mr' ? '१००% अस्सल उत्पादने' : language === 'hi' ? '100% असली उत्पाद' : '100% Authentic',
               desc:
                 language === 'mr'
@@ -441,6 +446,8 @@ export function HomePage() {
             },
             {
               icon: Sprout,
+              cardCls: 'bg-[#FDF6E6] border-[#D99B35]/25',
+              iconCls: 'bg-[#F7E6BC] text-[#926015]',
               title: language === 'mr' ? 'तज्ज्ञ कृषी सल्ला' : language === 'hi' ? 'विशेषज्ञ कृषि सलाह' : 'Expert Advice',
               desc:
                 language === 'mr'
@@ -451,6 +458,8 @@ export function HomePage() {
             },
             {
               icon: Truck,
+              cardCls: 'bg-[#EDF7F6] border-[#2E754D]/20',
+              iconCls: 'bg-[#D2EAE6] text-[#1B5E54]',
               title: language === 'mr' ? 'जलद घरपोच डिलिव्हरी' : language === 'hi' ? 'तेज़ डिलीवरी' : 'Fast Delivery',
               desc:
                 language === 'mr'
@@ -461,6 +470,8 @@ export function HomePage() {
             },
             {
               icon: Award,
+              cardCls: 'bg-[#F4F9EA] border-[#4F966D]/20',
+              iconCls: 'bg-[#E1EECB] text-[#3B6221]',
               title: language === 'mr' ? 'योग्य व पारदर्शक दर' : language === 'hi' ? 'उचित व पारदर्शी दरें' : 'Fair Pricing',
               desc:
                 language === 'mr'
@@ -475,9 +486,9 @@ export function HomePage() {
               <div
                 key={item.title}
                 data-stagger-item=""
-                className="bg-white rounded-2xl p-3.5 sm:p-5 border border-[#173F2A]/10 shadow-card hover:shadow-card-hover transition-all duration-300 md:hover:-translate-y-1"
+                className={`rounded-2xl p-3.5 sm:p-5 border shadow-card hover:shadow-card-hover transition-all duration-300 md:hover:-translate-y-1 ${item.cardCls}`}
               >
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EEF5F0] text-[#173F2A] flex items-center justify-center mb-2.5 sm:mb-3.5">
+                <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center mb-2.5 sm:mb-3.5 ${item.iconCls}`}>
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <h3 className="text-[13px] sm:text-base font-bold text-[#173F2A] leading-snug">
@@ -490,10 +501,11 @@ export function HomePage() {
             );
           })}
         </div>
+        </div>
       </section>
 
       {/* Customer Testimonials — Split Editorial on Desktop + Staggered Speech Bubbles */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* Left Editorial Summary (Desktop anchor eliminates empty whitespace) */}
           <div data-reveal="" className="lg:col-span-4 space-y-3 lg:space-y-4 text-center lg:text-left">
@@ -506,7 +518,7 @@ export function HomePage() {
             <p className="hidden lg:block text-sm text-[#4A5B51] leading-relaxed max-w-sm">
               Real feedback from onion, grape, cotton, and tomato growers across Nashik, Pune & Ahilyanagar.
             </p>
-            <div className="hidden lg:inline-flex items-center gap-3 rounded-2xl bg-white border border-[#173F2A]/10 shadow-card px-4 py-3 mt-2">
+            <div className="hidden lg:inline-flex items-center gap-3 rounded-2xl bg-[#FCF7EB] border border-[#D99B35]/25 shadow-card px-4 py-3 mt-2">
               <div className="flex text-[#D99B35]">
                 {[...Array(5)].map((_, idx) => (
                   <Star key={idx} className="w-4 h-4 fill-current" />
@@ -522,7 +534,7 @@ export function HomePage() {
           {/* Right Conversation Frame (Exact beloved mobile bubbles, tighter width on desktop) */}
           <div
             data-stagger=""
-            className="lg:col-span-8 rounded-3xl bg-[#F5F3E9] border border-[#173F2A]/10 shadow-card p-5 sm:p-7 flex flex-col gap-4 sm:gap-5"
+            className="lg:col-span-8 rounded-3xl bg-[#F4EDE0] border border-[#D99B35]/20 shadow-card p-5 sm:p-7 flex flex-col gap-4 sm:gap-5"
           >
             {TESTIMONIALS.map((item, index) => {
               const isRight = index % 2 === 1;

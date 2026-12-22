@@ -53,7 +53,7 @@ export function ProductsPage() {
     selectedCategory !== 'all' || maxPrice < 4000 || inStockOnly || wishlistOnly || query.trim() !== '';
 
   const filterPanel = (
-    <div className="bg-white rounded-2xl border border-[#173F2A]/10 p-4 sm:p-5 space-y-5 shadow-card">
+    <div className="bg-[#FAFBF6] rounded-2xl border border-[#173F2A]/15 p-4 sm:p-5 space-y-5 shadow-card">
       <div className="flex items-center justify-between pb-3 border-b border-[#173F2A]/10">
         <h3 className="text-sm font-extrabold text-[#173F2A] flex items-center gap-2">
           <SlidersHorizontal className="w-4 h-4 text-[#D99B35]" />
@@ -221,7 +221,7 @@ export function ProductsPage() {
           </div>
 
           {/* Search with suggestions placed right above the Filters block */}
-          <div className="bg-white rounded-2xl border border-[#173F2A]/10 p-3 shadow-card">
+          <div className="bg-[#FAFBF6] rounded-2xl border border-[#173F2A]/15 p-3 shadow-card">
             <SmartSearchBar
               variant="sidebar"
               value={query}
