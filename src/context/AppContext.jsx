@@ -634,6 +634,7 @@ export function AppProvider({ children }) {
         name: profile.name.trim(),
         mobile: profile.mobile.trim(),
         email: (profile.email || '').trim(),
+        accountType: profile.accountType || 'farmer',
       });
       showToast(`Welcome, ${profile.name.trim()}!`, 'success');
     },
