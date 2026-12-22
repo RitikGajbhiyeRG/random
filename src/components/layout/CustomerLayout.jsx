@@ -408,7 +408,7 @@ export function CustomerLayout() {
                 className="inline-flex items-center gap-1.5 font-semibold"
               >
                 <Phone className="w-3.5 h-3.5 text-[#D99B35]" />
-                {settings.phone}
+                <span>Pravin Nanhore • {settings.phone}</span>
               </a>
               <span className="text-[#173F2A]/20">•</span>
               <a
@@ -631,7 +631,7 @@ export function CustomerLayout() {
                     className="flex items-center gap-2.5 hover:text-[#FAE9C6] transition-colors"
                   >
                     <Phone className="w-4 h-4 text-[#D99B35] shrink-0" />
-                    <span>{settings.phone}</span>
+                    <span>Pravin Nanhore • {settings.phone}</span>
                   </a>
                   <a
                     href={`mailto:${settings.email}`}

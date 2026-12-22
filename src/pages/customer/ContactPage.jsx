@@ -35,7 +35,8 @@ export function ContactPage() {
               <Phone className="w-5 h-5 text-[#D99B35] shrink-0 mt-0.5" />
               <div className="min-w-0">
                 <h3 className="text-xs sm:text-sm font-bold text-[#173F2A]">Call Us</h3>
-                <p className="text-xs sm:text-sm text-[#4A5B51] mt-0.5 break-all">{settings.phone}</p>
+                <p className="text-xs font-semibold text-[#25332B] mt-0.5">Pravin Nanhore</p>
+                <p className="text-xs sm:text-sm text-[#4A5B51] break-all">{settings.phone}</p>
               </div>
             </a>
 
@@ -48,7 +49,8 @@ export function ContactPage() {
               <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
               <div className="min-w-0">
                 <h3 className="text-xs sm:text-sm font-bold text-[#173F2A]">WhatsApp</h3>
-                <p className="text-xs sm:text-sm text-[#4A5B51] mt-0.5 break-all">{settings.whatsapp}</p>
+                <p className="text-xs font-semibold text-[#25332B] mt-0.5">Pravin Nanhore</p>
+                <p className="text-xs sm:text-sm text-[#4A5B51] break-all">{settings.whatsapp}</p>
                 <p className="text-[11px] text-[#6B7D72] mt-1 hidden sm:block">Send leaf/pest photos for quick diagnosis</p>
               </div>
             </a>

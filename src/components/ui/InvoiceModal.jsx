@@ -24,7 +24,7 @@ export function InvoiceModal({ order, onClose }) {
               <h3 className="text-base font-extrabold text-[#173F2A]">{settings.shopName}</h3>
               <p className="text-xs text-[#4A5B51] max-w-xs">{settings.address}</p>
               <p className="text-xs text-[#6B7D72] mt-0.5">
-                Ph: {settings.phone} • Demo GSTIN: 27AABCA1234F1Z5
+                Ph: Pravin Nanhore ({settings.phone}) • Demo GSTIN: 27AABCA1234F1Z5
               </p>
             </div>
           </div>

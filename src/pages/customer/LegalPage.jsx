@@ -35,7 +35,7 @@ export function LegalPage({ type }) {
             <section>
               <h2 className="text-base font-bold text-[#173F2A] mb-1.5">3. Contact for Privacy Queries</h2>
               <p>
-                For any questions regarding your data, reach us at {settings.email} or call {settings.phone}.
+                For any questions regarding your data, reach us at {settings.email} or call Pravin Nanhore ({settings.phone}).
               </p>
             </section>
           </div>

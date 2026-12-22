@@ -577,7 +577,7 @@ export function HomePage() {
               </p>
               <p className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-[#D99B35] shrink-0" />
-                <span>{settings.phone}</span>
+                <span>Pravin Nanhore • {settings.phone}</span>
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
