@@ -16,7 +16,6 @@ export function ProductsPage() {
   const [maxPrice, setMaxPrice] = useState(4000);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [wishlistOnly, setWishlistOnly] = useState(searchParams.get('wishlist') === '1');
-  const [sortBy, setSortBy] = useState('popular');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
@@ -50,13 +49,8 @@ export function ProductsPage() {
         }
         return true;
       })
-      .sort((a, b) => {
-        if (sortBy === 'price-low') return a.price - b.price;
-        if (sortBy === 'price-high') return b.price - a.price;
-        if (sortBy === 'newest') return new Date(b.createdAt) - new Date(a.createdAt);
-        return (b.reviewsCount || 0) - (a.reviewsCount || 0);
-      });
-  }, [products, wishlist, wishlistOnly, selectedCategory, maxPrice, inStockOnly, query, sortBy]);
+      .sort((a, b) => (b.reviewsCount || 0) - (a.reviewsCount || 0));
+  }, [products, wishlist, wishlistOnly, selectedCategory, maxPrice, inStockOnly, query]);
 
   const clearAll = () => {
     setQuery('');
@@ -225,7 +219,7 @@ export function ProductsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
-        {/* Sticky Desktop Left Block (Heading + Search/Sort + Filters) */}
+        {/* Sticky Desktop Left Block (Heading + Search + Filters) */}
         <aside className="hidden lg:block lg:sticky lg:top-[92px] lg:self-start lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto scrollbar-thin space-y-4 pr-1">
           <div>
             <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#173F2A]">
@@ -236,8 +230,8 @@ export function ProductsPage() {
             </p>
           </div>
 
-          {/* Search & Sort placed right above the Filters block */}
-          <div className="bg-white rounded-2xl border border-[#173F2A]/10 p-3 space-y-2.5 shadow-card">
+          {/* Search placed right above the Filters block */}
+          <div className="bg-white rounded-2xl border border-[#173F2A]/10 p-3 shadow-card">
             <div className="relative">
               <Search className="w-4 h-4 text-[#6B7D72] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
@@ -258,16 +252,6 @@ export function ProductsPage() {
                 </button>
               )}
             </div>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#173F2A]/15 bg-[#FCFCF8] text-sm font-semibold text-[#25332B] focus:outline-none"
-            >
-              <option value="popular">{t('sortPopular')}</option>
-              <option value="newest">{t('sortNewest')}</option>
-              <option value="price-low">{t('sortPriceLow')}</option>
-              <option value="price-high">{t('sortPriceHigh')}</option>
-            </select>
           </div>
 
           {filterPanel}
@@ -275,27 +259,16 @@ export function ProductsPage() {
 
         {/* Main Listing */}
         <div className="lg:col-span-3 space-y-6">
-          {/* Mobile / Tablet Filter + Sort Bar */}
-          <div className="lg:hidden bg-white rounded-2xl border border-[#173F2A]/10 p-2.5 flex items-center justify-between gap-2.5 shadow-card">
+          {/* Mobile / Tablet Filter Button */}
+          <div className="lg:hidden flex items-center justify-between gap-2.5">
             <button
               type="button"
               onClick={() => setMobileFiltersOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#173F2A]/15 bg-[#F5F3E9]/60 text-xs font-bold text-[#173F2A]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#173F2A]/15 bg-white text-xs font-bold text-[#173F2A] shadow-card"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               {t('filters')}
             </button>
-
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="px-3 py-2 rounded-full border border-[#173F2A]/15 bg-[#FCFCF8] text-xs font-semibold text-[#25332B] focus:outline-none"
-            >
-              <option value="popular">{t('sortPopular')}</option>
-              <option value="newest">{t('sortNewest')}</option>
-              <option value="price-low">{t('sortPriceLow')}</option>
-              <option value="price-high">{t('sortPriceHigh')}</option>
-            </select>
           </div>
 
           {mobileFiltersOpen && (
