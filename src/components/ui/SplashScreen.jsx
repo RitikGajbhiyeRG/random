@@ -37,7 +37,7 @@ export function SplashScreen() {
     gsap.to(rootRef.current, {
       opacity: 0,
       scale: 1.02,
-      duration: 0.42,
+      duration: 0.48,
       ease: 'power2.inOut',
       onComplete: () => setVisible(false),
     });
@@ -106,15 +106,15 @@ export function SplashScreen() {
           { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out' },
           0.56
         )
-        // Sleek loading hairline fills across
+        // Sleek loading hairline fills steadily across ~2.1s
         .fromTo(
           '[data-splash="bar"]',
           { scaleX: 0 },
-          { scaleX: 1, duration: 1.05, ease: 'power2.inOut' },
+          { scaleX: 1, duration: 2.1, ease: 'power1.inOut' },
           0.35
         )
-        // Brief poised hold before smooth curtain fade-out
-        .to({}, { duration: 0.25 });
+        // Brief poised hold before smooth curtain fade-out (~2.8s total before exit)
+        .to({}, { duration: 0.35 });
     }, rootRef);
 
     return () => {
