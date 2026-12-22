@@ -197,7 +197,7 @@ export function KrushiChatbot({ hasMobileStickyAction = false }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.18 }}
-            className={`fixed ${panelBottom} md:bottom-20 right-3 md:right-5 z-50 w-[calc(100vw-24px)] sm:w-96 max-h-[68vh] bg-[#FCFCF8] rounded-2xl shadow-2xl border border-[#173F2A]/20 flex flex-col overflow-hidden`}
+            className={`fixed ${panelBottom} md:bottom-20 right-3 md:right-5 z-50 w-[calc(100vw-24px)] sm:w-96 max-h-[68vh] bg-[#EEF6F0] rounded-2xl shadow-2xl border border-[#173F2A]/20 flex flex-col overflow-hidden`}
           >
             {/* Header */}
             <div className="bg-[#173F2A] text-white px-4 py-3 flex items-center justify-between shrink-0">
@@ -230,7 +230,7 @@ export function KrushiChatbot({ hasMobileStickyAction = false }) {
             {/* Messages Area */}
             <div
               ref={scrollRef}
-              className="flex-1 overflow-y-auto scrollbar-thin px-4 pt-4 pb-12 space-y-3 bg-[#F5F3E9]/50"
+              className="flex-1 overflow-y-auto scrollbar-thin px-4 pt-4 pb-12 space-y-3 bg-[#E5F2E9]"
             >
               {messages.map((msg) => (
                 <div
@@ -310,7 +310,7 @@ export function KrushiChatbot({ hasMobileStickyAction = false }) {
             </div>
 
             {/* Bottom Console Wrapper with WhatsApp Logo Floating Above Top-Right Corner */}
-            <div className="relative shrink-0 bg-white border-t border-[#173F2A]/10">
+            <div className="relative shrink-0 bg-[#F2F8F4] border-t border-[#173F2A]/10">
               <a
                 href={waUrl}
                 target="_blank"
@@ -331,7 +331,7 @@ export function KrushiChatbot({ hasMobileStickyAction = false }) {
                     key={q}
                     type="button"
                     onClick={() => sendMessage(q)}
-                    className="shrink-0 px-2.5 py-1 rounded-full bg-[#F5F3E9] hover:bg-[#EAE5D3] text-[11px] font-semibold text-[#173F2A]"
+                    className="shrink-0 px-2.5 py-1 rounded-full bg-white hover:bg-[#DCECE1] border border-[#173F2A]/10 text-[11px] font-semibold text-[#173F2A]"
                   >
                     {q}
                   </button>
@@ -351,7 +351,7 @@ export function KrushiChatbot({ hasMobileStickyAction = false }) {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask Krushi AI about crops, seeds..."
-                  className="flex-1 px-3 py-2 rounded-xl bg-[#F5F3E9]/80 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
+                  className="flex-1 px-3 py-2 rounded-xl bg-white border border-[#173F2A]/15 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
                 />
                 <button
                   type="submit"
