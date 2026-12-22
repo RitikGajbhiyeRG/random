@@ -389,34 +389,34 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Why Choose Our Krushi Kendra */}
+      {/* Why Choose Our Krushi Kendra — Compact 2x2 grid on mobile */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div data-reveal="" className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#173F2A]">
+        <div data-reveal="" className="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
+          <h2 className="text-xl sm:text-3xl font-extrabold text-[#173F2A] leading-snug">
             {t('whyChooseTitle')}
           </h2>
         </div>
-        <div data-stagger="" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div data-stagger="" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
           {[
             {
               icon: ShieldCheck,
-              title: '100% Authentic Inputs',
-              desc: 'Direct sourcing from authorized company depots with verifiable batch & expiry dates.',
+              title: '100% Authentic',
+              desc: 'Authorized depots with verified batch & expiry dates.',
             },
             {
               icon: Sprout,
-              title: 'Qualified Agronomy Advice',
-              desc: 'Dosage, tank-mix compatibility, and crop stage guidance from B.Sc. Agri specialists.',
+              title: 'Expert Advice',
+              desc: 'Dosage & crop stage guidance from B.Sc. Agri team.',
             },
             {
               icon: Truck,
-              title: 'Reliable Rural Delivery',
-              desc: 'Scheduled village & farm-gate dispatch plus convenient store counter pickup.',
+              title: 'Fast Delivery',
+              desc: 'Village & farm-gate dispatch plus counter pickup.',
             },
             {
               icon: Award,
-              title: 'Fair Farmer Pricing',
-              desc: 'Transparent discounts below MRP and seasonal combo savings with proper GST billing.',
+              title: 'Fair Pricing',
+              desc: 'Below-MRP discounts with proper GST billing.',
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -424,13 +424,17 @@ export function HomePage() {
               <div
                 key={item.title}
                 data-stagger-item=""
-                className="bg-white rounded-2xl p-6 border border-[#173F2A]/10 shadow-card hover:shadow-card-hover transition-all duration-300 md:hover:-translate-y-1"
+                className="bg-white rounded-2xl p-3.5 sm:p-5 border border-[#173F2A]/10 shadow-card hover:shadow-card-hover transition-all duration-300 md:hover:-translate-y-1"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#EEF5F0] text-[#173F2A] flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5" />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EEF5F0] text-[#173F2A] flex items-center justify-center mb-2.5 sm:mb-3.5">
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <h3 className="text-base font-bold text-[#173F2A]">{item.title}</h3>
-                <p className="text-sm text-[#4A5B51] mt-2 leading-relaxed">{item.desc}</p>
+                <h3 className="text-[13px] sm:text-base font-bold text-[#173F2A] leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-[11px] sm:text-[13px] text-[#4A5B51] mt-1 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
+                  {item.desc}
+                </p>
               </div>
             );
           })}
