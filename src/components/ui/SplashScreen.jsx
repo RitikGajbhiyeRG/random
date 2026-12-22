@@ -1,159 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { gsap, prefersReducedMotion } from '../../utils/gsap';
-
-function FarmerCircleEmblem() {
-  return (
-    <svg
-      viewBox="0 0 180 156"
-      className="w-36 h-32 sm:w-44 sm:h-36 md:w-48 md:h-40 mx-auto block"
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id="emblemHalo" cx="50%" cy="52%" r="48%">
-          <stop offset="0%" stopColor="#FDF6E7" />
-          <stop offset="70%" stopColor="#EEF5F0" />
-          <stop offset="100%" stopColor="#FCFCF8" stopOpacity="0" />
-        </radialGradient>
-        <clipPath id="farmerCircleClip">
-          <circle cx="90" cy="82" r="49" />
-        </clipPath>
-      </defs>
-
-      {/* Soft ambient circular glow */}
-      <circle cx="90" cy="82" r="62" fill="url(#emblemHalo)" />
-
-      {/* Left Lush Leafy Branch */}
-      <g data-splash="leaf-left" style={{ transformOrigin: '54px 104px' }}>
-        <path
-          d="M58 118 Q26 88 26 42"
-          fill="none"
-          stroke="#173F2A"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <path d="M26 42 Q12 36 16 24 Q30 28 26 42 Z" fill="#1E6B3A" />
-        <path d="M30 58 Q10 56 12 44 Q28 44 30 58 Z" fill="#2E8A4A" />
-        <path d="M32 54 Q44 38 40 26 Q28 36 32 54 Z" fill="#3B9B54" />
-        <path d="M38 78 Q18 78 20 66 Q34 65 38 78 Z" fill="#267A42" />
-        <path d="M40 76 Q54 64 52 52 Q38 58 40 76 Z" fill="#4BA85C" />
-        <path d="M48 98 Q30 98 32 86 Q45 86 48 98 Z" fill="#1E6B3A" />
-      </g>
-
-      {/* Right Lush Leafy Branch */}
-      <g data-splash="leaf-right" style={{ transformOrigin: '126px 104px' }}>
-        <path
-          d="M122 118 Q154 88 154 42"
-          fill="none"
-          stroke="#173F2A"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <path d="M154 42 Q168 36 164 24 Q150 28 154 42 Z" fill="#1E6B3A" />
-        <path d="M150 58 Q170 56 168 44 Q152 44 150 58 Z" fill="#2E8A4A" />
-        <path d="M148 54 Q136 38 140 26 Q152 36 148 54 Z" fill="#3B9B54" />
-        <path d="M142 78 Q162 78 160 66 Q146 65 142 78 Z" fill="#267A42" />
-        <path d="M140 76 Q126 64 128 52 Q142 58 140 76 Z" fill="#4BA85C" />
-        <path d="M132 98 Q150 98 148 86 Q135 86 132 98 Z" fill="#1E6B3A" />
-      </g>
-
-      {/* Circular Frame Ring */}
-      <circle cx="90" cy="82" r="51" fill="#FCFCF8" stroke="#173F2A" strokeWidth="2.8" />
-      <circle cx="90" cy="82" r="49" fill="#F4F9F2" />
-
-      {/* Clipped Friendly Farmer Portrait inside Circle */}
-      <g clipPath="url(#farmerCircleClip)">
-        {/* Subtle sunlit backdrop inside circle */}
-        <circle cx="90" cy="70" r="32" fill="#FDF3D7" opacity="0.85" />
-
-        {/* White Kurta Shoulders & Torso */}
-        <path
-          d="M46 134 C48 106 65 94 90 94 C115 94 132 106 134 134 Z"
-          fill="#FFFFFF"
-          stroke="#173F2A"
-          strokeWidth="2.2"
-        />
-
-        {/* Forest-Green Farmer Apron / Overalls */}
-        <path
-          d="M66 96 L72 96 L74 114 L106 114 L108 96 L114 96 L118 134 L62 134 Z"
-          fill="#267A42"
-          stroke="#173F2A"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <rect x="74" y="109" width="32" height="26" rx="4" fill="#1E6B3A" stroke="#173F2A" strokeWidth="1.8" />
-        {/* Brass buttons */}
-        <circle cx="77" cy="113" r="2.2" fill="#EBB95A" />
-        <circle cx="103" cy="113" r="2.2" fill="#EBB95A" />
-        {/* Warm golden harvest pocket / wheat accent */}
-        <path
-          d="M84 126 Q90 116 96 126"
-          fill="none"
-          stroke="#EBB95A"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-
-        {/* Neck */}
-        <rect x="82" y="84" width="16" height="15" rx="6" fill="#E2AC7F" stroke="#173F2A" strokeWidth="1.8" />
-
-        {/* Ears */}
-        <circle cx="67" cy="69" r="5" fill="#E2AC7F" stroke="#173F2A" strokeWidth="1.8" />
-        <circle cx="113" cy="69" r="5" fill="#E2AC7F" stroke="#173F2A" strokeWidth="1.8" />
-
-        {/* Friendly Face */}
-        <ellipse cx="90" cy="69" rx="22" ry="23" fill="#EDBB8F" stroke="#173F2A" strokeWidth="2.2" />
-
-        {/* Eyes & Eyebrows */}
-        <path d="M77 62 Q82 59 86 62" fill="none" stroke="#3D2616" strokeWidth="2" strokeLinecap="round" />
-        <path d="M94 62 Q98 59 103 62" fill="none" stroke="#3D2616" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="82" cy="67" r="2.4" fill="#2B1B10" />
-        <circle cx="98" cy="67" r="2.4" fill="#2B1B10" />
-        {/* Warm rosy cheeks */}
-        <ellipse cx="75" cy="74" rx="4" ry="2.2" fill="#E89A7B" opacity="0.55" />
-        <ellipse cx="105" cy="74" rx="4" ry="2.2" fill="#E89A7B" opacity="0.55" />
-        {/* Nose */}
-        <path d="M90 68 Q92 73 88 74" fill="none" stroke="#9C6B43" strokeWidth="1.6" strokeLinecap="round" />
-        {/* Friendly Indian Mustache & Smile */}
-        <path
-          d="M79 79 Q85 75 90 79 Q95 75 101 79"
-          fill="none"
-          stroke="#3D2616"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M83 83 Q90 88 97 83"
-          fill="none"
-          stroke="#7A3A24"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-
-        {/* Sunlit Golden-Straw Hat */}
-        <ellipse cx="90" cy="49" rx="34" ry="10.5" fill="#F0BA52" stroke="#173F2A" strokeWidth="2.2" />
-        <path
-          d="M68 48 C68 30 78 24 90 24 C102 24 112 30 112 48 Z"
-          fill="#E5A23A"
-          stroke="#173F2A"
-          strokeWidth="2.2"
-        />
-        {/* Forest Green Hat Band */}
-        <path
-          d="M68 44 Q90 50 112 44"
-          fill="none"
-          stroke="#173F2A"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-      </g>
-
-      {/* Crisp Outer Accent Ring */}
-      <circle cx="90" cy="82" r="51" fill="none" stroke="#173F2A" strokeWidth="2.8" />
-    </svg>
-  );
-}
+import splashFarmerImg from '../../assets/splash-farmer.png';
 
 export function SplashScreen() {
   const { pathname } = useLocation();
@@ -220,24 +68,12 @@ export function SplashScreen() {
           { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
           0.18
         )
-        // Center circular farmer emblem entrance + gentle leaf unfurl
+        // Center exact farmer emblem entrance
         .fromTo(
           '[data-splash="logo"]',
           { scale: 0.72, y: 18, opacity: 0 },
           { scale: 1, y: 0, opacity: 1, duration: 0.65, ease: 'back.out(1.7)' },
           0.1
-        )
-        .fromTo(
-          '[data-splash="leaf-left"]',
-          { rotate: 14, scale: 0.85, opacity: 0 },
-          { rotate: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.4)' },
-          0.26
-        )
-        .fromTo(
-          '[data-splash="leaf-right"]',
-          { rotate: -14, scale: 0.85, opacity: 0 },
-          { rotate: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.4)' },
-          0.26
         )
         // Marathi & English brand titles stagger up smoothly
         .fromTo(
@@ -294,8 +130,12 @@ export function SplashScreen() {
 
       {/* Center Brand Identity Block */}
       <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 -mt-6 sm:-mt-8">
-        <div data-splash="logo" className="mb-2 sm:mb-3">
-          <FarmerCircleEmblem />
+        <div data-splash="logo" className="mb-3 sm:mb-4">
+          <img
+            src={splashFarmerImg}
+            alt="Advik Krushi Kendra Farmer Emblem"
+            className="w-28 sm:w-36 md:w-40 h-auto object-contain mx-auto mix-blend-multiply drop-shadow-sm"
+          />
         </div>
 
         <h1
