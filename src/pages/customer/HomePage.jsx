@@ -8,7 +8,6 @@ import {
   Sprout,
   MapPin,
   Phone,
-  Clock,
   Star,
   Quote,
 } from 'lucide-react';
@@ -491,10 +490,6 @@ export function HomePage() {
               <p className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-[#D99B35] shrink-0" />
                 <span>{settings.phone}</span>
-              </p>
-              <p className="flex items-center gap-3">
-                <Clock className="w-4 h-4 text-[#D99B35] shrink-0" />
-                <span>{settings.businessHours}</span>
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
