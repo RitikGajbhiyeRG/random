@@ -158,7 +158,7 @@ export function ProductsPage() {
         >
           <span>{t('inStockOnly')}</span>
           <span
-            className={`w-10 h-5.5 rounded-full p-0.5 transition-colors flex items-center ${
+            className={`w-10 h-[22px] rounded-full p-0.5 transition-colors flex items-center ${
               inStockOnly ? 'bg-[#173F2A] justify-end' : 'bg-[#D5DFD8] justify-start'
             }`}
           >
