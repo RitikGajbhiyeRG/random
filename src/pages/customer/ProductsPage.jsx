@@ -1,18 +1,20 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { SlidersHorizontal } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { ProductCard } from '../../components/ui/ProductCard';
 import { EmptyState } from '../../components/ui/EmptyState';
+import { SmartSearchBar } from '../../components/ui/SmartSearchBar';
+import { filterAndRankProducts } from '../../utils/searchNlp';
 
 export function ProductsPage() {
   const { products, categories, wishlist } = useApp();
-  const { t, getLocalized } = useLanguage();
+  const { t, language, getLocalized } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [query, setQuery] = useState(searchParams.get('q') || '');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'all');
   const [maxPrice, setMaxPrice] = useState(4000);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [wishlistOnly, setWishlistOnly] = useState(searchParams.get('wishlist') === '1');
@@ -21,35 +23,19 @@ export function ProductsPage() {
   useEffect(() => {
     setQuery(searchParams.get('q') || '');
     setWishlistOnly(searchParams.get('wishlist') === '1');
+    const cat = searchParams.get('category');
+    if (cat) setSelectedCategory(cat);
   }, [searchParams]);
 
-  const filteredProducts = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return products
-      .filter((p) => {
-        if (wishlistOnly && !wishlist.includes(p.id)) return false;
-        if (selectedCategory !== 'all' && p.categorySlug !== selectedCategory) return false;
-        if (p.price > maxPrice) return false;
-        if (inStockOnly && (!p.available || p.stock <= 0)) return false;
-        if (q) {
-          const nameEn = (p.name?.en || '').toLowerCase();
-          const nameMr = (p.name?.mr || '').toLowerCase();
-          const nameHi = (p.name?.hi || '').toLowerCase();
-          const brand = (p.brand || '').toLowerCase();
-          const desc = (p.description || '').toLowerCase();
-          if (
-            !nameEn.includes(q) &&
-            !nameMr.includes(q) &&
-            !nameHi.includes(q) &&
-            !brand.includes(q) &&
-            !desc.includes(q)
-          ) {
-            return false;
-          }
-        }
-        return true;
-      })
-      .sort((a, b) => (b.reviewsCount || 0) - (a.reviewsCount || 0));
+  const { products: filteredProducts, correctedQuery } = useMemo(() => {
+    const base = products.filter((p) => {
+      if (wishlistOnly && !wishlist.includes(p.id)) return false;
+      if (selectedCategory !== 'all' && p.categorySlug !== selectedCategory) return false;
+      if (p.price > maxPrice) return false;
+      if (inStockOnly && (!p.available || p.stock <= 0)) return false;
+      return true;
+    });
+    return filterAndRankProducts(base, query);
   }, [products, wishlist, wishlistOnly, selectedCategory, maxPrice, inStockOnly, query]);
 
   const clearAll = () => {
@@ -230,28 +216,18 @@ export function ProductsPage() {
             </p>
           </div>
 
-          {/* Search placed right above the Filters block */}
+          {/* Search with suggestions placed right above the Filters block */}
           <div className="bg-white rounded-2xl border border-[#173F2A]/10 p-3 shadow-card">
-            <div className="relative">
-              <Search className="w-4 h-4 text-[#6B7D72] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t('searchPlaceholder')}
-                className="w-full pl-9 pr-8 py-2 rounded-xl bg-[#F5F3E9]/70 text-sm focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6B7D72] hover:text-[#25332B]"
-                  aria-label="Clear search"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
+            <SmartSearchBar
+              variant="sidebar"
+              value={query}
+              onChange={setQuery}
+              onSubmitSearch={(next) => {
+                setQuery(next);
+                setSearchParams(next ? { q: next } : {});
+              }}
+              placeholder={t('searchPlaceholder')}
+            />
           </div>
 
           {filterPanel}
@@ -274,6 +250,23 @@ export function ProductsPage() {
           {mobileFiltersOpen && (
             <div className="lg:hidden">
               {filterPanel}
+            </div>
+          )}
+
+          {correctedQuery && query.trim() && (
+            <div className="text-sm text-[#4A5B51] bg-[#F5F3E9] border border-[#173F2A]/10 rounded-xl px-4 py-2.5">
+              {language === 'mr' ? 'तुम्हाला हे म्हणायचे आहे का: ' : language === 'hi' ? 'क्या आप यह खोज रहे हैं: ' : 'Did you mean '}
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery(correctedQuery);
+                  setSearchParams({ q: correctedQuery });
+                }}
+                className="font-bold text-[#173F2A] underline underline-offset-2"
+              >
+                {correctedQuery}
+              </button>
+              {language === 'en' ? '?' : ''}
             </div>
           )}
 

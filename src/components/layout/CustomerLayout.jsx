@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import {
-  Search,
   ShoppingCart,
   Heart,
   Menu,
@@ -27,6 +26,7 @@ import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
 import advikLogo from '../../assets/advik-logo.png';
 import { KrushiChatbot } from '../ui/KrushiChatbot';
+import { SmartSearchBar } from '../ui/SmartSearchBar';
 import { gsap, prefersReducedMotion } from '../../utils/gsap';
 
 export function CustomerLayout() {
@@ -44,7 +44,14 @@ export function CustomerLayout() {
   const mainRef = useRef(null);
   const prevCartCount = useRef(cartDetails.itemCount);
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    if (pathname === '/products') {
+      const q = new URLSearchParams(search).get('q') || '';
+      setSearchQuery(q);
+    }
+  }, [pathname, search]);
   const hasMobileStickyAction =
     pathname.startsWith('/product/') || (pathname === '/cart' && cartDetails.items.length > 0);
   const hideFooter = pathname !== '/';
@@ -130,10 +137,9 @@ export function CustomerLayout() {
     };
   }, [mobileMenuOpen]);
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    const q = searchQuery.trim();
-    navigate(q ? `/products?q=${encodeURIComponent(q)}` : '/products');
+  const handleSearchSubmit = (q) => {
+    const clean = (q || '').trim();
+    navigate(clean ? `/products?q=${encodeURIComponent(clean)}` : '/products');
     setMobileMenuOpen(false);
   };
 
@@ -194,18 +200,14 @@ export function CustomerLayout() {
 
             {/* Right Utility Actions */}
             <div className="flex items-center justify-end gap-2 shrink-0">
-              {/* Compact Pill Search */}
-              <form onSubmit={handleSearch} className="hidden md:flex items-center relative w-36 xl:w-52 2xl:w-60">
-                <Search className="w-4 h-4 text-[#6B7D72] absolute left-3.5 pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={t('searchShort')}
-                  aria-label={t('searchShort')}
-                  className="w-full h-10 pl-9 pr-3.5 rounded-full bg-white border border-[#173F2A]/15 text-[13px] text-[#25332B] placeholder:text-[#7A8B81] focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20 focus:border-[#173F2A]/35 transition-all"
-                />
-              </form>
+              {/* Compact Pill Search with Autocomplete */}
+              <SmartSearchBar
+                variant="header-desktop"
+                value={searchQuery}
+                onChange={setSearchQuery}
+                onSubmitSearch={handleSearchSubmit}
+                placeholder={t('searchShort')}
+              />
 
               {/* Language Switcher Dropdown */}
               <div className="relative" ref={langMenuRef}>
@@ -299,20 +301,14 @@ export function CustomerLayout() {
             </div>
           </div>
 
-          {/* Always-Visible Mobile Search Bar (Amazon.in-style) */}
-          <form onSubmit={handleSearch} className="md:hidden pb-2.5">
-            <div className="relative">
-              <Search className="w-4 h-4 text-[#6B7D72] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t('searchPlaceholder')}
-                aria-label={t('searchPlaceholder')}
-                className="w-full h-10 pl-10 pr-4 rounded-full bg-[#F3F5F4] border border-[#173F2A]/12 text-base text-[#25332B] placeholder:text-[#7A8B81] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#173F2A]/20"
-              />
-            </div>
-          </form>
+          {/* Always-Visible Mobile Search Bar with Autocomplete */}
+          <SmartSearchBar
+            variant="header-mobile"
+            value={searchQuery}
+            onChange={setSearchQuery}
+            onSubmitSearch={handleSearchSubmit}
+            placeholder={t('searchPlaceholder')}
+          />
         </div>
 
         {/* Scroll Progress Hairline Bar */}
