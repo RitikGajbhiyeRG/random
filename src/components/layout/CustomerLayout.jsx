@@ -178,7 +178,7 @@ export function CustomerLayout() {
                 <img
                   src={advikLogo}
                   alt={settings.shopName}
-                  className="h-10 sm:h-11 xl:h-12 w-auto object-contain select-none"
+                  className="h-12 sm:h-[52px] xl:h-[58px] w-auto object-contain select-none"
                 />
               </Link>
 
