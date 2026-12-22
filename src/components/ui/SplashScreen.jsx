@@ -128,16 +128,13 @@ export function SplashScreen() {
         background: 'linear-gradient(180deg, #FFFFFF 0%, #FCFCF8 56%, #EEF5F0 100%)',
       }}
     >
-      {/* Top Safe Spacer */}
-      <div className="h-[6vh] sm:h-[4vh] shrink-0" />
-
-      {/* Center Brand Identity Block */}
-      <div className="relative z-10 flex flex-col items-center justify-center text-center px-6">
-        <div data-splash="logo" className="mb-1.5 sm:mb-2">
+      {/* Top-Centered Overlay Brand Identity Block (always above hills, farmer optically centered) */}
+      <div className="absolute inset-x-0 top-0 z-20 flex flex-col items-center justify-center text-center px-6 pt-6 sm:pt-8 md:pt-10 pb-4">
+        <div data-splash="logo" className="mb-1.5 sm:mb-2 w-full flex justify-center">
           <img
             src={splashFarmerImg}
             alt="Advik Krushi Kendra Farmer Emblem"
-            className="w-36 sm:w-40 md:w-44 h-auto object-contain mx-auto drop-shadow-sm"
+            className="w-36 sm:w-44 md:w-48 h-auto object-contain block -translate-x-[1.8%] drop-shadow-sm"
           />
         </div>
 
@@ -175,7 +172,7 @@ export function SplashScreen() {
       </div>
 
       {/* Bottom Watercolor-Style Rolling Green Hills & Farmhouse Illustration (never clipped) */}
-      <div className="relative w-full h-[220px] sm:h-[260px] lg:h-[300px] mt-auto shrink-0 pointer-events-none">
+      <div className="relative z-10 w-full h-[220px] sm:h-[260px] lg:h-[300px] mt-auto shrink-0 pointer-events-none">
         <svg
           viewBox="0 0 1440 340"
           preserveAspectRatio="xMidYMax slice"
