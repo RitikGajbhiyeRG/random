@@ -14,7 +14,6 @@ import {
   Leaf,
   FlaskConical,
   LayoutGrid,
-  ShieldCheck,
   Phone,
   Mail,
   MapPin,
@@ -747,13 +746,6 @@ export function CustomerLayout() {
                   <span className="inline-flex items-center rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5" aria-label="Mastercard">
                     <span className="w-3.5 h-3.5 rounded-full bg-red-500/90" />
                     <span className="w-3.5 h-3.5 -ml-1.5 rounded-full bg-amber-400/90" />
-                  </span>
-                  <span className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] leading-tight font-semibold text-[#E4EFE8] text-center">
-                    Cash on<br />Delivery
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D99B35]/30 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-[#D5E6DB]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#D99B35] shrink-0" />
-                    100% Safe & Secure Checkout
                   </span>
                 </div>
               </div>
