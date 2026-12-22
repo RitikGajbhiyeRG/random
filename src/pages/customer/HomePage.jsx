@@ -1,0 +1,540 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  ShieldCheck,
+  Truck,
+  Award,
+  Sprout,
+  MapPin,
+  Phone,
+  Clock,
+  Star,
+  Quote,
+} from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { ProductCard } from '../../components/ui/ProductCard';
+import { ImageWithFallback } from '../../components/ui/ImageWithFallback';
+import heroBannerImg from '../../assets/hero-banner.jpg';
+import catFertilizersImg from '../../assets/cat-fertilizers.jpg';
+import catMedicinesImg from '../../assets/cat-medicines.jpg';
+import catSeedsImg from '../../assets/cat-seeds.jpg';
+import { gsap, useGsapReveal, prefersReducedMotion } from '../../utils/gsap';
+
+const CATEGORY_IMAGES = {
+  fertilizers: catFertilizersImg,
+  medicines: catMedicinesImg,
+  seeds: catSeedsImg,
+};
+
+const TESTIMONIALS = [
+  {
+    name: 'Balasaheb More',
+    location: 'Niphad, Nashik',
+    crop: 'Onion & Grapes (14 Acres)',
+    quote:
+      'I have been buying Mahadhan NPK and Bayer medicines from Advik Krushi Kendra for 7 years. Always genuine batch numbers and honest agronomy advice.',
+  },
+  {
+    name: 'Kalyani Jadhav',
+    location: 'Baramati, Pune',
+    crop: 'Tomato & Sugarcane (8 Acres)',
+    quote:
+      'Syngenta Abhinav seeds gave 95%+ germination in my plot. Doorstep delivery saved me an entire day during peak transplanting season.',
+  },
+  {
+    name: 'Sanjay Deshmukh',
+    location: 'Rahata, Ahilyanagar',
+    crop: 'Cotton & Soybean (18 Acres)',
+    quote:
+      'Transparent pricing below MRP and clear dosage instructions in Marathi make ordering effortless for our entire farmer producer group.',
+  },
+];
+
+export function HomePage() {
+  const { products, categories, settings } = useApp();
+  const { t, getLocalized } = useLanguage();
+  const [activeShelf, setActiveShelf] = useState('featured');
+  const pageRef = useRef(null);
+  const heroRef = useRef(null);
+  const heroImgRef = useRef(null);
+  const shelfGridRef = useRef(null);
+  const isFirstShelfRender = useRef(true);
+
+  useGsapReveal(pageRef);
+
+  // Hero entrance choreography + subtle scroll parallax
+  useEffect(() => {
+    if (!heroRef.current || prefersReducedMotion()) return undefined;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.fromTo(
+        '[data-hero="eyebrow"]',
+        { x: -16, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.45, clearProps: 'transform,opacity' }
+      )
+        .fromTo(
+          '[data-hero="title"]',
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, clearProps: 'transform,opacity' },
+          '-=0.25'
+        )
+        .fromTo(
+          '[data-hero="subtitle"]',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, clearProps: 'transform,opacity' },
+          '-=0.35'
+        )
+        .fromTo(
+          '[data-hero="cta"]',
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity' },
+          '-=0.3'
+        )
+        .fromTo(
+          '[data-hero="trust"]',
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, clearProps: 'transform,opacity' },
+          '-=0.25'
+        );
+
+      if (heroImgRef.current) {
+        gsap.fromTo(
+          heroImgRef.current,
+          { scale: 1.06 },
+          { scale: 1.0, duration: 1.0, ease: 'power2.out' }
+        );
+        gsap.fromTo(
+          heroImgRef.current,
+          { yPercent: -2 },
+          {
+            yPercent: 5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+    }, heroRef);
+    return () => ctx.revert();
+  }, []);
+
+  // Interactive product shelf tab switch animation
+  useEffect(() => {
+    if (isFirstShelfRender.current) {
+      isFirstShelfRender.current = false;
+      return;
+    }
+    if (!shelfGridRef.current || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '[data-shelf-card]',
+        { y: 14, opacity: 0, scale: 0.97 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.36,
+          stagger: 0.05,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+    }, shelfGridRef);
+    return () => ctx.revert();
+  }, [activeShelf]);
+
+  const featuredProducts = products.filter((p) => p.featured).slice(0, 4);
+  const bestSellers = products.filter((p) => p.bestSeller).slice(0, 4);
+  const shelfProducts = activeShelf === 'featured' ? featuredProducts : bestSellers;
+
+  return (
+    <div ref={pageRef} className="space-y-12 sm:space-y-16 lg:space-y-20 pb-8">
+      {/* Hero Section — Contained Full-Background Banner Aligned with Page Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+        <div
+          ref={heroRef}
+          className="relative w-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] flex items-center rounded-2xl sm:rounded-3xl bg-[#091D13] overflow-hidden shadow-card"
+        >
+          {/* Full-Width Background Photograph */}
+          <img
+            ref={heroImgRef}
+            src={heroBannerImg}
+            alt="Farmer hands cradling rich dark soil and a glistening three-leaf sprout over sunlit Maharashtra vineyards and Sahyadri hills"
+            className="absolute inset-x-0 -top-[6%] w-full h-[112%] object-cover object-[72%_center] will-change-transform"
+          />
+          {/* Smooth CSS Gradient Scrims (explicit rgba for reliable contrast) */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(6,22,13,0.84) 0%, rgba(10,30,19,0.56) 44%, rgba(10,30,19,0.12) 72%, rgba(10,30,19,0) 100%)',
+            }}
+          />
+          <div
+            className="absolute inset-0 sm:hidden pointer-events-none"
+            style={{ background: 'rgba(6,22,13,0.45)' }}
+          />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(0deg, rgba(6,22,13,0.38) 0%, rgba(6,22,13,0) 32%)',
+            }}
+          />
+
+          {/* Hero Foreground Content */}
+          <div className="relative z-10 w-full px-6 sm:px-10 lg:px-14 py-10 sm:py-14">
+            <div className="max-w-[600px]">
+              <div
+                data-hero="eyebrow"
+                className="inline-flex items-center gap-3 text-[#FAE9C6] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] mb-4"
+              >
+                <span className="w-7 h-[2px] rounded-full bg-[#D99B35] shrink-0" />
+                <span>{t('heroBadge')}</span>
+              </div>
+
+              <h1
+                data-hero="title"
+                className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-[-0.02em] leading-[1.12] text-white drop-shadow-sm text-balance"
+              >
+                {t('heroTitle')}
+              </h1>
+
+              <p
+                data-hero="subtitle"
+                className="mt-4 text-sm sm:text-base lg:text-[17px] text-[#E6F0EA] leading-relaxed max-w-[490px]"
+              >
+                {t('heroSubtitle')}
+              </p>
+
+              <div className="mt-7">
+                <Link
+                  data-hero="cta"
+                  to="/products"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D99B35] hover:bg-[#EBB95A] text-[#0B1F15] font-bold text-sm transition-all shadow-lg hover:-translate-y-0.5 active:scale-[0.97]"
+                >
+                  {t('heroCtaPrimary')}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              <div
+                data-hero="trust"
+                className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#E6F0EA]/90"
+              >
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#F4D490]" />
+                  100% Genuine Packs
+                </span>
+                <span className="text-white/35">•</span>
+                <span>18+ Yrs Experience</span>
+                <span className="text-white/35">•</span>
+                <span>24–48h Dispatch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Categories — Compact infinite slider */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip">
+        <div data-reveal="" className="mb-5 sm:mb-7">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#173F2A]">
+            {t('shopByCategory')}
+          </h2>
+        </div>
+
+        {(() => {
+          const activeCats = categories.filter((c) => c.status === 'Active');
+          if (!activeCats.length) return null;
+
+          const renderCard = (cat, key, extraClass = '', isClone = false) => {
+            const imgSrc = CATEGORY_IMAGES[cat.slug] || cat.image;
+
+            return (
+              <Link
+                key={key}
+                to={`/category/${cat.slug}`}
+                aria-hidden={isClone ? 'true' : undefined}
+                tabIndex={isClone ? -1 : undefined}
+                className={`group flex flex-col rounded-xl sm:rounded-2xl bg-white p-2 sm:p-2.5 border border-[#173F2A]/10 shadow-card hover:shadow-card-hover transition-all duration-300 active:scale-[0.98] ${extraClass}`}
+              >
+                <div className="relative rounded-lg sm:rounded-xl overflow-hidden aspect-[16/10] bg-[#F5F3E9]">
+                  <ImageWithFallback
+                    src={imgSrc}
+                    alt={getLocalized(cat.name)}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  />
+                </div>
+                <div className="pt-2.5 pb-0.5 px-1 flex items-center justify-between gap-2">
+                  <h3 className="font-serif text-[13px] sm:text-[15px] font-semibold text-[#173F2A] group-hover:text-[#2E754D] transition-colors leading-snug truncate">
+                    {getLocalized(cat.name)}
+                  </h3>
+                  <span className="hidden sm:flex w-7 h-7 rounded-full bg-[#EEF5F0] group-hover:bg-[#173F2A] text-[#173F2A] group-hover:text-white items-center justify-center shrink-0 transition-colors">
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </div>
+              </Link>
+            );
+          };
+
+          // Always render smooth infinite marquee slider (repeated enough per half-track for wide screens)
+          const repeatPerHalf = Math.max(2, Math.ceil(6 / activeCats.length));
+          const halfTrack = Array.from({ length: repeatPerHalf }, () => activeCats).flat();
+          const fullTrack = [...halfTrack, ...halfTrack];
+
+          return (
+            <div className="category-marquee-wrap relative w-full overflow-hidden py-2">
+              <div
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-12"
+                style={{
+                  background: 'linear-gradient(90deg, #FCFCF8 0%, rgba(252,252,248,0) 100%)',
+                }}
+              />
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-12"
+                style={{
+                  background: 'linear-gradient(270deg, #FCFCF8 0%, rgba(252,252,248,0) 100%)',
+                }}
+              />
+              <div className="category-marquee-track">
+                {fullTrack.map((cat, idx) =>
+                  renderCard(
+                    cat,
+                    `${cat.id}-${idx}`,
+                    'mr-3 sm:mr-5 w-[168px] sm:w-[218px] lg:w-[250px] shrink-0',
+                    idx >= activeCats.length
+                  )
+                )}
+              </div>
+            </div>
+          );
+        })()}
+      </section>
+
+      {/* Unified Product Showcase — Featured & Best Sellers tabs */}
+      <section ref={shelfGridRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal="" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#D99B35]">
+              {activeShelf === 'featured' ? 'Agronomist Recommended' : 'Most Ordered This Month'}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#173F2A] mt-1">
+              {activeShelf === 'featured' ? t('featuredProducts') : t('bestSellers')}
+            </h2>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Product showcase"
+            className="inline-flex self-start sm:self-auto items-center bg-[#F3F5F4] border border-[#173F2A]/10 rounded-full p-1 gap-0.5"
+          >
+            {[
+              { id: 'featured', label: 'Featured' },
+              { id: 'bestSellers', label: 'Best Sellers' },
+            ].map((tab) => {
+              const active = activeShelf === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveShelf(tab.id)}
+                  className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${
+                    active
+                      ? 'bg-[#173F2A] text-white shadow-sm'
+                      : 'text-[#4A5B51] hover:text-[#173F2A]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-5 gap-y-7 sm:gap-y-8">
+          {shelfProducts.map((product) => (
+            <div key={`${activeShelf}-${product.id}`} data-shelf-card="">
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#173F2A]/20 bg-white hover:bg-[#173F2A] text-[#173F2A] hover:text-white text-sm font-semibold shadow-card transition-colors"
+          >
+            {t('viewAll')} Products
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Why Choose Our Krushi Kendra */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal="" className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#173F2A]">
+            {t('whyChooseTitle')}
+          </h2>
+        </div>
+        <div data-stagger="" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          {[
+            {
+              icon: ShieldCheck,
+              title: '100% Authentic Inputs',
+              desc: 'Direct sourcing from authorized company depots with verifiable batch & expiry dates.',
+            },
+            {
+              icon: Sprout,
+              title: 'Qualified Agronomy Advice',
+              desc: 'Dosage, tank-mix compatibility, and crop stage guidance from B.Sc. Agri specialists.',
+            },
+            {
+              icon: Truck,
+              title: 'Reliable Rural Delivery',
+              desc: 'Scheduled village & farm-gate dispatch plus convenient store counter pickup.',
+            },
+            {
+              icon: Award,
+              title: 'Fair Farmer Pricing',
+              desc: 'Transparent discounts below MRP and seasonal combo savings with proper GST billing.',
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                data-stagger-item=""
+                className="bg-white rounded-2xl p-6 border border-[#173F2A]/10 shadow-card hover:shadow-card-hover transition-all duration-300 md:hover:-translate-y-1"
+              >
+                <div className="w-11 h-11 rounded-xl bg-[#EEF5F0] text-[#173F2A] flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="text-base font-bold text-[#173F2A]">{item.title}</h3>
+                <p className="text-sm text-[#4A5B51] mt-2 leading-relaxed">{item.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Customer Testimonials */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 data-reveal="" className="text-2xl sm:text-3xl font-extrabold text-[#173F2A] mb-7 sm:mb-8">
+          {t('testimonialsTitle')}
+        </h2>
+        <div
+          data-stagger=""
+          className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-3 md:pb-0 scrollbar-thin"
+        >
+          {TESTIMONIALS.map((item) => (
+            <div
+              key={item.name}
+              data-stagger-item=""
+              className="bg-white rounded-2xl p-6 border border-[#173F2A]/10 shadow-card flex flex-col justify-between min-w-[82vw] sm:min-w-[46vw] md:min-w-0 snap-start shrink-0"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <Quote className="w-6 h-6 text-[#D99B35]" />
+                  <div className="flex text-[#D99B35]">
+                    {[...Array(5)].map((_, idx) => (
+                      <Star key={idx} className="w-4 h-4 fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <p className="text-sm text-[#25332B] leading-relaxed">“{item.quote}”</p>
+              </div>
+              <div className="mt-5 pt-4 border-t border-[#173F2A]/10">
+                <p className="text-sm font-bold text-[#173F2A]">{item.name}</p>
+                <p className="text-xs text-[#6B7D72]">
+                  {item.location} • {item.crop}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact & Location Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal="" className="rounded-2xl bg-[#173F2A] text-white p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center shadow-card">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold">{t('visitStoreTitle')}</h2>
+            <p className="text-sm text-[#D5E6DB] mt-2">
+              Need soil-test based fertilizer recommendations or urgent pest diagnosis? Visit our counter or reach us on WhatsApp.
+            </p>
+            <div className="mt-6 space-y-3 text-sm text-[#F5F3E9]">
+              <p className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[#D99B35] shrink-0 mt-1" />
+                <span>{settings.address}</span>
+              </p>
+              <p className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-[#D99B35] shrink-0" />
+                <span>{settings.phone}</span>
+              </p>
+              <p className="flex items-center gap-3">
+                <Clock className="w-4 h-4 text-[#D99B35] shrink-0" />
+                <span>{settings.businessHours}</span>
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/contact"
+                className="px-5 py-2.5 rounded-xl bg-[#D99B35] text-[#0B1F15] font-bold text-sm hover:bg-[#EBB95A] transition-colors"
+              >
+                {t('navContact')}
+              </Link>
+              <Link
+                to="/about"
+                className="px-5 py-2.5 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/15 transition-colors"
+              >
+                {t('navAbout')}
+              </Link>
+            </div>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#0F2B1D] shadow-2xl">
+            {/* Slim header bar — keeps Google Map controls completely unobstructed */}
+            <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-[#D99B35] shrink-0" />
+                <span className="text-xs font-semibold text-[#F5F3E9] truncate">
+                  APMC Market Yard • Niphad, Nashik 422303
+                </span>
+              </div>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=20.0797,74.1071"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#D99B35] hover:bg-[#EBB95A] text-[#0B1F15] text-[11px] font-bold shrink-0 transition-colors"
+              >
+                <MapPin className="w-3 h-3" />
+                Directions
+              </a>
+            </div>
+            <div className="relative h-56 sm:h-64 lg:h-[268px] bg-[#143524]">
+              <iframe
+                title={`${settings.shopName} Location Map`}
+                src="https://maps.google.com/maps?q=20.0797,74.1071+(Advik+Krushi+Kendra,+Niphad,+Nashik)&t=&z=14&ie=UTF8&iwloc=B&output=embed"
+                className="w-full h-full border-0"
+                style={{ filter: 'saturate(0.8) contrast(1.05) brightness(0.96)' }}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

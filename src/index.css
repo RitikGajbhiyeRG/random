@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #FCFCF8;
+    color: #25332B;
+    overflow-x: clip;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #F5F3E9;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #ABD0B9;
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #173F2A;
+  }
+
+  @keyframes categoryMarquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .category-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: categoryMarquee 28s linear infinite;
+    will-change: transform;
+  }
+
+  .category-marquee-wrap:hover .category-marquee-track,
+  .category-marquee-wrap:active .category-marquee-track,
+  .category-marquee-wrap:focus-within .category-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .category-marquee-wrap {
+      overflow-x: auto;
+    }
+    .category-marquee-track {
+      animation: none;
+    }
+  }
+}
