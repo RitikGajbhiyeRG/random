@@ -8,6 +8,7 @@ import {
   X,
   Globe,
   ChevronDown,
+  ChevronRight,
   Sprout,
   Award,
   Leaf,
@@ -103,7 +104,10 @@ export function CustomerLayout() {
       }
     };
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setLangMenuOpen(false);
+      if (e.key === 'Escape') {
+        setLangMenuOpen(false);
+        setMobileMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
@@ -112,6 +116,19 @@ export function CustomerLayout() {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
+
+  // Lock background scroll while full-screen mobile menu is open
+  useEffect(() => {
+    if (!mobileMenuOpen) {
+      document.body.style.overflow = '';
+      return undefined;
+    }
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileMenuOpen]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -164,10 +181,9 @@ export function CustomerLayout() {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `px-3 xl:px-4 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all ${
-                      isActive
-                        ? 'bg-white text-[#173F2A] font-semibold shadow-sm'
-                        : 'text-[#4A5B51] hover:text-[#173F2A] font-medium'
+                    `px-3 xl:px-4 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all ${isActive
+                      ? 'bg-white text-[#173F2A] font-semibold shadow-sm'
+                      : 'text-[#4A5B51] hover:text-[#173F2A] font-medium'
                     }`
                   }
                 >
@@ -214,11 +230,10 @@ export function CustomerLayout() {
                           setLanguage(lang.code);
                           setLangMenuOpen(false);
                         }}
-                        className={`w-full text-left px-3.5 py-2 text-xs font-semibold flex items-center justify-between transition-colors ${
-                          language === lang.code
-                            ? 'bg-[#EEF5F0] text-[#173F2A]'
-                            : 'text-[#4A5B51] hover:bg-[#F3F5F4] hover:text-[#173F2A]'
-                        }`}
+                        className={`w-full text-left px-3.5 py-2 text-xs font-semibold flex items-center justify-between transition-colors ${language === lang.code
+                          ? 'bg-[#EEF5F0] text-[#173F2A]'
+                          : 'text-[#4A5B51] hover:bg-[#F3F5F4] hover:text-[#173F2A]'
+                          }`}
                       >
                         <span>{lang.native}</span>
                         <span className="text-[10px] uppercase text-[#6B7D72]">{lang.code}</span>
@@ -300,36 +315,6 @@ export function CustomerLayout() {
           </form>
         </div>
 
-        {/* Mobile / Tablet Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#173F2A]/10 bg-white px-4 py-4 space-y-3">
-            <div className="grid grid-cols-2 gap-2">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `px-3 py-2.5 rounded-xl text-sm font-semibold ${
-                      isActive ? 'bg-[#173F2A] text-white' : 'bg-[#F5F3E9] text-[#25332B]'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              <Link
-                to="/account"
-                onClick={() => setMobileMenuOpen(false)}
-                className="col-span-2 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#EEF5F0] text-[#173F2A] text-sm font-bold"
-              >
-                <User className="w-4 h-4" strokeWidth={2} />
-                {currentUser ? currentUser.name : t('login')}
-              </Link>
-            </div>
-          </div>
-        )}
         {/* Scroll Progress Hairline Bar */}
         <div
           ref={progressRef}
@@ -337,6 +322,108 @@ export function CustomerLayout() {
           className="h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#173F2A] via-[#2E754D] to-[#D99B35]"
         />
       </header>
+
+      {/* Full-Screen Mobile / Tablet Navigation Menu (outside <header> so backdrop-blur doesn't clip fixed inset-0) */}
+      {mobileMenuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Menu"
+          className="fixed inset-0 z-50 lg:hidden bg-[#FCFCF8] flex flex-col"
+        >
+          {/* Drawer Header */}
+          <div className="h-[72px] shrink-0 px-4 sm:px-6 flex items-center justify-between border-b border-[#173F2A]/10 bg-white">
+            <Link
+              to="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center"
+              aria-label={settings.shopName}
+            >
+              <img
+                src={advikLogo}
+                alt={settings.shopName}
+                className="h-11 w-auto object-contain select-none"
+              />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close Menu"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#173F2A]/15 bg-[#F3F5F4] text-[#173F2A] active:scale-95 transition-transform"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Vertical Navigation List */}
+          <nav className="flex-1 overflow-y-auto px-5 py-4">
+            <ul className="divide-y divide-[#173F2A]/10">
+              {[
+                ...navItems,
+                ...(currentUser ? [{ to: '/orders', label: t('navOrders') }] : []),
+              ].map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.to === '/'}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between py-4 text-lg transition-colors ${
+                        isActive
+                          ? 'text-[#173F2A] font-extrabold'
+                          : 'text-[#25332B] font-semibold hover:text-[#173F2A]'
+                      }`
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        <span className="flex items-center gap-3">
+                          {isActive && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35]" />
+                          )}
+                          <span>{item.label}</span>
+                        </span>
+                        <ChevronRight className="w-5 h-5 text-[#6B7D72]" />
+                      </>
+                    )}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Bottom Actions */}
+          <div className="shrink-0 px-5 pt-4 pb-[calc(24px+env(safe-area-inset-bottom))] border-t border-[#173F2A]/10 bg-white space-y-3">
+            <Link
+              to="/account"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#173F2A] hover:bg-[#1F5638] text-white text-sm font-bold transition-colors active:scale-[0.98]"
+            >
+              <User className="w-4 h-4" strokeWidth={2} />
+              <span>{currentUser ? currentUser.name : t('login')}</span>
+            </Link>
+            <div className="flex items-center justify-center gap-4 text-xs text-[#4A5B51]">
+              <a
+                href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                className="inline-flex items-center gap-1.5 font-semibold"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#D99B35]" />
+                {settings.phone}
+              </a>
+              <span className="text-[#173F2A]/20">•</span>
+              <a
+                href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-emerald-700"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Page Content */}
       <main ref={mainRef} className="flex-1">
@@ -427,15 +514,13 @@ export function CustomerLayout() {
                   >
                     <span>{t('shopByCategory')}</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform sm:hidden ${
-                        footerCatOpen ? 'rotate-180' : ''
-                      }`}
+                      className={`w-3.5 h-3.5 transition-transform sm:hidden ${footerCatOpen ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
                   <ul
-                    className={`mt-3 space-y-2.5 text-[13px] text-[#E4EFE8] ${
-                      footerCatOpen ? 'block' : 'hidden sm:block'
-                    }`}
+                    className={`mt-3 space-y-2.5 text-[13px] text-[#E4EFE8] ${footerCatOpen ? 'block' : 'hidden sm:block'
+                      }`}
                   >
                     <li>
                       <Link to="/category/fertilizers" className="inline-flex items-center gap-2 hover:text-[#FAE9C6] transition-colors">
@@ -472,15 +557,13 @@ export function CustomerLayout() {
                   >
                     <span>Quick Links</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform sm:hidden ${
-                        footerLinksOpen ? 'rotate-180' : ''
-                      }`}
+                      className={`w-3.5 h-3.5 transition-transform sm:hidden ${footerLinksOpen ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
                   <ul
-                    className={`mt-3 space-y-2.5 text-[13px] text-[#E4EFE8] ${
-                      footerLinksOpen ? 'block' : 'hidden sm:block'
-                    }`}
+                    className={`mt-3 space-y-2.5 text-[13px] text-[#E4EFE8] ${footerLinksOpen ? 'block' : 'hidden sm:block'
+                      }`}
                   >
                     <li className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
@@ -704,11 +787,10 @@ export function CustomerLayout() {
         )}`}
         target="_blank"
         rel="noreferrer"
-        className={`fixed ${
-          hasMobileStickyAction
-            ? 'bottom-[calc(136px+env(safe-area-inset-bottom))]'
-            : 'bottom-[calc(76px+env(safe-area-inset-bottom))]'
-        } md:bottom-5 right-3.5 md:right-5 z-40 inline-flex items-center gap-2 p-3 md:px-4 md:py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-lg transition-transform hover:scale-105`}
+        className={`fixed ${hasMobileStickyAction
+          ? 'bottom-[calc(136px+env(safe-area-inset-bottom))]'
+          : 'bottom-[calc(76px+env(safe-area-inset-bottom))]'
+          } md:bottom-5 right-3.5 md:right-5 z-40 inline-flex items-center gap-2 p-3 md:px-4 md:py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-lg transition-transform hover:scale-105`}
         title="Chat on WhatsApp"
         aria-label="Chat on WhatsApp"
       >
@@ -730,8 +812,7 @@ export function CustomerLayout() {
                 to={tab.to}
                 end={tab.end}
                 className={({ isActive }) =>
-                  `relative flex flex-col items-center justify-center gap-1.5 text-[11px] transition-colors active:scale-95 ${
-                    isActive ? 'text-[#173F2A] font-bold' : 'text-[#6B7D72] font-medium'
+                  `relative flex flex-col items-center justify-center gap-1.5 text-[11px] transition-colors active:scale-95 ${isActive ? 'text-[#173F2A] font-bold' : 'text-[#6B7D72] font-medium'
                   }`
                 }
               >
