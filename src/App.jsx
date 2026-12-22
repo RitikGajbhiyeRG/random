@@ -33,6 +33,9 @@ import { AdminCoupons } from './pages/admin/AdminCoupons';
 import { AdminKhata } from './pages/admin/AdminKhata';
 import { AdminReports } from './pages/admin/AdminReports';
 import { AdminSettings } from './pages/admin/AdminSettings';
+import { AdminInquiries } from './pages/admin/AdminInquiries';
+import { AdminSoilTests } from './pages/admin/AdminSoilTests';
+import { AdminAuditLogs } from './pages/admin/AdminAuditLogs';
 
 export function App() {
   return (
@@ -70,6 +73,9 @@ export function App() {
               <Route path="delivery" element={<AdminDelivery />} />
               <Route path="coupons" element={<AdminCoupons />} />
               <Route path="khata" element={<AdminKhata />} />
+              <Route path="soil-tests" element={<AdminSoilTests />} />
+              <Route path="inquiries" element={<AdminInquiries />} />
+              <Route path="audit-logs" element={<AdminAuditLogs />} />
               <Route path="reports" element={<AdminReports />} />
               <Route path="settings" element={<AdminSettings />} />
             </Route>

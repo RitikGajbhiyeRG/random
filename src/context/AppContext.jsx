@@ -25,6 +25,66 @@ function loadState() {
   }
 }
 
+const INITIAL_INQUIRIES = [
+  {
+    id: 'INQ-2026-301',
+    name: 'Balasaheb More',
+    mobile: '9823456712',
+    crop: 'Grapes - 6 Acres',
+    message: 'Urgent blight / karpa spreading on leaves after morning fog. Please call back with fungicide dosage.',
+    status: 'New',
+    createdAt: '2026-12-22 09:40',
+  },
+  {
+    id: 'INQ-2026-302',
+    name: 'Dnyaneshwar Jadhav',
+    mobile: '9765112233',
+    crop: 'Onion - 4 Acres',
+    message: 'Need bulk quote for 20 bags of Mahadhan NPK 19:19:19 and Bhima Super red onion seeds.',
+    status: 'Contacted',
+    createdAt: '2026-12-21 15:15',
+  },
+  {
+    id: 'INQ-2026-303',
+    name: 'Savita Gaikwad',
+    mobile: '9422887766',
+    crop: 'Tomato - 2 Acres',
+    message: 'Please confirm Syngenta Abhinav hybrid seed availability for store pickup this week.',
+    status: 'Resolved',
+    createdAt: '2026-12-20 11:05',
+  },
+];
+
+const INITIAL_AUDIT_LOGS = [
+  {
+    id: 'aud-1',
+    actor: 'Pravin Nanhore',
+    module: 'Orders',
+    action: 'Order Confirmed',
+    details: 'Confirmed ORD-2026-1044 (₹3,220 • Lasalgaon)',
+    severity: 'success',
+    timestamp: '2026-12-22 08:15',
+  },
+  {
+    id: 'aud-2',
+    actor: 'Pravin Nanhore',
+    module: 'Inventory',
+    action: 'Stock Restocked',
+    details: 'Mahadhan Smartek NPK 19:19:19 adjusted +30 units (DFPCL-9921)',
+    severity: 'info',
+    timestamp: '2026-12-15 11:20',
+  },
+  {
+    id: 'aud-3',
+    actor: 'System Alert',
+    module: 'Inventory',
+    action: 'Out of Stock Warning',
+    details: 'Crystal Bavistin Carbendazim 50% WP reached 0 units',
+    severity: 'warning',
+    timestamp: '2026-12-14 18:05',
+  },
+];
+
 export function AppProvider({ children }) {
   const saved = useMemo(() => loadState(), []);
 
@@ -68,6 +128,8 @@ export function AppProvider({ children }) {
   const [soilBookings, setSoilBookings] = useState(saved?.soilBookings || initialSoilBookings);
   const [khataAccounts, setKhataAccounts] = useState(saved?.khataAccounts || initialKhataAccounts);
   const [savedAddresses, setSavedAddresses] = useState(saved?.savedAddresses || initialSavedAddresses);
+  const [inquiries, setInquiries] = useState(saved?.inquiries || INITIAL_INQUIRIES);
+  const [auditLogs, setAuditLogs] = useState(saved?.auditLogs || INITIAL_AUDIT_LOGS);
   const [currentUser, setCurrentUser] = useState(saved?.currentUser || null);
   const [adminToken, setAdminToken] = useState(() => {
     try {
@@ -98,13 +160,38 @@ export function AppProvider({ children }) {
           soilBookings,
           khataAccounts,
           savedAddresses,
+          inquiries,
+          auditLogs,
           currentUser,
         })
       );
     } catch {
       // ignore storage quota errors
     }
-  }, [products, categories, cart, wishlist, orders, coupons, inventoryLogs, settings, refundStatuses, soilBookings, khataAccounts, savedAddresses, currentUser]);
+  }, [products, categories, cart, wishlist, orders, coupons, inventoryLogs, settings, refundStatuses, soilBookings, khataAccounts, savedAddresses, inquiries, auditLogs, currentUser]);
+
+  const recordAuditLog = useCallback(
+    (module, action, details, severity = 'info') => {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const timestamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      setAuditLogs((prev) =>
+        [
+          {
+            id: `aud-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            actor: settings?.adminName || 'Pravin Nanhore',
+            module,
+            action,
+            details,
+            severity,
+            timestamp,
+          },
+          ...prev,
+        ].slice(0, 150)
+      );
+    },
+    [settings?.adminName]
+  );
 
   const showToast = useCallback((message, type = 'success') => {
     const id = Date.now() + Math.random();
@@ -369,9 +456,15 @@ export function AppProvider({ children }) {
           return { ...o, orderStatus: nextStatus, paymentStatus };
         })
       );
+      recordAuditLog(
+        'Orders',
+        'Status Updated',
+        `${orderId} changed to ${nextStatus}`,
+        nextStatus === 'Cancelled' ? 'warning' : 'success'
+      );
       showToast(`Order ${orderId} marked as ${nextStatus}`, 'success');
     },
-    [showToast]
+    [showToast, recordAuditLog]
   );
 
   const assignDelivery = useCallback(
@@ -379,9 +472,10 @@ export function AppProvider({ children }) {
       setOrders((prev) =>
         prev.map((o) => (o.id === orderId ? { ...o, assignedDriver: driverName } : o))
       );
+      recordAuditLog('Delivery', 'Driver Assigned', `${orderId} assigned to ${driverName}`, 'info');
       showToast(`Delivery assigned for ${orderId}`, 'success');
     },
-    [showToast]
+    [showToast, recordAuditLog]
   );
 
   // Admin Product CRUD
@@ -440,9 +534,15 @@ export function AppProvider({ children }) {
         },
         ...prev,
       ]);
+      recordAuditLog(
+        'Inventory',
+        delta >= 0 ? 'Stock Restocked' : 'Stock Reduced',
+        `${prodName || productId} adjusted ${delta >= 0 ? `+${delta}` : delta} (${note})`,
+        delta >= 0 ? 'info' : 'warning'
+      );
       showToast('Stock updated!', 'success');
     },
-    [showToast]
+    [showToast, recordAuditLog]
   );
 
   // Admin Category CRUD
@@ -536,17 +636,19 @@ export function AppProvider({ children }) {
   const updateRefundStatus = useCallback(
     (orderId, status) => {
       setRefundStatuses((prev) => ({ ...prev, [orderId]: status }));
+      recordAuditLog('Payments', 'Refund Updated', `${orderId} refund status set to ${status}`, status === 'Requested' ? 'warning' : 'success');
       showToast(`Refund status updated to ${status}`, 'info');
     },
-    [showToast]
+    [showToast, recordAuditLog]
   );
 
   const updateSettings = useCallback(
     (nextSettings) => {
       setSettings((prev) => ({ ...prev, ...nextSettings }));
+      recordAuditLog('Settings', 'Store Settings Saved', 'Updated storefront identity, tax, or banner configuration', 'info');
       showToast('Settings saved successfully!', 'success');
     },
-    [showToast]
+    [showToast, recordAuditLog]
   );
 
   // Soil Testing Bookings
@@ -567,10 +669,68 @@ export function AppProvider({ children }) {
   const updateSoilBookingStatus = useCallback(
     (id, status) => {
       setSoilBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
+      recordAuditLog('Soil Tests', 'Status Updated', `${id} marked as ${status}`, 'success');
       showToast(`Soil test ${id} marked as ${status}`, 'info');
     },
-    [showToast]
+    [showToast, recordAuditLog]
   );
+
+  const addInquiry = useCallback(
+    (inq) => {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const createdAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      const newInq = {
+        id: `INQ-2026-${Math.floor(310 + Math.random() * 680)}`,
+        name: inq.name.trim(),
+        mobile: inq.mobile.trim(),
+        crop: (inq.crop || 'General Query').trim(),
+        message: inq.message.trim(),
+        status: 'New',
+        createdAt,
+      };
+      setInquiries((prev) => [newInq, ...prev]);
+      recordAuditLog('Inquiries', 'New Inquiry', `${newInq.name} (${newInq.crop}) submitted an inquiry`, 'info');
+      return newInq;
+    },
+    [recordAuditLog]
+  );
+
+  const updateInquiryStatus = useCallback(
+    (id, status) => {
+      setInquiries((prev) => prev.map((i) => (i.id === id ? { ...i, status } : i)));
+      recordAuditLog('Inquiries', 'Status Updated', `${id} marked as ${status}`, status === 'Resolved' ? 'success' : 'info');
+      showToast(`Inquiry ${id} marked as ${status}`, 'info');
+    },
+    [showToast, recordAuditLog]
+  );
+
+  const resetDemoData = useCallback(() => {
+    setProducts(initialProducts);
+    setCategories(initialCategories);
+    setOrders(initialOrders);
+    setCoupons(initialCoupons);
+    setInventoryLogs(initialInventoryLogs);
+    setSettings(initialSettings);
+    setRefundStatuses({});
+    setSoilBookings(initialSoilBookings);
+    setKhataAccounts(initialKhataAccounts);
+    setInquiries(INITIAL_INQUIRIES);
+    setCart([]);
+    setAppliedCoupon(null);
+    setAuditLogs([
+      {
+        id: `aud-${Date.now()}`,
+        actor: settings?.adminName || 'Pravin Nanhore',
+        module: 'Settings',
+        action: 'Demo Data Reset',
+        details: 'Restored catalog, orders, khata, and sample records to default seed state',
+        severity: 'warning',
+        timestamp: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      },
+    ]);
+    showToast('Demo data restored to default seed state.', 'success');
+  }, [settings?.adminName, showToast]);
 
   // Khata / Udhaar Ledger
   const addKhataAccount = useCallback(
@@ -768,6 +928,12 @@ export function AppProvider({ children }) {
     addKhataEntry,
     savedAddresses,
     saveAddress,
+    inquiries,
+    addInquiry,
+    updateInquiryStatus,
+    auditLogs,
+    recordAuditLog,
+    resetDemoData,
     currentUser,
     loginUser,
     logoutUser,

@@ -3,7 +3,7 @@ import { Phone, Mail, MapPin, MessageCircle, Send } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export function ContactPage() {
-  const { settings, showToast } = useApp();
+  const { settings, showToast, addInquiry } = useApp();
   const [form, setForm] = useState({ name: '', mobile: '', crop: '', message: '' });
 
   const handleSubmit = (e) => {
@@ -12,6 +12,7 @@ export function ContactPage() {
       showToast('Please fill in your name, mobile number, and message.', 'error');
       return;
     }
+    addInquiry(form);
     showToast('Thank you! Our agronomy desk will call you shortly.', 'success');
     setForm({ name: '', mobile: '', crop: '', message: '' });
   };

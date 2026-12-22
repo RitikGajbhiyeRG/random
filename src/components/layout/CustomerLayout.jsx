@@ -163,6 +163,13 @@ export function CustomerLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FCFCF8] text-[#25332B] pb-[calc(68px+env(safe-area-inset-bottom))] md:pb-0">
+      {/* Optional Admin-Controlled Notice Banner */}
+      {settings.noticeEnabled && settings.noticeBanner && (
+        <div className="bg-[#173F2A] text-[#FAE9C6] text-[11px] sm:text-xs font-semibold text-center px-4 py-1.5">
+          {settings.noticeBanner}
+        </div>
+      )}
+
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#173F2A]/5">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -193,10 +200,9 @@ export function CustomerLayout() {
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
-                      `h-8 inline-flex items-center px-3 xl:px-3.5 2xl:px-4 rounded-full text-[13px] leading-none whitespace-nowrap transition-all ${
-                        isActive
-                          ? 'bg-white text-[#173F2A] font-semibold shadow-sm'
-                          : 'text-[#4A5B51] hover:text-[#173F2A] font-medium'
+                      `h-8 inline-flex items-center px-3 xl:px-3.5 2xl:px-4 rounded-full text-[13px] leading-none whitespace-nowrap transition-all ${isActive
+                        ? 'bg-white text-[#173F2A] font-semibold shadow-sm'
+                        : 'text-[#4A5B51] hover:text-[#173F2A] font-medium'
                       }`
                     }
                   >
@@ -374,10 +380,9 @@ export function CustomerLayout() {
                     end={item.to === '/'}
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-4 text-lg transition-colors ${
-                        isActive
-                          ? 'text-[#173F2A] font-extrabold'
-                          : 'text-[#25332B] font-semibold hover:text-[#173F2A]'
+                      `flex items-center justify-between py-4 text-lg transition-colors ${isActive
+                        ? 'text-[#173F2A] font-extrabold'
+                        : 'text-[#25332B] font-semibold hover:text-[#173F2A]'
                       }`
                     }
                   >
