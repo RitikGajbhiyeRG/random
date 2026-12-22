@@ -450,11 +450,11 @@ export function CustomerLayout() {
               {/* Brand Identity Glass Card */}
               <div className="lg:col-span-4 rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm p-5 shadow-lg">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#0B1F15] border border-white/10 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="h-12 rounded-xl bg-white px-2.5 py-1 flex items-center justify-center shrink-0 shadow-sm">
                     <img
                       src={advikLogo}
                       alt={settings.shopName}
-                      className="w-full h-full object-contain"
+                      className="h-9 w-auto object-contain select-none"
                     />
                   </div>
                   <span className="text-lg sm:text-xl font-extrabold text-white leading-tight">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { Lock, Mail, Eye, EyeOff, Sprout, ArrowLeft } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import advikLogo from '../../assets/advik-logo.png';
 
 export function AdminLoginPage() {
   const { adminToken, adminLogin, settings } = useApp();
@@ -31,9 +32,9 @@ export function AdminLoginPage() {
       <div className="w-full max-w-md bg-[#FCFCF8] rounded-3xl border border-[#173F2A]/15 shadow-2xl p-7 sm:p-9 space-y-6">
         <div className="text-center space-y-2">
           <img
-            src="/logo.jpg"
+            src={advikLogo}
             alt={settings.shopName}
-            className="h-16 w-auto mx-auto rounded-xl object-contain bg-black p-1 shadow-sm"
+            className="h-14 w-auto mx-auto object-contain select-none"
           />
           <h1 className="text-2xl font-extrabold text-[#173F2A]">{settings.shopName}</h1>
           <p className="text-xs font-semibold text-[#6B7D72] uppercase tracking-wider">

@@ -202,11 +202,11 @@ export function KrushiChatbot({ hasMobileStickyAction = false }) {
             {/* Header */}
             <div className="bg-[#173F2A] text-white px-4 py-3 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-[#0B1F15] border border-white/10 p-1 flex items-center justify-center shrink-0">
+                <div className="h-9 rounded-xl bg-white px-1.5 py-0.5 flex items-center justify-center shrink-0 shadow-sm">
                   <img
                     src={advikLogo}
                     alt={settings.shopName}
-                    className="w-full h-full object-contain"
+                    className="h-7 w-auto object-contain select-none"
                   />
                 </div>
                 <div>
