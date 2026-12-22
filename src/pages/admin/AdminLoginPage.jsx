@@ -3,6 +3,7 @@ import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { Lock, Mail, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import advikLogo from '../../assets/advik-logo.png';
+import { GhibliFarmlandBg } from '../../components/ui/GhibliFarmlandBg';
 
 export function AdminLoginPage() {
   const { adminToken, adminLogin, settings } = useApp();
@@ -28,8 +29,9 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F3E9] flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-[#FCFCF8] rounded-3xl border border-[#173F2A]/15 shadow-2xl p-7 sm:p-9 space-y-6">
+    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden bg-[#6EC1F5]">
+      <GhibliFarmlandBg />
+      <div className="relative z-10 w-full max-w-md bg-[#FCFCF8]/90 backdrop-blur-md rounded-3xl border border-white/70 shadow-2xl p-7 sm:p-8 space-y-5">
         <div className="text-center space-y-2">
           <img
             src={advikLogo}
