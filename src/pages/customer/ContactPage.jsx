@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, MessageCircle, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, Send } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export function ContactPage() {
@@ -69,14 +69,6 @@ export function ContactPage() {
             <div>
               <h3 className="text-sm font-bold text-[#173F2A]">Store Address</h3>
               <p className="text-sm text-[#4A5B51] mt-0.5">{settings.address}</p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl p-5 border border-[#173F2A]/10 shadow-card flex items-start gap-3.5">
-            <Clock className="w-5 h-5 text-[#D99B35] shrink-0 mt-0.5" />
-            <div>
-              <h3 className="text-sm font-bold text-[#173F2A]">Business Hours</h3>
-              <p className="text-sm text-[#4A5B51] mt-0.5">{settings.businessHours}</p>
             </div>
           </div>
         </div>
