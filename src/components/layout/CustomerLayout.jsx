@@ -566,12 +566,12 @@ export function CustomerLayout() {
               </div>
             </div>
 
-            {/* Authorized Dealer Row (Desktop) */}
-            <div className="hidden lg:flex items-center justify-between gap-4 border-t border-white/10 pt-5">
-              <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D99B35] shrink-0">
+            {/* Authorized Dealer Row (Desktop — Center Aligned) */}
+            <div className="hidden lg:flex flex-col items-center justify-center gap-3 border-t border-white/10 pt-5 text-center">
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D99B35]">
                 Authorized Dealer
               </h4>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
                 {[
                   { name: 'Mahadhan', badge: 'M', color: '#D99B35' },
                   { name: 'Bayer', badge: 'B', color: '#15803D' },
@@ -651,12 +651,12 @@ export function CustomerLayout() {
                 </div>
               </div>
 
-              {/* Secure Payments */}
-              <div className="md:col-span-8">
-                <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D99B35] mb-3">
+              {/* Secure Payments (Right Aligned on Desktop) */}
+              <div className="md:col-span-8 md:flex md:flex-col md:items-end">
+                <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D99B35] mb-3 md:text-right">
                   Secure Payments
                 </h4>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center md:justify-end gap-2">
                   <span className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-[11px] font-extrabold italic tracking-wide text-white">
                     UPI
                   </span>
