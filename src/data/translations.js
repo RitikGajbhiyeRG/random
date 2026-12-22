@@ -34,7 +34,7 @@ export const translations = {
 
     // Hero & Home
     heroBadge: 'Trusted Since 2008',
-    heroTitle: 'Quality Seeds, Fertilizers & Crop Care',
+    heroTitle: 'Advik Krushi Kendra',
     heroSubtitle: '100% genuine agri products delivered straight to your farm.',
     heroCtaPrimary: 'Explore All Products',
     heroCtaSecondary: 'Consult Agronomy Expert',
@@ -198,7 +198,7 @@ export const translations = {
 
     // Hero & Home
     heroBadge: '२००८ पासून विश्वासार्ह',
-    heroTitle: 'दर्जेदार बियाणे, खते आणि पीक संरक्षण',
+    heroTitle: 'अद्विक कृषी केंद्र',
     heroSubtitle: '१००% अस्सल कृषी उत्पादने थेट तुमच्या शेतापर्यंत.',
     heroCtaPrimary: 'सर्व उत्पादने पहा',
     heroCtaSecondary: 'कृषी तज्ज्ञांशी बोला',
@@ -362,7 +362,7 @@ export const translations = {
 
     // Hero & Home
     heroBadge: '2008 से विश्वसनीय',
-    heroTitle: 'अच्छे बीज, खाद और फसल सुरक्षा',
+    heroTitle: 'अद्विक कृषि केंद्र',
     heroSubtitle: '100% असली कृषि उत्पाद सीधे आपके खेत तक।',
     heroCtaPrimary: 'सभी उत्पाद देखें',
     heroCtaSecondary: 'कृषि विशेषज्ञ से सलाह लें',

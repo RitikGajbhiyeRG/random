@@ -9,7 +9,11 @@ import {
   Globe,
   ChevronDown,
   Sprout,
-  PackageCheck,
+  Award,
+  Leaf,
+  FlaskConical,
+  LayoutGrid,
+  Clock,
   ShieldCheck,
   Phone,
   Mail,
@@ -31,6 +35,8 @@ export function CustomerLayout() {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [footerCatOpen, setFooterCatOpen] = useState(true);
+  const [footerLinksOpen, setFooterLinksOpen] = useState(true);
   const langMenuRef = useRef(null);
   const progressRef = useRef(null);
   const cartBtnRef = useRef(null);
@@ -130,7 +136,7 @@ export function CustomerLayout() {
     currentUser
       ? { to: '/orders', label: 'Orders', icon: ClipboardList }
       : { to: '/account', label: t('login'), icon: User },
-    { to: '/cart', label: 'Cart', icon: ShoppingCart, badge: cartDetails.itemCount },
+    { to: '/contact', label: 'Contact', icon: Phone },
   ];
 
   return (
@@ -340,81 +346,359 @@ export function CustomerLayout() {
 
       {/* Footer */}
       {!hideFooter && (
-        <footer className="bg-[#173F2A] text-[#F5F3E9] mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div>
-            <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-[#D99B35] text-[#173F2A] flex items-center justify-center">
-                <Sprout className="w-5 h-5" />
+        <footer
+          className="relative overflow-hidden text-[#F5F3E9] mt-16 border-t border-white/10"
+          style={{ background: 'linear-gradient(180deg, #173F2A 0%, #0D2719 100%)' }}
+        >
+          {/* Subtle Botanical Watermark Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 top-10 w-80 h-80 rounded-full blur-3xl"
+            style={{ background: 'rgba(217, 155, 53, 0.08)' }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-24 bottom-12 w-72 h-72 rounded-full blur-3xl"
+            style={{ background: 'rgba(46, 117, 77, 0.16)' }}
+          />
+
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 sm:pt-12 sm:pb-8 space-y-6 sm:space-y-8">
+            {/* Top Grid: Brand Card + Links + Contact Card */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+              {/* Brand Identity Glass Card */}
+              <div className="lg:col-span-4 rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm p-5 shadow-lg">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-[#0B1F15] border border-white/10 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img
+                      src={advikLogo}
+                      alt={settings.shopName}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <span className="text-lg sm:text-xl font-extrabold text-white leading-tight">
+                    {settings.shopName}
+                  </span>
+                </div>
+                <p className="mt-3.5 text-[13px] text-[#D5E6DB] leading-relaxed">
+                  Serving Maharashtra’s progressive farmers since 2008 with 100% genuine fertilizers, crop protection medicines, and certified seeds.
+                </p>
+                <div className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-[#D99B35]/30 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-[#FAE9C6]">
+                  <Award className="w-3.5 h-3.5 text-[#D99B35] shrink-0" />
+                  <span>Authorized & Trusted Since 2008</span>
+                </div>
               </div>
-              <span className="text-lg font-extrabold text-white">{settings.shopName}</span>
+
+              {/* Authorized Dealer Pills (mobile sits right under brand card) */}
+              <div className="lg:hidden">
+                <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D99B35] mb-3">
+                  Authorized Dealer
+                </h4>
+                <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-thin">
+                  {[
+                    { name: 'Mahadhan', badge: 'M', color: '#D99B35' },
+                    { name: 'Bayer', badge: 'B', color: '#15803D' },
+                    { name: 'Syngenta', badge: 'S', color: '#0369A1' },
+                    { name: 'IFFCO', badge: 'I', color: '#166534' },
+                    { name: 'FMC', badge: 'F', color: '#B91C1C' },
+                    { name: 'Coromandel', badge: 'C', color: '#92400E' },
+                  ].map((brand) => (
+                    <span
+                      key={brand.name}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#D99B35]/40 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0"
+                    >
+                      <span
+                        className="w-5 h-5 rounded-full bg-white text-[10px] font-extrabold flex items-center justify-center shrink-0"
+                        style={{ color: brand.color }}
+                      >
+                        {brand.badge}
+                      </span>
+                      {brand.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Shop by Category & Quick Links */}
+              <div className="lg:col-span-4 grid grid-cols-2 gap-5 sm:gap-6">
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setFooterCatOpen((v) => !v)}
+                    className="w-full flex items-center justify-between text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#D99B35] pb-2.5 border-b border-white/10"
+                  >
+                    <span>{t('shopByCategory')}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform sm:hidden ${
+                        footerCatOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  <ul
+                    className={`mt-3 space-y-2.5 text-[13px] text-[#E4EFE8] ${
+                      footerCatOpen ? 'block' : 'hidden sm:block'
+                    }`}
+                  >
+                    <li>
+                      <Link to="/category/fertilizers" className="inline-flex items-center gap-2 hover:text-[#FAE9C6] transition-colors">
+                        <Leaf className="w-3.5 h-3.5 text-[#D99B35] shrink-0" />
+                        <span>{t('catFertilizers')}</span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/category/medicines" className="inline-flex items-center gap-2 hover:text-[#FAE9C6] transition-colors">
+                        <FlaskConical className="w-3.5 h-3.5 text-[#D99B35] shrink-0" />
+                        <span>{t('catMedicines')}</span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/category/seeds" className="inline-flex items-center gap-2 hover:text-[#FAE9C6] transition-colors">
+                        <Sprout className="w-3.5 h-3.5 text-[#D99B35] shrink-0" />
+                        <span>{t('catSeeds')}</span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/products" className="inline-flex items-center gap-2 hover:text-[#FAE9C6] transition-colors">
+                        <LayoutGrid className="w-3.5 h-3.5 text-[#D99B35] shrink-0" />
+                        <span>{t('navProducts')}</span>
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setFooterLinksOpen((v) => !v)}
+                    className="w-full flex items-center justify-between text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#D99B35] pb-2.5 border-b border-white/10"
+                  >
+                    <span>Quick Links</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform sm:hidden ${
+                        footerLinksOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  <ul
+                    className={`mt-3 space-y-2.5 text-[13px] text-[#E4EFE8] ${
+                      footerLinksOpen ? 'block' : 'hidden sm:block'
+                    }`}
+                  >
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
+                      {currentUser ? (
+                        <Link to="/orders" className="hover:text-[#FAE9C6] transition-colors">
+                          {t('navOrders')}
+                        </Link>
+                      ) : (
+                        <Link to="/account" className="hover:text-[#FAE9C6] transition-colors">
+                          {t('login')}
+                        </Link>
+                      )}
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
+                      <Link to="/about" className="hover:text-[#FAE9C6] transition-colors">
+                        {t('navAbout')}
+                      </Link>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
+                      <Link to="/contact" className="hover:text-[#FAE9C6] transition-colors">
+                        Contact Us
+                      </Link>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
+                      <Link to="/privacy-policy" className="hover:text-[#FAE9C6] transition-colors">
+                        Privacy Policy
+                      </Link>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
+                      <Link to="/terms" className="hover:text-[#FAE9C6] transition-colors">
+                        Terms & Conditions
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Contact Us Glass Card */}
+              <div className="lg:col-span-4">
+                <h4 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#D99B35] mb-3">
+                  Contact Us
+                </h4>
+                <div className="rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm p-4 space-y-3 text-[13px] text-[#E4EFE8]">
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#D99B35] shrink-0 mt-0.5" />
+                    <div className="leading-snug">
+                      <span>{settings.address}</span>{' '}
+                      <a
+                        href="https://www.google.com/maps/dir/?api=1&destination=20.0797,74.1071"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 ml-1 mt-1 rounded-full border border-[#D99B35]/40 bg-[#D99B35]/20 hover:bg-[#D99B35]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#FAE9C6] transition-colors"
+                      >
+                        <MapPin className="w-3 h-3 text-[#D99B35]" />
+                        View on Map
+                      </a>
+                    </div>
+                  </div>
+                  <a
+                    href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                    className="flex items-center gap-2.5 hover:text-[#FAE9C6] transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-[#D99B35] shrink-0" />
+                    <span>{settings.phone}</span>
+                  </a>
+                  <a
+                    href={`mailto:${settings.email}`}
+                    className="flex items-center gap-2.5 hover:text-[#FAE9C6] transition-colors break-all"
+                  >
+                    <Mail className="w-4 h-4 text-[#D99B35] shrink-0" />
+                    <span>{settings.email}</span>
+                  </a>
+                  <div className="flex items-center gap-2.5 text-xs text-[#D5E6DB]">
+                    <Clock className="w-4 h-4 text-[#D99B35] shrink-0" />
+                    <span>{settings.businessHours}</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p className="text-sm text-[#D5E6DB] leading-relaxed">
-              Serving Maharashtra’s progressive farmers since 2008 with 100% genuine fertilizers, crop protection medicines, and certified seeds.
-            </p>
-            <div className="mt-4 flex items-center gap-2 text-xs text-[#FAE9C6]">
-              <ShieldCheck className="w-4 h-4 text-[#D99B35]" />
-              <span>Authorized Dealer: Mahadhan, Bayer, Syngenta, IFFCO</span>
+
+            {/* Authorized Dealer Row (Desktop) */}
+            <div className="hidden lg:flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D99B35] shrink-0">
+                Authorized Dealer
+              </h4>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {[
+                  { name: 'Mahadhan', badge: 'M', color: '#D99B35' },
+                  { name: 'Bayer', badge: 'B', color: '#15803D' },
+                  { name: 'Syngenta', badge: 'S', color: '#0369A1' },
+                  { name: 'IFFCO', badge: 'I', color: '#166534' },
+                  { name: 'FMC', badge: 'F', color: '#B91C1C' },
+                  { name: 'Coromandel', badge: 'C', color: '#92400E' },
+                ].map((brand) => (
+                  <span
+                    key={brand.name}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#D99B35]/35 bg-white/5 px-3 py-1 text-xs font-semibold text-white"
+                  >
+                    <span
+                      className="w-5 h-5 rounded-full bg-white text-[10px] font-extrabold flex items-center justify-center shrink-0"
+                      style={{ color: brand.color }}
+                    >
+                      {brand.badge}
+                    </span>
+                    {brand.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Social Links & Secure Payments */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center border-t border-white/10 pt-5">
+              {/* Connect With Us */}
+              <div className="md:col-span-4">
+                <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D99B35] mb-3">
+                  Connect With Us
+                </h4>
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="WhatsApp"
+                    className="w-9 h-9 rounded-full border border-[#D99B35]/40 bg-white/5 hover:bg-[#D99B35] text-[#D99B35] hover:text-[#0B1F15] flex items-center justify-center transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://facebook.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Facebook"
+                    className="w-9 h-9 rounded-full border border-[#D99B35]/40 bg-white/5 hover:bg-[#D99B35] text-[#D99B35] hover:text-[#0B1F15] flex items-center justify-center transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                      <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.5-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13H10v8h3.5Z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="YouTube"
+                    className="w-9 h-9 rounded-full border border-[#D99B35]/40 bg-white/5 hover:bg-[#D99B35] text-[#D99B35] hover:text-[#0B1F15] flex items-center justify-center transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                      <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram"
+                    className="w-9 h-9 rounded-full border border-[#D99B35]/40 bg-white/5 hover:bg-[#D99B35] text-[#D99B35] hover:text-[#0B1F15] flex items-center justify-center transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              {/* Secure Payments */}
+              <div className="md:col-span-8">
+                <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D99B35] mb-3">
+                  Secure Payments
+                </h4>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-[11px] font-extrabold italic tracking-wide text-white">
+                    UPI
+                  </span>
+                  <span className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-[11px] font-bold italic text-white">
+                    RuPay
+                  </span>
+                  <span className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-[11px] font-extrabold tracking-wider text-white">
+                    VISA
+                  </span>
+                  <span className="inline-flex items-center rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5" aria-label="Mastercard">
+                    <span className="w-3.5 h-3.5 rounded-full bg-red-500/90" />
+                    <span className="w-3.5 h-3.5 -ml-1.5 rounded-full bg-amber-400/90" />
+                  </span>
+                  <span className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] leading-tight font-semibold text-[#E4EFE8] text-center">
+                    Cash on<br />Delivery
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D99B35]/30 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-[#D5E6DB]">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#D99B35] shrink-0" />
+                    100% Safe & Secure Checkout
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Krushi AI Prompt Pill */}
+            <div className="pt-1 flex justify-center">
+              <Link
+                to="/advisory"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D99B35]/50 bg-[#0B1F15]/60 hover:bg-[#0B1F15] px-4 py-2 text-xs font-medium text-[#FAE9C6] shadow-md transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-[#D99B35] shrink-0" />
+                <span className="font-bold text-white">Krushi AI</span>
+                <span className="text-[#D99B35]">•</span>
+                <span className="text-[#D5E6DB]">Ask about farming, crops & fertilizers</span>
+              </Link>
+            </div>
+
+            {/* Bottom Copyright */}
+            <div className="border-t border-white/10 pt-4 text-center text-[11px] text-[#ABD0B9]">
+              © {new Date().getFullYear()} {settings.shopName}. All rights reserved.
             </div>
           </div>
-
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#D99B35] mb-4">
-              {t('shopByCategory')}
-            </h4>
-            <ul className="space-y-2.5 text-sm text-[#D5E6DB]">
-              <li><Link to="/category/fertilizers" className="hover:text-white transition-colors">{t('catFertilizers')}</Link></li>
-              <li><Link to="/category/medicines" className="hover:text-white transition-colors">{t('catMedicines')}</Link></li>
-              <li><Link to="/category/seeds" className="hover:text-white transition-colors">{t('catSeeds')}</Link></li>
-              <li><Link to="/products" className="hover:text-white transition-colors">{t('navProducts')}</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#D99B35] mb-4">
-              Quick Links
-            </h4>
-            <ul className="space-y-2.5 text-sm text-[#D5E6DB]">
-              {currentUser ? (
-                <li><Link to="/orders" className="hover:text-white transition-colors">{t('navOrders')}</Link></li>
-              ) : (
-                <li><Link to="/account" className="hover:text-white transition-colors">{t('login')}</Link></li>
-              )}
-              <li><Link to="/about" className="hover:text-white transition-colors">{t('navAbout')}</Link></li>
-              <li><Link to="/contact" className="hover:text-white transition-colors">{t('navContact')}</Link></li>
-              <li><Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="hover:text-white transition-colors">Terms & Conditions</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#D99B35] mb-4">
-              {t('navContact')}
-            </h4>
-            <ul className="space-y-3 text-sm text-[#D5E6DB]">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#D99B35] shrink-0 mt-0.5" />
-                <span>{settings.address}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#D99B35] shrink-0" />
-                <span>{settings.phone}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#D99B35] shrink-0" />
-                <span>{settings.email}</span>
-              </li>
-              <li className="flex items-center gap-2.5 text-xs text-[#FAE9C6]">
-                <PackageCheck className="w-4 h-4 text-[#D99B35] shrink-0" />
-                <span>{settings.businessHours}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-white/10 py-4 px-4 text-center text-xs text-[#ABD0B9]">
-          © {new Date().getFullYear()} {settings.shopName}. All rights reserved. • Frontend Demo Prototype (LocalStorage Persistence)
-        </div>
         </footer>
       )}
 

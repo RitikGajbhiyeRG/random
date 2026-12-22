@@ -234,7 +234,7 @@ export function HomePage() {
                 </span>
                 <span className="text-white/35">•</span>
                 <span>18+ Yrs Experience</span>
-                <span className="text-white/35">•</span>
+                <span className="text-white/35 hidden sm:inline">•</span>
                 <span>24–48h Dispatch</span>
               </div>
             </div>
