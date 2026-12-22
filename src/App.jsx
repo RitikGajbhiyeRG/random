@@ -4,6 +4,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { AppProvider } from './context/AppContext';
 import { ToastContainer } from './components/ui/ToastContainer';
 import { ConfirmDialog } from './components/ui/ConfirmDialog';
+import { SplashScreen } from './components/ui/SplashScreen';
 
 import { CustomerLayout } from './components/layout/CustomerLayout';
 import { HomePage } from './pages/customer/HomePage';
@@ -42,6 +43,7 @@ export function App() {
     <LanguageProvider>
       <AppProvider>
         <BrowserRouter>
+          <SplashScreen />
           <Routes>
             {/* Customer Storefront */}
             <Route element={<CustomerLayout />}>
