@@ -68,101 +68,118 @@ export function ProductsPage() {
     setSearchParams({});
   };
 
+  const hasActiveFilters =
+    selectedCategory !== 'all' || maxPrice < 4000 || inStockOnly || wishlistOnly || query.trim() !== '';
+
   const filterPanel = (
-    <div className="bg-white rounded-2xl border border-[#173F2A]/10 p-5 space-y-5 shadow-card">
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-bold text-[#173F2A] flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4" />
+    <div className="bg-white rounded-2xl border border-[#173F2A]/10 p-4 sm:p-5 space-y-5 shadow-card">
+      <div className="flex items-center justify-between pb-3 border-b border-[#173F2A]/10">
+        <h3 className="text-sm font-extrabold text-[#173F2A] flex items-center gap-2">
+          <SlidersHorizontal className="w-4 h-4 text-[#D99B35]" />
           {t('filters')}
         </h3>
-        <button
-          type="button"
-          onClick={clearAll}
-          className="text-xs font-semibold text-[#D99B35] hover:underline"
-        >
-          {t('clearFilters')}
-        </button>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={clearAll}
+            className="text-xs font-bold text-[#D99B35] hover:underline"
+          >
+            {t('clearFilters')}
+          </button>
+        )}
       </div>
 
-      {/* Category Filter */}
+      {/* Category Pills */}
       <div>
-        <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B7D72] mb-3">
+        <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#6B7D72] mb-2.5">
           {t('category')}
         </h4>
-        <div className="space-y-2">
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <input
-              type="radio"
-              name="category"
-              checked={selectedCategory === 'all'}
-              onChange={() => setSelectedCategory('all')}
-              className="accent-[#173F2A]"
-            />
-            <span className="font-medium">{t('allCategories')}</span>
-          </label>
-          {categories.map((cat) => (
-            <label key={cat.id} className="flex items-center gap-2.5 text-sm cursor-pointer">
-              <input
-                type="radio"
-                name="category"
-                checked={selectedCategory === cat.slug}
-                onChange={() => setSelectedCategory(cat.slug)}
-                className="accent-[#173F2A]"
-              />
-              <span className="font-medium">{getLocalized(cat.name)}</span>
-            </label>
-          ))}
+        <div className="flex flex-col gap-1.5">
+          {[
+            { slug: 'all', label: t('allCategories') },
+            ...categories.map((cat) => ({ slug: cat.slug, label: getLocalized(cat.name) })),
+          ].map((item) => {
+            const active = selectedCategory === item.slug;
+            return (
+              <button
+                key={item.slug}
+                type="button"
+                onClick={() => setSelectedCategory(item.slug)}
+                className={`w-full text-left px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors ${
+                  active
+                    ? 'bg-[#173F2A] text-white'
+                    : 'bg-[#F5F3E9]/70 text-[#25332B] hover:bg-[#EEF5F0] hover:text-[#173F2A]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Price Range */}
+      {/* Quick Budget Pills */}
       <div>
-        <div className="flex items-center justify-between mb-2">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B7D72]">
-            {t('priceRange')}
-          </h4>
-          <span className="text-xs font-bold text-[#173F2A]">Up to ₹{maxPrice}</span>
-        </div>
-        <input
-          type="range"
-          min={200}
-          max={4000}
-          step={100}
-          value={maxPrice}
-          onChange={(e) => setMaxPrice(Number(e.target.value))}
-          className="w-full accent-[#173F2A]"
-        />
-        <div className="flex justify-between text-[11px] text-[#6B7D72] mt-1">
-          <span>₹200</span>
-          <span>₹4,000+</span>
-        </div>
-      </div>
-
-      {/* Availability */}
-      <div>
-        <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B7D72] mb-3">
-          {t('availability')}
+        <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#6B7D72] mb-2.5">
+          Price
         </h4>
-        <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-          <input
-            type="checkbox"
-            checked={inStockOnly}
-            onChange={(e) => setInStockOnly(e.target.checked)}
-            className="rounded accent-[#173F2A]"
-          />
-          <span className="font-medium">{t('inStockOnly')}</span>
-        </label>
-        <label className="flex items-center gap-2.5 text-sm cursor-pointer mt-2.5">
-          <input
-            type="checkbox"
-            checked={wishlistOnly}
-            onChange={(e) => setWishlistOnly(e.target.checked)}
-            className="rounded accent-[#173F2A]"
-          />
-          <span className="font-medium">
-            {t('wishlist')} ({wishlist.length})
+        <div className="grid grid-cols-2 gap-1.5">
+          {[
+            { value: 4000, label: 'All Prices' },
+            { value: 500, label: 'Under ₹500' },
+            { value: 1000, label: 'Under ₹1,000' },
+            { value: 2000, label: 'Under ₹2,000' },
+          ].map((opt) => {
+            const active = maxPrice === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setMaxPrice(opt.value)}
+                className={`px-2.5 py-2 rounded-xl text-xs font-semibold transition-colors border ${
+                  active
+                    ? 'bg-[#173F2A] text-white border-[#173F2A]'
+                    : 'bg-[#FCFCF8] text-[#25332B] border-[#173F2A]/10 hover:border-[#173F2A]/30'
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Simple Toggle Switches */}
+      <div className="pt-3 border-t border-[#173F2A]/10 space-y-2.5">
+        <button
+          type="button"
+          onClick={() => setInStockOnly((v) => !v)}
+          className="w-full flex items-center justify-between text-sm font-semibold text-[#25332B]"
+        >
+          <span>{t('inStockOnly')}</span>
+          <span
+            className={`w-10 h-5.5 rounded-full p-0.5 transition-colors flex items-center ${
+              inStockOnly ? 'bg-[#173F2A] justify-end' : 'bg-[#D5DFD8] justify-start'
+            }`}
+          >
+            <span className="w-4 h-4 rounded-full bg-white shadow-sm block" />
           </span>
-        </label>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setWishlistOnly((v) => !v)}
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-colors border ${
+            wishlistOnly
+              ? 'bg-[#FAE9C6]/50 border-[#D99B35] text-[#173F2A]'
+              : 'bg-[#FCFCF8] border-[#173F2A]/10 text-[#4A5B51] hover:border-[#173F2A]/25'
+          }`}
+        >
+          <span>{t('wishlist')}</span>
+          <span className="px-2 py-0.5 rounded-full bg-white text-[#173F2A] text-[11px] font-extrabold">
+            {wishlist.length}
+          </span>
+        </button>
       </div>
     </div>
   );
