@@ -26,6 +26,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
 import advikLogo from '../../assets/advik-logo.png';
+import { KrushiChatbot } from '../ui/KrushiChatbot';
 import { gsap, prefersReducedMotion } from '../../utils/gsap';
 
 export function CustomerLayout() {
@@ -772,23 +773,8 @@ export function CustomerLayout() {
         </footer>
       )}
 
-      {/* Floating WhatsApp Agronomy Expert Button */}
-      <a
-        href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-          `Namaste ${settings.shopName}, I need crop advisory / product information.`
-        )}`}
-        target="_blank"
-        rel="noreferrer"
-        className={`fixed ${hasMobileStickyAction
-          ? 'bottom-[calc(136px+env(safe-area-inset-bottom))]'
-          : 'bottom-[calc(76px+env(safe-area-inset-bottom))]'
-          } md:bottom-5 right-3.5 md:right-5 z-40 inline-flex items-center gap-2 p-3 md:px-4 md:py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-lg transition-transform hover:scale-105`}
-        title="Chat on WhatsApp"
-        aria-label="Chat on WhatsApp"
-      >
-        <MessageCircle className="w-5 h-5 md:w-4 md:h-4" />
-        <span className="hidden md:inline">WhatsApp Expert</span>
-      </a>
+      {/* Floating Krushi AI Chatbot (WhatsApp icon sits inside above its input bar) */}
+      <KrushiChatbot hasMobileStickyAction={hasMobileStickyAction} />
 
       {/* Sticky Mobile Bottom Navigation Bar */}
       <nav
