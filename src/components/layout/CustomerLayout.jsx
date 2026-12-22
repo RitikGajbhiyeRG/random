@@ -166,45 +166,48 @@ export function CustomerLayout() {
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#173F2A]/5">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-[72px] flex items-center justify-between gap-3 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-4">
-            {/* Logo */}
-            <Link
-              to="/"
-              className="shrink-0 flex items-center justify-self-start"
-              aria-label={settings.shopName}
-            >
-              <img
-                src={advikLogo}
-                alt={settings.shopName}
-                className="h-10 sm:h-11 xl:h-12 w-auto object-contain select-none"
-              />
-            </Link>
+          <div className="h-[72px] flex items-center justify-between gap-4">
+            {/* Left Group: Logo + Navigation Menu */}
+            <div className="flex items-center gap-4 xl:gap-6 min-w-0">
+              {/* Logo */}
+              <Link
+                to="/"
+                className="shrink-0 flex items-center"
+                aria-label={settings.shopName}
+              >
+                <img
+                  src={advikLogo}
+                  alt={settings.shopName}
+                  className="h-10 sm:h-11 xl:h-12 w-auto object-contain select-none"
+                />
+              </Link>
 
-            {/* Center Pill Navigation (Desktop — mathematically centered on xl+) */}
-            <nav
-              aria-label="Primary Navigation"
-              className="hidden lg:flex items-center justify-self-center h-10 bg-[#F3F5F4] border border-[#173F2A]/10 rounded-full p-1 gap-0.5 shrink-0"
-            >
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) =>
-                    `h-8 inline-flex items-center px-3 xl:px-3.5 2xl:px-4 rounded-full text-[13px] leading-none whitespace-nowrap transition-all ${
-                      isActive
-                        ? 'bg-white text-[#173F2A] font-semibold shadow-sm'
-                        : 'text-[#4A5B51] hover:text-[#173F2A] font-medium'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
+              {/* Left-Aligned Pill Navigation (Desktop) */}
+              <nav
+                aria-label="Primary Navigation"
+                className="hidden lg:flex items-center h-10 bg-[#F3F5F4] border border-[#173F2A]/10 rounded-full p-1 gap-0.5 shrink-0"
+              >
+                {navItems.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) =>
+                      `h-8 inline-flex items-center px-3 xl:px-3.5 2xl:px-4 rounded-full text-[13px] leading-none whitespace-nowrap transition-all ${
+                        isActive
+                          ? 'bg-white text-[#173F2A] font-semibold shadow-sm'
+                          : 'text-[#4A5B51] hover:text-[#173F2A] font-medium'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </nav>
+            </div>
 
             {/* Right Utility Actions (uniform 40px height) */}
-            <div className="flex items-center justify-end justify-self-end gap-2 shrink-0">
+            <div className="flex items-center justify-end gap-2 shrink-0 ml-auto">
               {/* Compact Pill Search with Autocomplete */}
               <SmartSearchBar
                 variant="header-desktop"
