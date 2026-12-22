@@ -3,20 +3,18 @@ import { Link } from 'react-router-dom';
 import {
   User,
   LogOut,
+  LogIn,
   Package,
   Heart,
   MapPin,
   Plus,
   Phone,
   ArrowRight,
-  Smartphone,
-  Lock,
   UserPlus,
   Sprout,
   Store,
   Eye,
   EyeOff,
-  CheckCircle2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -42,6 +40,29 @@ function saveRegisteredUser(user) {
   }
 }
 
+function GoogleIcon() {
+  return (
+    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+      />
+    </svg>
+  );
+}
+
 export function AccountPage() {
   const {
     currentUser,
@@ -56,16 +77,10 @@ export function AccountPage() {
   } = useApp();
   const { t, language } = useLanguage();
 
-  const [tab, setTab] = useState('otp'); // 'otp' | 'password' | 'signup'
+  const [tab, setTab] = useState('login'); // 'login' | 'signup'
   const [accountType, setAccountType] = useState('farmer'); // 'farmer' | 'partner'
 
-  // Phone OTP state
-  const [otpMobile, setOtpMobile] = useState('');
-  const [otpSent, setOtpSent] = useState(false);
-  const [generatedOtp, setGeneratedOtp] = useState('');
-  const [enteredOtp, setEnteredOtp] = useState('');
-
-  // Password login state
+  // Login (Mobile/Email + Password) state
   const [pwForm, setPwForm] = useState({ identifier: '', password: '' });
   const [showPw, setShowPw] = useState(false);
 
@@ -92,39 +107,6 @@ export function AccountPage() {
 
   const roleLabel = accountType === 'partner' ? 'Bulk / FPO Partner' : 'Farmer / Buyer';
 
-  const handleSendOtp = (e) => {
-    e.preventDefault();
-    const digits = otpMobile.replace(/\D/g, '').slice(-10);
-    if (digits.length !== 10) {
-      showToast('Please enter a valid 10-digit mobile number.', 'error');
-      return;
-    }
-    const code = String(Math.floor(1000 + Math.random() * 9000));
-    setOtpMobile(digits);
-    setGeneratedOtp(code);
-    setEnteredOtp('');
-    setOtpSent(true);
-    showToast(`Demo OTP sent: ${code}`, 'success');
-  };
-
-  const handleVerifyOtp = (e) => {
-    e.preventDefault();
-    if (enteredOtp.trim() !== generatedOtp) {
-      showToast('Invalid OTP. Please check the 4-digit code.', 'error');
-      return;
-    }
-    const existing = loadRegisteredUsers().find((u) => u.mobile === otpMobile);
-    const userPayload = {
-      name: existing?.name || (accountType === 'partner' ? 'FPO Partner' : 'Farmer Member'),
-      mobile: otpMobile,
-      email: existing?.email || '',
-      accountType: existing?.accountType || accountType,
-    };
-    loginUser(userPayload);
-    setOtpSent(false);
-    setEnteredOtp('');
-  };
-
   const handlePasswordLogin = (e) => {
     e.preventDefault();
     const rawId = pwForm.identifier.trim();
@@ -140,7 +122,7 @@ export function AccountPage() {
         (u.email && u.email.toLowerCase() === rawId.toLowerCase())
     );
     if (match && match.password && match.password !== pwForm.password) {
-      showToast('Incorrect password. Try again or use Phone OTP.', 'error');
+      showToast('Incorrect password. Please try again.', 'error');
       return;
     }
     loginUser({
@@ -149,6 +131,10 @@ export function AccountPage() {
       email: match?.email || (rawId.includes('@') ? rawId : ''),
       accountType: match?.accountType || accountType,
     });
+  };
+
+  const handleGooglePlaceholder = () => {
+    showToast('Google Sign-In will be enabled soon once OAuth is connected.', 'info');
   };
 
   const handleSignup = (e) => {
@@ -248,13 +234,39 @@ export function AccountPage() {
       </div>
     );
 
+    const googleButtonBlock = (
+      <div className="space-y-3 pt-1">
+        <div className="relative flex items-center">
+          <div className="flex-grow border-t border-[#173F2A]/10" />
+          <span className="shrink-0 mx-3 text-[11px] font-semibold uppercase tracking-wider text-[#6B7D72]">
+            {language === 'mr' ? 'किंवा' : language === 'hi' ? 'या' : 'OR'}
+          </span>
+          <div className="flex-grow border-t border-[#173F2A]/10" />
+        </div>
+        <button
+          type="button"
+          onClick={handleGooglePlaceholder}
+          className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#F5F3E9] border border-[#173F2A]/15 text-[#173F2A] font-bold text-sm transition-colors inline-flex items-center justify-center gap-2.5 shadow-sm active:scale-[0.99]"
+        >
+          <GoogleIcon />
+          <span>
+            {language === 'mr'
+              ? 'Google ने सुरू ठेवा'
+              : language === 'hi'
+              ? 'Google से जारी रखें'
+              : 'Continue with Google'}
+          </span>
+        </button>
+      </div>
+    );
+
     return (
       <div className="bg-[#FCFCF8] lg:min-h-[calc(100dvh-75px)] flex items-center py-8 sm:py-10 lg:py-6">
         <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             {/* LEFT: Deep Forest Atmospheric Visual Card */}
             <div
-              className="md:col-span-5 relative rounded-3xl overflow-hidden text-white p-8 sm:p-10 flex flex-col items-center justify-center text-center shadow-card-hover min-h-[260px] md:min-h-[390px]"
+              className="md:col-span-5 relative rounded-3xl overflow-hidden text-white p-8 sm:p-10 flex flex-col items-center justify-center text-center shadow-card-hover min-h-[250px] md:min-h-[410px]"
               style={{
                 background:
                   'radial-gradient(circle at 82% 16%, rgba(217, 155, 53, 0.22) 0%, rgba(23, 63, 42, 0) 42%), radial-gradient(circle at 18% 85%, rgba(46, 117, 77, 0.45) 0%, rgba(11, 31, 21, 0) 50%), linear-gradient(155deg, #173F2A 0%, #0D2719 52%, #07160E 100%)',
@@ -277,16 +289,15 @@ export function AccountPage() {
 
             {/* RIGHT: Elevated Clean Tabbed Auth Form Card */}
             <div className="md:col-span-7 bg-white rounded-3xl border border-[#173F2A]/10 shadow-card-hover p-5 sm:p-7 flex flex-col justify-center">
-              {/* 3-Tab Segmented Switcher */}
+              {/* 2-Tab Segmented Switcher (Login | Sign Up) */}
               <div
                 role="tablist"
                 aria-label="Account Access Options"
-                className="grid grid-cols-3 bg-[#F3F5F4] rounded-2xl p-1 gap-1 mb-5"
+                className="grid grid-cols-2 bg-[#F3F5F4] rounded-2xl p-1 gap-1 mb-5"
               >
                 {[
-                  { id: 'otp', label: 'Phone OTP', icon: Smartphone },
-                  { id: 'password', label: 'Password', icon: Lock },
-                  { id: 'signup', label: 'Sign Up', icon: UserPlus },
+                  { id: 'login', label: language === 'mr' ? 'लॉगिन' : language === 'hi' ? 'लॉगिन' : 'Login', icon: LogIn },
+                  { id: 'signup', label: language === 'mr' ? 'साइन अप' : language === 'hi' ? 'साइन अप' : 'Sign Up', icon: UserPlus },
                 ].map((item) => {
                   const Icon = item.icon;
                   const active = tab === item.id;
@@ -296,11 +307,8 @@ export function AccountPage() {
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      onClick={() => {
-                        setTab(item.id);
-                        setOtpSent(false);
-                      }}
-                      className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-[13px] transition-all whitespace-nowrap ${
+                      onClick={() => setTab(item.id)}
+                      className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-[13px] transition-all whitespace-nowrap ${
                         active
                           ? 'bg-white text-[#173F2A] font-bold shadow-sm'
                           : 'text-[#4A5B51] font-semibold hover:text-[#173F2A]'
@@ -313,87 +321,13 @@ export function AccountPage() {
                 })}
               </div>
 
-              {/* TAB 1: PHONE OTP */}
-              {tab === 'otp' && (
-                <form
-                  onSubmit={otpSent ? handleVerifyOtp : handleSendOtp}
-                  className="space-y-4"
-                >
+              {/* TAB 1: LOGIN (Mobile / Email + Password + Google Ready) */}
+              {tab === 'login' && (
+                <form onSubmit={handlePasswordLogin} className="space-y-3.5">
                   {accountTypePicker}
 
-                  {!otpSent ? (
-                    <div>
-                      <label className="block text-xs font-bold text-[#173F2A] mb-1.5">
-                        Mobile Number
-                      </label>
-                      <div className="flex rounded-xl border border-[#173F2A]/15 bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#173F2A]/20 focus-within:border-[#173F2A]/40">
-                        <span className="px-3.5 py-2.5 bg-[#F5F3E9]/70 border-r border-[#173F2A]/15 text-sm font-semibold text-[#25332B] flex items-center shrink-0">
-                          +91
-                        </span>
-                        <input
-                          type="tel"
-                          required
-                          inputMode="numeric"
-                          autoComplete="tel"
-                          maxLength={10}
-                          value={otpMobile}
-                          onChange={(e) => setOtpMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                          placeholder="Enter 10-digit mobile number"
-                          className="flex-1 min-w-0 px-3.5 py-2.5 text-base sm:text-sm text-[#25332B] placeholder:text-[#8A9A90] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#4A5B51] bg-[#EEF5F0] border border-[#173F2A]/10 rounded-xl px-3.5 py-2.5">
-                        <span className="flex items-center gap-1.5 min-w-0">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
-                          <span className="truncate">
-                            OTP sent to <strong className="text-[#173F2A]">+91 {otpMobile}</strong> (Demo: <strong className="text-[#173F2A]">{generatedOtp}</strong>)
-                          </span>
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setOtpSent(false)}
-                          className="text-[11px] font-bold text-[#173F2A] underline shrink-0"
-                        >
-                          Change
-                        </button>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-bold text-[#173F2A] mb-1.5">
-                          Enter 4-Digit Verification OTP
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          inputMode="numeric"
-                          maxLength={4}
-                          value={enteredOtp}
-                          onChange={(e) => setEnteredOtp(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                          placeholder="• • • •"
-                          className="w-full px-4 py-2.5 rounded-xl border border-[#173F2A]/15 bg-[#FCFCF8] text-center tracking-[0.5em] text-lg font-extrabold text-[#173F2A] focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    className="w-full py-3 rounded-xl bg-[#173F2A] hover:bg-[#1F5638] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-sm active:scale-[0.99]"
-                  >
-                    <span>{otpSent ? 'Verify & Sign In' : 'Send Verification OTP'}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </form>
-              )}
-
-              {/* TAB 2: PASSWORD */}
-              {tab === 'password' && (
-                <form onSubmit={handlePasswordLogin} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#173F2A] mb-1.5">
+                    <label className="block text-xs font-bold text-[#173F2A] mb-1">
                       Mobile Number or Email
                     </label>
                     <input
@@ -407,7 +341,7 @@ export function AccountPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#173F2A] mb-1.5">
+                    <label className="block text-xs font-bold text-[#173F2A] mb-1">
                       Password
                     </label>
                     <div className="relative">
@@ -434,15 +368,17 @@ export function AccountPage() {
                     type="submit"
                     className="w-full py-3 rounded-xl bg-[#173F2A] hover:bg-[#1F5638] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-sm active:scale-[0.99]"
                   >
-                    <span>Sign In</span>
+                    <span>Login</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
+
+                  {googleButtonBlock}
                 </form>
               )}
 
-              {/* TAB 3: SIGN UP */}
+              {/* TAB 2: SIGN UP */}
               {tab === 'signup' && (
-                <form onSubmit={handleSignup} className="space-y-3.5">
+                <form onSubmit={handleSignup} className="space-y-3">
                   {accountTypePicker}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -522,6 +458,8 @@ export function AccountPage() {
                     <span>Create {roleLabel} Account</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
+
+                  {googleButtonBlock}
                 </form>
               )}
             </div>
