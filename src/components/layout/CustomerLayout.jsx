@@ -614,21 +614,16 @@ export function CustomerLayout() {
                   Contact Us
                 </h4>
                 <div className="rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm p-4 space-y-3 text-[13px] text-[#E4EFE8]">
-                  <div className="flex items-start gap-2.5">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=20.0797,74.1071"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-start gap-2.5 leading-snug hover:text-[#FAE9C6] underline-offset-4 hover:underline transition-colors"
+                    title="Open location in Google Maps"
+                  >
                     <MapPin className="w-4 h-4 text-[#D99B35] shrink-0 mt-0.5" />
-                    <div className="leading-snug">
-                      <span>{settings.address}</span>{' '}
-                      <a
-                        href="https://www.google.com/maps/dir/?api=1&destination=20.0797,74.1071"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 ml-1 mt-1 rounded-full border border-[#D99B35]/40 bg-[#D99B35]/20 hover:bg-[#D99B35]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#FAE9C6] transition-colors"
-                      >
-                        <MapPin className="w-3 h-3 text-[#D99B35]" />
-                        View on Map
-                      </a>
-                    </div>
-                  </div>
+                    <span>{settings.address}</span>
+                  </a>
                   <a
                     href={`tel:${settings.phone.replace(/\s+/g, '')}`}
                     className="flex items-center gap-2.5 hover:text-[#FAE9C6] transition-colors"
