@@ -3,7 +3,7 @@ import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { Lock, Mail, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import advikLogo from '../../assets/advik-logo.png';
-import { GhibliFarmlandBg } from '../../components/ui/GhibliFarmlandBg';
+import adminLoginBg from '../../assets/admin-login-bg.jpg';
 
 export function AdminLoginPage() {
   const { adminToken, adminLogin, settings } = useApp();
@@ -29,9 +29,28 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden bg-[#6EC1F5]">
-      <GhibliFarmlandBg />
-      <div className="relative z-10 w-full max-w-md bg-[#FCFCF8]/90 backdrop-blur-md rounded-3xl border border-white/70 shadow-2xl p-7 sm:p-8 space-y-5">
+    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden bg-[#E9EFEA]">
+      {/* Muted, softly-toned farmland background */}
+      <img
+        src={adminLoginBg}
+        alt=""
+        aria-hidden="true"
+        className="fixed inset-0 w-full h-full object-cover object-center scale-105 pointer-events-none select-none"
+        style={{
+          filter: 'saturate(0.38) contrast(1.03) brightness(0.96) blur(1.5px)',
+        }}
+      />
+      {/* Calm ivory-sage veil so the scene feels refined & not overly colorful */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(245, 247, 244, 0.42) 0%, rgba(235, 241, 236, 0.28) 48%, rgba(23, 63, 42, 0.24) 100%)',
+        }}
+      />
+
+      <div className="relative z-10 w-full max-w-md bg-[#FCFCF8]/90 backdrop-blur-md rounded-3xl border border-[#173F2A]/15 shadow-2xl p-7 sm:p-8 space-y-5">
         <div className="text-center space-y-2">
           <img
             src={advikLogo}
