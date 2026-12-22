@@ -384,7 +384,7 @@ export function HomePage() {
               data-shelf-card=""
               className={idx >= 4 ? 'hidden lg:block' : ''}
             >
-              <ProductCard product={product} />
+              <ProductCard product={product} showBuyNow />
             </div>
           ))}
         </div>

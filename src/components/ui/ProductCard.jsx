@@ -1,14 +1,15 @@
 import React, { useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { Heart, ShoppingCart, Star, Check } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Heart, ShoppingCart, Star, Check, Zap } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { ImageWithFallback } from './ImageWithFallback';
 import { gsap, prefersReducedMotion } from '../../utils/gsap';
 
-export function ProductCard({ product, view = 'grid' }) {
+export function ProductCard({ product, view = 'grid', showBuyNow = false }) {
   const { addToCart, wishlist, toggleWishlist, cart, currentUser } = useApp();
   const { t, getLocalized } = useLanguage();
+  const navigate = useNavigate();
   const heartRef = useRef(null);
   const addBtnRef = useRef(null);
 
@@ -31,6 +32,12 @@ export function ProductCard({ product, view = 'grid' }) {
         { scale: 0.88 },
         { scale: 1, duration: 0.35, ease: 'back.out(2.5)', clearProps: 'transform' }
       );
+    }
+  };
+
+  const handleBuyNow = () => {
+    if (addToCart(product, 1)) {
+      navigate('/checkout');
     }
   };
 
@@ -194,48 +201,108 @@ export function ProductCard({ product, view = 'grid' }) {
           </h3>
         </Link>
 
-        <div className="flex items-center justify-between gap-2 mt-auto pt-2.5">
-          <div className="min-w-0">
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-[15px] sm:text-base font-bold text-[#173F2A] tabular-nums">
-                ₹{product.price.toLocaleString('en-IN')}
-              </span>
-              {product.mrp > product.price && (
-                <span className="text-[11px] text-[#7A8B81] line-through tabular-nums">
-                  ₹{product.mrp.toLocaleString('en-IN')}
+        {showBuyNow ? (
+          <div className="mt-auto pt-2.5 space-y-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-1.5 min-w-0">
+                <span className="text-[15px] sm:text-base font-bold text-[#173F2A] tabular-nums">
+                  ₹{product.price.toLocaleString('en-IN')}
+                </span>
+                {product.mrp > product.price && (
+                  <span className="text-[11px] text-[#7A8B81] line-through tabular-nums">
+                    ₹{product.mrp.toLocaleString('en-IN')}
+                  </span>
+                )}
+              </div>
+              {(isOut || isLow) && (
+                <span
+                  className={`text-[10px] font-semibold leading-tight shrink-0 ${
+                    isOut ? 'text-red-600' : 'text-amber-700'
+                  }`}
+                >
+                  {isOut ? t('outOfStock') : `${t('lowStock')} (${product.stock})`}
                 </span>
               )}
             </div>
-            {(isOut || isLow) && (
-              <span
-                className={`block text-[10px] font-semibold leading-tight mt-0.5 ${
-                  isOut ? 'text-red-600' : 'text-amber-700'
+
+            <div className="grid grid-cols-[1fr_auto] gap-1.5">
+              <button
+                type="button"
+                disabled={isOut}
+                onClick={handleBuyNow}
+                className={`h-8 sm:h-9 px-3 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1 transition-all ${
+                  isOut
+                    ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                    : 'bg-[#173F2A] hover:bg-[#1F5638] text-white active:scale-[0.97]'
                 }`}
               >
-                {isOut ? t('outOfStock') : `${t('lowStock')} (${product.stock})`}
-              </span>
-            )}
-          </div>
+                <Zap className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{isOut ? t('outOfStock') : t('buyNow')}</span>
+              </button>
 
-          <button
-            ref={addBtnRef}
-            type="button"
-            disabled={isOut}
-            onClick={handleAddToCart}
-            aria-label={t('addToCart')}
-            title={t('addToCart')}
-            className={`inline-flex items-center justify-center gap-1 h-8 px-2.5 sm:px-3 rounded-full text-xs font-semibold shrink-0 transition-all ${
-              isOut
-                ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
-                : inCart
-                ? 'bg-[#173F2A] text-white hover:bg-[#1F5638]'
-                : 'bg-[#EEF5F0] text-[#173F2A] hover:bg-[#173F2A] hover:text-white active:scale-[0.96]'
-            }`}
-          >
-            {inCart ? <Check className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">{inCart ? 'Added' : 'Add'}</span>
-          </button>
-        </div>
+              <button
+                ref={addBtnRef}
+                type="button"
+                disabled={isOut}
+                onClick={handleAddToCart}
+                aria-label={t('addToCart')}
+                title={t('addToCart')}
+                className={`w-8 sm:w-9 h-8 sm:h-9 rounded-full inline-flex items-center justify-center shrink-0 transition-all ${
+                  isOut
+                    ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                    : inCart
+                    ? 'bg-[#D99B35] text-[#0B1F15] hover:bg-[#EBB95A]'
+                    : 'bg-[#EEF5F0] text-[#173F2A] hover:bg-[#D5E6DB] active:scale-[0.94]'
+                }`}
+              >
+                {inCart ? <Check className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-center justify-between gap-2 mt-auto pt-2.5">
+            <div className="min-w-0">
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-[15px] sm:text-base font-bold text-[#173F2A] tabular-nums">
+                  ₹{product.price.toLocaleString('en-IN')}
+                </span>
+                {product.mrp > product.price && (
+                  <span className="text-[11px] text-[#7A8B81] line-through tabular-nums">
+                    ₹{product.mrp.toLocaleString('en-IN')}
+                  </span>
+                )}
+              </div>
+              {(isOut || isLow) && (
+                <span
+                  className={`block text-[10px] font-semibold leading-tight mt-0.5 ${
+                    isOut ? 'text-red-600' : 'text-amber-700'
+                  }`}
+                >
+                  {isOut ? t('outOfStock') : `${t('lowStock')} (${product.stock})`}
+                </span>
+              )}
+            </div>
+
+            <button
+              ref={addBtnRef}
+              type="button"
+              disabled={isOut}
+              onClick={handleAddToCart}
+              aria-label={t('addToCart')}
+              title={t('addToCart')}
+              className={`inline-flex items-center justify-center gap-1 h-8 px-2.5 sm:px-3 rounded-full text-xs font-semibold shrink-0 transition-all ${
+                isOut
+                  ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                  : inCart
+                  ? 'bg-[#173F2A] text-white hover:bg-[#1F5638]'
+                  : 'bg-[#EEF5F0] text-[#173F2A] hover:bg-[#173F2A] hover:text-white active:scale-[0.96]'
+              }`}
+            >
+              {inCart ? <Check className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{inCart ? 'Added' : 'Add'}</span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
