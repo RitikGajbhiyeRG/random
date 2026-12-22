@@ -40,7 +40,9 @@ export function SplashScreen() {
     }
 
     const prevOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -107,6 +109,7 @@ export function SplashScreen() {
 
     return () => {
       document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       ctx.revert();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -126,41 +129,41 @@ export function SplashScreen() {
       }}
     >
       {/* Top Safe Spacer */}
-      <div className="h-[10vh] sm:h-[12vh] shrink-0" />
+      <div className="h-[6vh] sm:h-[4vh] shrink-0" />
 
       {/* Center Brand Identity Block */}
-      <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 -mt-6 sm:-mt-8">
-        <div data-splash="logo" className="mb-2 sm:mb-3">
+      <div className="relative z-10 flex flex-col items-center justify-center text-center px-6">
+        <div data-splash="logo" className="mb-1.5 sm:mb-2">
           <img
             src={splashFarmerImg}
             alt="Advik Krushi Kendra Farmer Emblem"
-            className="w-44 sm:w-52 md:w-56 h-auto object-contain mx-auto drop-shadow-sm"
+            className="w-36 sm:w-40 md:w-44 h-auto object-contain mx-auto drop-shadow-sm"
           />
         </div>
 
         <h1
           data-splash="title-mr"
-          className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#173F2A] tracking-tight leading-tight"
+          className="text-3xl sm:text-4xl font-extrabold text-[#173F2A] tracking-tight leading-tight"
         >
           अद्विक कृषी केंद्र
         </h1>
 
         <p
           data-splash="title-en"
-          className="text-sm sm:text-base md:text-lg font-bold text-[#173F2A]/90 mt-1.5 tracking-wide"
+          className="text-sm sm:text-base font-bold text-[#173F2A]/90 mt-1 tracking-wide"
         >
           Advik Krushi Kendra
         </p>
 
         <p
           data-splash="tagline"
-          className="text-xs sm:text-sm font-medium text-[#4A5B51] mt-2"
+          className="text-xs sm:text-sm font-medium text-[#4A5B51] mt-1"
         >
           आपला विश्वास, आमची सेवा
         </p>
 
         {/* Subtle Progress Hairline */}
-        <div className="mt-6 w-36 sm:w-44 h-[3px] rounded-full bg-[#173F2A]/10 overflow-hidden">
+        <div className="mt-4 w-36 sm:w-44 h-[3px] rounded-full bg-[#173F2A]/10 overflow-hidden">
           <div
             data-splash="bar"
             className="h-full w-full origin-left rounded-full"
@@ -171,12 +174,13 @@ export function SplashScreen() {
         </div>
       </div>
 
-      {/* Bottom Watercolor-Style Rolling Green Hills & Farmhouse Illustration */}
-      <div className="relative w-full h-[30vh] min-h-[190px] max-h-[300px] shrink-0 pointer-events-none">
+      {/* Bottom Watercolor-Style Rolling Green Hills & Farmhouse Illustration (never clipped) */}
+      <div className="relative w-full h-[220px] sm:h-[260px] lg:h-[300px] mt-auto shrink-0 pointer-events-none">
         <svg
           viewBox="0 0 1440 340"
           preserveAspectRatio="xMidYMax slice"
           className="w-full h-full block"
+          style={{ overflow: 'visible' }}
           aria-hidden="true"
         >
           <defs>
