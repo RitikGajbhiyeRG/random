@@ -8,7 +8,7 @@ export const translations = {
 
     // Navigation
     navHome: 'Home',
-    navProducts: 'All Products',
+    navProducts: 'Products',
     navFertilizers: 'Fertilizers',
     navMedicines: 'Agri Medicines',
     navSeeds: 'Seeds',
@@ -172,7 +172,7 @@ export const translations = {
 
     // Navigation
     navHome: 'मुख्यपृष्ठ',
-    navProducts: 'सर्व उत्पादने',
+    navProducts: 'उत्पादने',
     navFertilizers: 'खते',
     navMedicines: 'कृषी औषधे',
     navSeeds: 'बियाणे',
@@ -336,7 +336,7 @@ export const translations = {
 
     // Navigation
     navHome: 'होम',
-    navProducts: 'सभी उत्पाद',
+    navProducts: 'उत्पाद',
     navFertilizers: 'उर्वरक (खाद)',
     navMedicines: 'कृषि दवाइयाँ',
     navSeeds: 'बीज',
