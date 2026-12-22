@@ -146,8 +146,8 @@ export function ProductCard({ product, view = 'grid', showBuyNow = false }) {
   }
 
   return (
-    <div className="group h-full flex flex-col transition-transform duration-300 md:hover:-translate-y-1 active:scale-[0.99]">
-      <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#F3F5F4] shadow-card group-hover:shadow-card-hover transition-shadow duration-300">
+    <div className="group h-full flex flex-col bg-white rounded-2xl border border-[#173F2A]/10 shadow-card hover:shadow-card-hover overflow-hidden transition-all duration-300 md:hover:-translate-y-1 active:scale-[0.99]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#F3F5F4]">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
           <ImageWithFallback
             src={product.images?.[0]}
@@ -184,7 +184,7 @@ export function ProductCard({ product, view = 'grid', showBuyNow = false }) {
         )}
       </div>
 
-      <div className="pt-3 flex-1 flex flex-col">
+      <div className="p-3 sm:p-3.5 flex-1 flex flex-col">
         <div className="flex items-center justify-between gap-2 text-[11px]">
           <span className="font-medium uppercase tracking-wide text-[#6B7D72] truncate">
             {product.brand}
