@@ -16,6 +16,10 @@
 }
 
 @layer utilities {
+  .font-calligraphy {
+    font-family: 'Yatra One', 'Amita', 'Noto Sans Devanagari', serif;
+  }
+
   .scrollbar-thin::-webkit-scrollbar {
     width: 6px;
     height: 6px;
