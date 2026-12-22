@@ -403,7 +403,7 @@ export function SmartSearchBar({
       className={
         isMobile
           ? 'md:hidden pb-2.5 relative'
-          : 'hidden md:flex items-center relative w-36 xl:w-52 2xl:w-60'
+          : 'hidden md:flex items-center relative w-40 lg:w-36 xl:w-40 2xl:w-56'
       }
     >
       <form onSubmit={handleFormSubmit} className="relative w-full">
@@ -426,7 +426,7 @@ export function SmartSearchBar({
           autoComplete="off"
           className={
             isMobile
-              ? 'w-full h-10 pl-10 pr-9 rounded-full bg-[#F3F5F4] border border-[#173F2A]/12 text-base text-[#25332B] placeholder:text-[#7A8B81] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#173F2A]/20'
+              ? 'w-full h-10 pl-10 pr-9 rounded-full bg-[#F3F5F4] border border-[#173F2A]/15 text-base text-[#25332B] placeholder:text-[#7A8B81] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#173F2A]/20'
               : 'w-full h-10 pl-9 pr-8 rounded-full bg-white border border-[#173F2A]/15 text-[13px] text-[#25332B] placeholder:text-[#7A8B81] focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20 focus:border-[#173F2A]/35 transition-all'
           }
         />

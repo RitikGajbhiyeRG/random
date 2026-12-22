@@ -166,20 +166,24 @@ export function CustomerLayout() {
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#173F2A]/5">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-[72px] flex items-center justify-between gap-3">
+          <div className="h-[72px] flex items-center justify-between gap-3 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-4">
             {/* Logo */}
-            <Link to="/" className="shrink-0 flex items-center" aria-label={settings.shopName}>
+            <Link
+              to="/"
+              className="shrink-0 flex items-center justify-self-start"
+              aria-label={settings.shopName}
+            >
               <img
                 src={advikLogo}
                 alt={settings.shopName}
-                className="h-11 sm:h-12 w-auto object-contain select-none"
+                className="h-10 sm:h-11 xl:h-12 w-auto object-contain select-none"
               />
             </Link>
 
-            {/* Center Pill Navigation (Desktop) */}
+            {/* Center Pill Navigation (Desktop — mathematically centered on xl+) */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden lg:flex items-center bg-[#F3F5F4] border border-[#173F2A]/8 rounded-full p-1 shrink-0"
+              className="hidden lg:flex items-center justify-self-center h-10 bg-[#F3F5F4] border border-[#173F2A]/10 rounded-full p-1 gap-0.5 shrink-0"
             >
               {navItems.map((item) => (
                 <NavLink
@@ -187,9 +191,10 @@ export function CustomerLayout() {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `px-3 xl:px-4 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all ${isActive
-                      ? 'bg-white text-[#173F2A] font-semibold shadow-sm'
-                      : 'text-[#4A5B51] hover:text-[#173F2A] font-medium'
+                    `h-8 inline-flex items-center px-3 xl:px-3.5 2xl:px-4 rounded-full text-[13px] leading-none whitespace-nowrap transition-all ${
+                      isActive
+                        ? 'bg-white text-[#173F2A] font-semibold shadow-sm'
+                        : 'text-[#4A5B51] hover:text-[#173F2A] font-medium'
                     }`
                   }
                 >
@@ -198,8 +203,8 @@ export function CustomerLayout() {
               ))}
             </nav>
 
-            {/* Right Utility Actions */}
-            <div className="flex items-center justify-end gap-2 shrink-0">
+            {/* Right Utility Actions (uniform 40px height) */}
+            <div className="flex items-center justify-end justify-self-end gap-2 shrink-0">
               {/* Compact Pill Search with Autocomplete */}
               <SmartSearchBar
                 variant="header-desktop"
@@ -223,7 +228,7 @@ export function CustomerLayout() {
                   <ChevronDown className="w-3 h-3 text-[#6B7D72] shrink-0" />
                 </button>
                 {langMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-32 rounded-2xl bg-white border border-[#173F2A]/12 shadow-card-hover py-1.5 z-50">
+                  <div className="absolute right-0 mt-2 w-32 rounded-2xl bg-white border border-[#173F2A]/15 shadow-card-hover py-1.5 z-50">
                     {LANGUAGES.map((lang) => (
                       <button
                         key={lang.code}
