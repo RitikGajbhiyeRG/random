@@ -151,12 +151,12 @@ export function HomePage() {
   const featuredProducts = [
     ...featuredOnly,
     ...products.filter((p) => !p.featured),
-  ].slice(0, 8);
+  ].slice(0, 12);
   const bestOnly = products.filter((p) => p.bestSeller);
   const bestSellers = [
     ...bestOnly,
     ...products.filter((p) => !p.bestSeller),
-  ].slice(0, 8);
+  ].slice(0, 12);
   const shelfProducts = activeShelf === 'featured' ? featuredProducts : bestSellers;
 
   return (
