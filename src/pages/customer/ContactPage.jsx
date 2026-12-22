@@ -1,28 +1,50 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Send } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function ContactPage() {
   const { settings, showToast, addInquiry } = useApp();
+  const { language, t } = useLanguage();
   const [form, setForm] = useState({ name: '', mobile: '', crop: '', message: '' });
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.mobile.trim() || !form.message.trim()) {
-      showToast('Please fill in your name, mobile number, and message.', 'error');
+      showToast(
+        language === 'mr'
+          ? 'कृपया नाव, मोबाईल नंबर आणि संदेश भरा.'
+          : language === 'hi'
+          ? 'कृपया नाम, मोबाइल नंबर और संदेश भरें।'
+          : 'Please fill in your name, mobile number, and message.',
+        'error'
+      );
       return;
     }
     addInquiry(form);
-    showToast('Thank you! Our agronomy desk will call you shortly.', 'success');
+    showToast(
+      language === 'mr'
+        ? 'धन्यवाद! आमची टीम लवकरच तुम्हाला कॉल करेल.'
+        : language === 'hi'
+        ? 'धन्यवाद! हमारी टीम जल्द ही आपको कॉल करेगी।'
+        : 'Thank you! Our agronomy desk will call you shortly.',
+      'success'
+    );
     setForm({ name: '', mobile: '', crop: '', message: '' });
   };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       <div>
-        <h1 className="text-3xl font-extrabold text-[#173F2A]">Contact {settings.shopName}</h1>
+        <h1 className="text-3xl font-extrabold text-[#173F2A]">
+          {t('navContact')} — {settings.shopName}
+        </h1>
         <p className="text-sm text-[#4A5B51] mt-1">
-          Reach our agronomy desk for crop advice, bulk fertilizer quotes, or order assistance.
+          {language === 'mr'
+            ? 'पीक सल्ला, घाऊक खत दर किंवा ऑर्डर मदतीसाठी थेट संपर्क साधा.'
+            : language === 'hi'
+            ? 'फसल सलाह, थोक खाद दर या ऑर्डर मदद के लिए सीधे संपर्क करें।'
+            : 'Reach our agronomy desk for crop advice, bulk fertilizer quotes, or order assistance.'}
         </p>
       </div>
 
@@ -35,7 +57,9 @@ export function ContactPage() {
             >
               <Phone className="w-5 h-5 text-[#D99B35] shrink-0 mt-0.5" />
               <div className="min-w-0">
-                <h3 className="text-xs sm:text-sm font-bold text-[#173F2A]">Call Us</h3>
+                <h3 className="text-xs sm:text-sm font-bold text-[#173F2A]">
+                  {language === 'mr' ? 'कॉल करा' : language === 'hi' ? 'कॉल करें' : 'Call Us'}
+                </h3>
                 <p className="text-xs font-semibold text-[#25332B] mt-0.5">Pravin Nanhore</p>
                 <p className="text-xs sm:text-sm text-[#4A5B51] break-all">{settings.phone}</p>
               </div>
@@ -60,7 +84,9 @@ export function ContactPage() {
           <div className="bg-white rounded-2xl p-5 border border-[#173F2A]/10 shadow-card flex items-start gap-3.5">
             <Mail className="w-5 h-5 text-[#D99B35] shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-sm font-bold text-[#173F2A]">Email</h3>
+              <h3 className="text-sm font-bold text-[#173F2A]">
+                {language === 'mr' ? 'ईमेल' : language === 'hi' ? 'ईमेल' : 'Email'}
+              </h3>
               <p className="text-sm text-[#4A5B51] mt-0.5">{settings.email}</p>
             </div>
           </div>
@@ -68,7 +94,9 @@ export function ContactPage() {
           <div className="bg-white rounded-2xl p-5 border border-[#173F2A]/10 shadow-card flex items-start gap-3.5">
             <MapPin className="w-5 h-5 text-[#D99B35] shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-sm font-bold text-[#173F2A]">Store Address</h3>
+              <h3 className="text-sm font-bold text-[#173F2A]">
+                {language === 'mr' ? 'दुकानाचा पत्ता' : language === 'hi' ? 'दुकान का पता' : 'Store Address'}
+              </h3>
               <p className="text-sm text-[#4A5B51] mt-0.5">{settings.address}</p>
             </div>
           </div>
@@ -80,10 +108,14 @@ export function ContactPage() {
             onSubmit={handleSubmit}
             className="bg-white rounded-2xl p-6 sm:p-8 border border-[#173F2A]/10 shadow-card space-y-4"
           >
-            <h2 className="text-xl font-bold text-[#173F2A]">Send a Message</h2>
+            <h2 className="text-xl font-bold text-[#173F2A]">
+              {language === 'mr' ? 'संदेश पाठवा' : language === 'hi' ? 'संदेश भेजें' : 'Send a Message'}
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold mb-1.5">Your Name *</label>
+                <label className="block text-xs font-bold mb-1.5">
+                  {language === 'mr' ? 'तुमचे नाव *' : language === 'hi' ? 'आपका नाम *' : 'Your Name *'}
+                </label>
                 <input
                   type="text"
                   autoComplete="name"
@@ -94,7 +126,9 @@ export function ContactPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold mb-1.5">Mobile Number *</label>
+                <label className="block text-xs font-bold mb-1.5">
+                  {language === 'mr' ? 'मोबाईल नंबर *' : language === 'hi' ? 'मोबाइल नंबर *' : 'Mobile Number *'}
+                </label>
                 <input
                   type="tel"
                   inputMode="numeric"
@@ -107,7 +141,9 @@ export function ContactPage() {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold mb-1.5">Crop & Acreage (Optional)</label>
+              <label className="block text-xs font-bold mb-1.5">
+                {language === 'mr' ? 'पीक व क्षेत्र (ऐच्छिक)' : language === 'hi' ? 'फसल व रकबा (वैकल्पिक)' : 'Crop & Acreage (Optional)'}
+              </label>
               <input
                 type="text"
                 value={form.crop}
@@ -117,7 +153,9 @@ export function ContactPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold mb-1.5">Message / Inquiry *</label>
+              <label className="block text-xs font-bold mb-1.5">
+                {language === 'mr' ? 'संदेश / चौकशी *' : language === 'hi' ? 'संदेश / पूछताछ *' : 'Message / Inquiry *'}
+              </label>
               <textarea
                 rows={4}
                 value={form.message}
@@ -131,7 +169,7 @@ export function ContactPage() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#173F2A] hover:bg-[#1F5638] text-white font-bold text-sm"
             >
               <Send className="w-4 h-4" />
-              Submit Inquiry
+              {language === 'mr' ? 'चौकशी पाठवा' : language === 'hi' ? 'पूछताछ भेजें' : 'Submit Inquiry'}
             </button>
           </form>
         </div>

@@ -152,13 +152,13 @@ export function CustomerLayout() {
   ];
 
   const mobileTabs = [
-    { to: '/', label: 'Home', icon: Home, end: true },
-    { to: '/products', label: 'Shop', icon: Store },
-    { to: '/advisory', label: 'Krushi Dr', icon: Sprout },
+    { to: '/', label: t('navHome'), icon: Home, end: true },
+    { to: '/products', label: language === 'mr' ? 'खरेदी' : language === 'hi' ? 'दुकान' : 'Shop', icon: Store },
+    { to: '/advisory', label: language === 'mr' ? 'कृषी डॉ.' : language === 'hi' ? 'कृषि डॉ.' : 'Krushi Dr', icon: Sprout },
     currentUser
-      ? { to: '/orders', label: 'Orders', icon: ClipboardList }
+      ? { to: '/orders', label: language === 'mr' ? 'ऑर्डर्स' : language === 'hi' ? 'ऑर्डर' : 'Orders', icon: ClipboardList }
       : { to: '/account', label: t('login'), icon: User },
-    { to: '/contact', label: 'Contact', icon: Phone },
+    { to: '/contact', label: t('navContact'), icon: Phone },
   ];
 
   return (
@@ -566,7 +566,7 @@ export function CustomerLayout() {
                     onClick={() => setFooterLinksOpen((v) => !v)}
                     className="w-full flex items-center justify-between text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#D99B35] pb-2.5 border-b border-white/10"
                   >
-                    <span>Quick Links</span>
+                    <span>{language === 'mr' ? 'महत्त्वाच्या लिंक्स' : language === 'hi' ? 'त्वरित लिंक' : 'Quick Links'}</span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform sm:hidden ${footerLinksOpen ? 'rotate-180' : ''
                         }`}
@@ -597,7 +597,7 @@ export function CustomerLayout() {
                     <li className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
                       <Link to="/contact" className="hover:text-[#FAE9C6] transition-colors">
-                        Contact Us
+                        {t('navContact')}
                       </Link>
                     </li>
                     <li className="flex items-center gap-2">
@@ -619,7 +619,7 @@ export function CustomerLayout() {
               {/* Contact Us Glass Card */}
               <div className="lg:col-span-4">
                 <h4 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#D99B35] mb-3">
-                  Contact Us
+                  {t('navContact')}
                 </h4>
                 <div className="rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm p-4 space-y-3 text-[13px] text-[#E4EFE8]">
                   <a

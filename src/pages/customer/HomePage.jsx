@@ -52,7 +52,7 @@ const TESTIMONIALS = [
 
 export function HomePage() {
   const { products, categories, settings } = useApp();
-  const { t, getLocalized } = useLanguage();
+  const { t, language, getLocalized } = useLanguage();
   const [activeShelf, setActiveShelf] = useState('featured');
   const pageRef = useRef(null);
   const heroRef = useRef(null);
@@ -247,12 +247,16 @@ export function HomePage() {
               >
                 <span className="inline-flex items-center gap-1 whitespace-nowrap">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#F4D490] shrink-0" />
-                  Genuine Packs
+                  {language === 'mr' ? 'अस्सल पॅक' : language === 'hi' ? 'असली पैक' : 'Genuine Packs'}
                 </span>
                 <span className="text-white/50">•</span>
-                <span className="whitespace-nowrap">18+ Yrs</span>
+                <span className="whitespace-nowrap">
+                  {language === 'mr' ? '१८+ वर्षे' : language === 'hi' ? '18+ वर्ष' : '18+ Yrs'}
+                </span>
                 <span className="text-white/50">•</span>
-                <span className="whitespace-nowrap">24–48h Dispatch</span>
+                <span className="whitespace-nowrap">
+                  {language === 'mr' ? '२४–४८ तास डिस्पॅच' : language === 'hi' ? '24–48 घंटे डिस्पैच' : '24–48h Dispatch'}
+                </span>
               </div>
             </div>
           </div>
@@ -340,7 +344,17 @@ export function HomePage() {
         <div data-reveal="" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-[#D99B35]">
-              {activeShelf === 'featured' ? 'Agronomist Recommended' : 'Most Ordered This Month'}
+              {activeShelf === 'featured'
+                ? language === 'mr'
+                  ? 'कृषी तज्ज्ञांनी सुचवलेले'
+                  : language === 'hi'
+                  ? 'कृषि विशेषज्ञों द्वारा सुझाए गए'
+                  : 'Agronomist Recommended'
+                : language === 'mr'
+                ? 'या महिन्यात सर्वाधिक मागणी'
+                : language === 'hi'
+                ? 'इस महीने सर्वाधिक ऑर्डर'
+                : 'Most Ordered This Month'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#173F2A] mt-1">
               {activeShelf === 'featured' ? t('featuredProducts') : t('bestSellers')}
@@ -353,8 +367,14 @@ export function HomePage() {
             className="inline-flex self-start sm:self-auto items-center bg-[#F3F5F4] border border-[#173F2A]/10 rounded-full p-1 gap-0.5"
           >
             {[
-              { id: 'featured', label: 'Featured' },
-              { id: 'bestSellers', label: 'Best Sellers' },
+              {
+                id: 'featured',
+                label: language === 'mr' ? 'खास उत्पादने' : language === 'hi' ? 'खास उत्पाद' : 'Featured',
+              },
+              {
+                id: 'bestSellers',
+                label: language === 'mr' ? 'बेस्ट सेलर' : language === 'hi' ? 'बेस्ट सेलर' : 'Best Sellers',
+              },
             ].map((tab) => {
               const active = activeShelf === tab.id;
               return (
@@ -394,7 +414,7 @@ export function HomePage() {
             to="/products"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#173F2A]/20 bg-white hover:bg-[#173F2A] text-[#173F2A] hover:text-white text-sm font-semibold shadow-card transition-colors"
           >
-            {t('viewAll')} Products
+            {t('viewAll')} {t('navProducts')}
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -411,23 +431,43 @@ export function HomePage() {
           {[
             {
               icon: ShieldCheck,
-              title: '100% Authentic',
-              desc: 'Authorized depots with verified batch & expiry dates.',
+              title: language === 'mr' ? '१००% अस्सल उत्पादने' : language === 'hi' ? '100% असली उत्पाद' : '100% Authentic',
+              desc:
+                language === 'mr'
+                  ? 'बॅच व एक्सपायरी खात्री असलेला अधिकृत माल.'
+                  : language === 'hi'
+                  ? 'बैच और एक्सपायरी जांच वाला अधिकृत माल।'
+                  : 'Authorized depots with verified batch & expiry dates.',
             },
             {
               icon: Sprout,
-              title: 'Expert Advice',
-              desc: 'Dosage & crop stage guidance from B.Sc. Agri team.',
+              title: language === 'mr' ? 'तज्ज्ञ कृषी सल्ला' : language === 'hi' ? 'विशेषज्ञ कृषि सलाह' : 'Expert Advice',
+              desc:
+                language === 'mr'
+                  ? 'B.Sc. Agri टीमकडून अचूक डोस मार्गदर्शन.'
+                  : language === 'hi'
+                  ? 'B.Sc. Agri टीम से सटीक खुराक मार्गदर्शन।'
+                  : 'Dosage & crop stage guidance from B.Sc. Agri team.',
             },
             {
               icon: Truck,
-              title: 'Fast Delivery',
-              desc: 'Village & farm-gate dispatch plus counter pickup.',
+              title: language === 'mr' ? 'जलद घरपोच डिलिव्हरी' : language === 'hi' ? 'तेज़ डिलीवरी' : 'Fast Delivery',
+              desc:
+                language === 'mr'
+                  ? 'शेताच्या बांधावर किंवा दुकानातून त्वरित पिकअप.'
+                  : language === 'hi'
+                  ? 'खेत तक डिलीवरी और दुकान से तुरंत पिकअप।'
+                  : 'Village & farm-gate dispatch plus counter pickup.',
             },
             {
               icon: Award,
-              title: 'Fair Pricing',
-              desc: 'Below-MRP discounts with proper GST billing.',
+              title: language === 'mr' ? 'योग्य व पारदर्शक दर' : language === 'hi' ? 'उचित व पारदर्शी दरें' : 'Fair Pricing',
+              desc:
+                language === 'mr'
+                  ? 'MRP पेक्षा कमी दर व पक्के GST बिल.'
+                  : language === 'hi'
+                  ? 'MRP से कम कीमत और पक्का GST बिल।'
+                  : 'Below-MRP discounts with proper GST billing.',
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -612,7 +652,7 @@ export function HomePage() {
                 className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#D99B35] hover:bg-[#EBB95A] text-[#0B1F15] text-[11px] font-bold shrink-0 transition-colors"
               >
                 <MapPin className="w-3 h-3" />
-                Directions
+                {language === 'mr' ? 'दिशा पहा' : language === 'hi' ? 'रास्ता देखें' : 'Directions'}
               </a>
             </div>
             <div className="relative h-56 sm:h-64 lg:h-[268px] bg-[#143524]">

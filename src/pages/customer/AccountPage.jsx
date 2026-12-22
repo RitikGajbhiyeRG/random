@@ -376,7 +376,7 @@ export function AccountPage() {
 
                   <div>
                     <label className="block text-xs font-bold text-[#173F2A] mb-1">
-                      Mobile Number or Email
+                      {language === 'mr' ? 'मोबाईल नंबर किंवा ईमेल' : language === 'hi' ? 'मोबाइल नंबर या ईमेल' : 'Mobile Number or Email'}
                     </label>
                     <input
                       type="text"
@@ -390,7 +390,7 @@ export function AccountPage() {
 
                   <div>
                     <label className="block text-xs font-bold text-[#173F2A] mb-1">
-                      Password
+                      {language === 'mr' ? 'पासवर्ड' : language === 'hi' ? 'पासवर्ड' : 'Password'}
                     </label>
                     <div className="relative">
                       <input
@@ -416,7 +416,7 @@ export function AccountPage() {
                     type="submit"
                     className="w-full py-3 rounded-xl bg-[#173F2A] hover:bg-[#1F5638] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-sm active:scale-[0.99]"
                   >
-                    <span>Login</span>
+                    <span>{language === 'mr' ? 'लॉगिन' : language === 'hi' ? 'लॉगिन' : 'Login'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
@@ -553,7 +553,7 @@ export function AccountPage() {
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#173F2A]/15 text-xs font-bold text-[#4A5B51] hover:text-red-600 hover:border-red-200 transition-colors"
         >
           <LogOut className="w-3.5 h-3.5" />
-          Sign Out
+          {language === 'mr' ? 'लॉग आउट' : language === 'hi' ? 'साइन आउट' : 'Sign Out'}
         </button>
       </div>
 
@@ -589,7 +589,9 @@ export function AccountPage() {
         <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
             <MapPin className="w-5 h-5 text-[#D99B35]" />
-            <h2 className="text-lg font-extrabold text-[#173F2A]">Saved Delivery Addresses</h2>
+            <h2 className="text-lg font-extrabold text-[#173F2A]">
+              {language === 'mr' ? 'जतन केलेले पत्ते' : language === 'hi' ? 'सेव किए गए पते' : 'Saved Delivery Addresses'}
+            </h2>
           </div>
           <button
             type="button"

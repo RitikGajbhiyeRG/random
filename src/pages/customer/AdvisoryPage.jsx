@@ -126,7 +126,7 @@ function ShieldPouchIcon() {
 
 export function AdvisoryPage() {
   const { products, addToCart, addSoilBooking } = useApp();
-  const { getLocalized } = useLanguage();
+  const { language, getLocalized } = useLanguage();
 
   const [cropKey, setCropKey] = useState('onion');
   const [acres, setAcres] = useState(2);
@@ -164,9 +164,15 @@ export function AdvisoryPage() {
       {/* Compact Header */}
       <div className="bg-[#173F2A] text-white rounded-2xl p-5 sm:p-7 flex items-center justify-between gap-4 shadow-card">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-semibold">Krushi Doctor</h1>
+          <h1 className="font-serif text-2xl sm:text-3xl font-semibold">
+            {language === 'mr' ? 'कृषी डॉक्टर' : language === 'hi' ? 'कृषि डॉक्टर' : 'Krushi Doctor'}
+          </h1>
           <p className="text-xs sm:text-sm text-[#D5E6DB] mt-1">
-            Calculate exact dose per acre or book a soil test.
+            {language === 'mr'
+              ? 'प्रत्येक एकरासाठी अचूक डोस काढा किंवा माती परीक्षण बुक करा.'
+              : language === 'hi'
+              ? 'प्रति एकड़ सही खुराक जानें या मिट्टी जांच बुक करें।'
+              : 'Calculate exact dose per acre or book a soil test.'}
           </p>
         </div>
         <svg viewBox="0 0 64 64" className="w-12 h-12 sm:w-14 sm:h-14 shrink-0" aria-hidden="true">
@@ -183,10 +189,14 @@ export function AdvisoryPage() {
           <DosageIllustration />
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-[#173F2A]">
-              1. Dose Calculator
+              {language === 'mr' ? '१. डोस कॅल्क्युलेटर' : language === 'hi' ? '1. खुराक कैलकुलेटर' : '1. Dose Calculator'}
             </h2>
             <p className="text-xs sm:text-sm text-[#6B7D72]">
-              Pick crop & acres → get exact quantities.
+              {language === 'mr'
+                ? 'पीक आणि एकर निवडा → अचूक प्रमाण मिळवा.'
+                : language === 'hi'
+                ? 'फसल और एकड़ चुनें → सही मात्रा पाएं।'
+                : 'Pick crop & acres → get exact quantities.'}
             </p>
           </div>
         </div>
@@ -240,21 +250,27 @@ export function AdvisoryPage() {
         <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
           <div className="p-3 sm:p-4 rounded-2xl bg-[#EEF5F0] text-center">
             <SackIcon />
-            <p className="text-[11px] font-semibold text-[#4A5B51]">Fertilizer</p>
+            <p className="text-[11px] font-semibold text-[#4A5B51]">
+              {language === 'mr' ? 'खते' : language === 'hi' ? 'खाद' : 'Fertilizer'}
+            </p>
             <p className="text-lg sm:text-2xl font-extrabold text-[#173F2A] tabular-nums">
               {selectedCrop.npkPerAcre * acres} kg
             </p>
           </div>
           <div className="p-3 sm:p-4 rounded-2xl bg-[#EEF5F0] text-center">
             <BottleIcon />
-            <p className="text-[11px] font-semibold text-[#4A5B51]">Nano Urea</p>
+            <p className="text-[11px] font-semibold text-[#4A5B51]">
+              {language === 'mr' ? 'नॅनो युरिया' : language === 'hi' ? 'नैनो यूरिया' : 'Nano Urea'}
+            </p>
             <p className="text-lg sm:text-2xl font-extrabold text-[#173F2A] tabular-nums">
               {selectedCrop.nanoUreaPerAcre * acres} Btl
             </p>
           </div>
           <div className="p-3 sm:p-4 rounded-2xl bg-[#EEF5F0] text-center">
             <ShieldPouchIcon />
-            <p className="text-[11px] font-semibold text-[#4A5B51]">Protection</p>
+            <p className="text-[11px] font-semibold text-[#4A5B51]">
+              {language === 'mr' ? 'पीक संरक्षण' : language === 'hi' ? 'फसल सुरक्षा' : 'Protection'}
+            </p>
             <p className="text-lg sm:text-2xl font-extrabold text-[#173F2A] tabular-nums">
               {selectedCrop.fungicidePerAcre * acres} Pks
             </p>
@@ -298,10 +314,14 @@ export function AdvisoryPage() {
           <SoilTestIllustration />
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-[#173F2A]">
-              2. Book Soil Test
+              {language === 'mr' ? '२. माती परीक्षण बुक करा' : language === 'hi' ? '2. मिट्टी जांच बुक करें' : '2. Book Soil Test'}
             </h2>
             <p className="text-xs sm:text-sm text-[#6B7D72]">
-              Drop sample at shop or request field pickup.
+              {language === 'mr'
+                ? 'नमुना दुकानात जमा करा किंवा शेतातून पिकअप मागवा.'
+                : language === 'hi'
+                ? 'नमूना दुकान पर दें या खेत से पिकअप मंगवाएं।'
+                : 'Drop sample at shop or request field pickup.'}
             </p>
           </div>
         </div>
@@ -369,7 +389,7 @@ export function AdvisoryPage() {
           className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#173F2A] hover:bg-[#1F5638] text-white font-bold text-sm transition-colors active:scale-95"
         >
           <CheckCircle2 className="w-4 h-4" />
-          Book Soil Test
+          {language === 'mr' ? 'माती परीक्षण बुक करा' : language === 'hi' ? 'मिट्टी जांच बुक करें' : 'Book Soil Test'}
         </button>
       </form>
     </div>
