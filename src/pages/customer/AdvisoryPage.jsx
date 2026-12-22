@@ -1,81 +1,142 @@
 import React, { useState } from 'react';
-import { Calculator, Sprout, FlaskConical, BookOpen, ShoppingCart, CheckCircle2 } from 'lucide-react';
+import { ShoppingCart, CheckCircle2, Minus, Plus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { Badge, getStatusVariant } from '../../components/ui/Badge';
 
 const CROP_DOSAGES = {
   onion: {
-    name: 'Onion (कांदा / प्याज)',
+    label: 'Onion',
+    local: 'कांदा',
     npkPerAcre: 5,
     nanoUreaPerAcre: 1,
     fungicidePerAcre: 1,
     recommendedIds: ['prod-1', 'prod-2', 'prod-10'],
-    notes: 'Apply 5 kg NPK 19:19:19 per acre via drip at 25–40 DAT, plus 500 ml Nano Urea foliar spray at bulb initiation.',
+    notes: '5 kg NPK 19:19:19 via drip at 25–40 days + 500 ml Nano Urea spray.',
   },
   tomato: {
-    name: 'Tomato (टोमॅटो / टमाटर)',
+    label: 'Tomato',
+    local: 'टोमॅटो',
     npkPerAcre: 4,
     nanoUreaPerAcre: 1,
     fungicidePerAcre: 1,
     recommendedIds: ['prod-1', 'prod-4', 'prod-6'],
-    notes: 'Use 4 kg NPK 19:19:19 per acre at flowering, and 100g Nativo per acre preventively against early blight.',
+    notes: '4 kg NPK 19:19:19 at flowering + preventive Nativo spray.',
   },
   cotton: {
-    name: 'Cotton (कापूस / कपास)',
+    label: 'Cotton',
+    local: 'कापूस',
     npkPerAcre: 50,
     nanoUreaPerAcre: 1,
     fungicidePerAcre: 1,
     recommendedIds: ['prod-5', 'prod-3', 'prod-7'],
-    notes: 'Basal dose 50 kg DAP per acre at sowing. Spray 60 ml Coragen per acre at square formation for bollworm control.',
+    notes: '50 kg DAP basal dose at sowing + 60 ml Coragen for bollworm.',
   },
   soybean: {
-    name: 'Soybean (सोयाबीन)',
+    label: 'Soybean',
+    local: 'सोयाबीन',
     npkPerAcre: 50,
     nanoUreaPerAcre: 1,
     fungicidePerAcre: 1,
     recommendedIds: ['prod-13', 'prod-5', 'prod-2'],
-    notes: 'Use 30 kg certified JS-335 seeds per acre with 50 kg DAP basal dose and 1 bottle Nano Urea at 35 days.',
+    notes: '30 kg JS-335 seeds + 50 kg DAP basal dose + Nano Urea at 35 days.',
   },
 };
 
-const ADVISORY_ARTICLES = [
-  {
-    tag: 'Pest Management',
-    title: 'Preventing Purple Blotch & Thrips in Kharif Onion',
-    summary:
-      'High humidity triggers Purple Blotch and Thrips simultaneously. Alternate systemic fungicides with sticker-spreader and spray during cool morning hours.',
-    crops: 'Onion, Garlic',
-  },
-  {
-    tag: 'Nutrient Science',
-    title: 'Why Nano Urea + 19:19:19 Boosts Yield Without Soil Hardening',
-    summary:
-      'Replacing excessive granular urea with foliar Nano Urea at active tillering improves nitrogen uptake up to 80% and prevents rank vegetative growth.',
-    crops: 'Cotton, Wheat, Sugarcane',
-  },
-  {
-    tag: 'Disease Alert',
-    title: 'Early Blight & Leaf Curl Virus Control in Hybrid Tomato',
-    summary:
-      'Install yellow sticky traps (8/acre) from day 10 and maintain balanced Boron + Calcium nutrition to prevent flower drop and fruit cracking.',
-    crops: 'Tomato, Chilli',
-  },
-];
+function DosageIllustration() {
+  return (
+    <svg viewBox="0 0 120 88" className="w-24 h-[70px] sm:w-28 sm:h-20 shrink-0" aria-hidden="true">
+      <rect width="120" height="88" rx="18" fill="#EEF5F0" />
+      <circle cx="94" cy="22" r="14" fill="#D99B35" opacity="0.28" />
+      {/* Fertilizer Sack */}
+      <rect x="16" y="28" width="38" height="44" rx="8" fill="#173F2A" />
+      <path d="M18 35 H52" stroke="#D99B35" strokeWidth="2.5" strokeDasharray="4 3" />
+      <rect x="23" y="42" width="24" height="18" rx="4" fill="#FCFCF8" />
+      <text x="35" y="54" textAnchor="middle" fill="#173F2A" fontSize="8" fontWeight="800">
+        NPK
+      </text>
+      {/* Measuring Bottle */}
+      <rect x="64" y="20" width="14" height="9" rx="3" fill="#D99B35" />
+      <rect x="60" y="29" width="22" height="43" rx="6" fill="#2E754D" />
+      <rect x="64" y="40" width="14" height="18" rx="3" fill="#FCFCF8" />
+      <path d="M67 49 H75 M67 53 H72" stroke="#173F2A" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Sprout */}
+      <path d="M97 72 V48" stroke="#173F2A" strokeWidth="3" strokeLinecap="round" />
+      <path d="M97 58 C88 58 84 50 86 44 C93 45 97 51 97 58Z" fill="#2E754D" />
+      <path d="M97 52 C105 51 110 44 108 38 C101 39 97 45 97 52Z" fill="#D99B35" />
+    </svg>
+  );
+}
+
+function SoilTestIllustration() {
+  return (
+    <svg viewBox="0 0 120 88" className="w-24 h-[70px] sm:w-28 sm:h-20 shrink-0" aria-hidden="true">
+      <rect width="120" height="88" rx="18" fill="#FDF6E7" />
+      <circle cx="28" cy="22" r="14" fill="#2E754D" opacity="0.14" />
+      {/* Soil mound */}
+      <ellipse cx="60" cy="74" rx="44" ry="8" fill="#173F2A" opacity="0.12" />
+      {/* Lab Flask */}
+      <path
+        d="M49 20 H71 V35 L86 64 C88 68 85 72 80 72 H40 C35 72 32 68 34 64 L49 35 Z"
+        fill="#FFFFFF"
+        stroke="#173F2A"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path d="M40 58 H80 L84 65 C85 68 83 70 79 70 H41 C37 70 35 68 36 65 Z" fill="#D99B35" opacity="0.85" />
+      <rect x="46" y="16" width="28" height="6" rx="3" fill="#173F2A" />
+      {/* Bubbles */}
+      <circle cx="56" cy="50" r="3" fill="#2E754D" />
+      <circle cx="65" cy="45" r="2.2" fill="#D99B35" />
+      {/* Check badge */}
+      <circle cx="88" cy="28" r="11" fill="#173F2A" />
+      <path d="M83 28 L86.5 31.5 L93 25" fill="none" stroke="#FAE9C6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SackIcon() {
+  return (
+    <svg viewBox="0 0 32 32" className="w-7 h-7 mx-auto mb-1" aria-hidden="true">
+      <rect x="7" y="7" width="18" height="21" rx="4" fill="#173F2A" />
+      <path d="M9 11 H23" stroke="#D99B35" strokeWidth="2" strokeDasharray="3 2" />
+      <rect x="11" y="15" width="10" height="8" rx="2" fill="#FCFCF8" />
+    </svg>
+  );
+}
+
+function BottleIcon() {
+  return (
+    <svg viewBox="0 0 32 32" className="w-7 h-7 mx-auto mb-1" aria-hidden="true">
+      <rect x="12" y="4" width="8" height="4" rx="1.5" fill="#D99B35" />
+      <rect x="9" y="8" width="14" height="20" rx="4" fill="#2E754D" />
+      <rect x="12" y="14" width="8" height="8" rx="2" fill="#FCFCF8" />
+    </svg>
+  );
+}
+
+function ShieldPouchIcon() {
+  return (
+    <svg viewBox="0 0 32 32" className="w-7 h-7 mx-auto mb-1" aria-hidden="true">
+      <path d="M8 6 H24 L26 26 H6 Z" fill="#173F2A" />
+      <rect x="8" y="6" width="16" height="4" fill="#D99B35" />
+      <path d="M16 14 L20 16 V19.5 C20 22 18 23.5 16 24 C14 23.5 12 22 12 19.5 V16 Z" fill="#FCFCF8" />
+    </svg>
+  );
+}
 
 export function AdvisoryPage() {
-  const { products, addToCart, soilBookings, addSoilBooking } = useApp();
+  const { products, addToCart, addSoilBooking } = useApp();
   const { getLocalized } = useLanguage();
 
   const [cropKey, setCropKey] = useState('onion');
   const [acres, setAcres] = useState(2);
+  const [bookedId, setBookedId] = useState('');
 
   const [soilForm, setSoilForm] = useState({
     farmerName: '',
     mobile: '',
     village: '',
     crop: 'Onion',
-    acreage: '3 Acres',
     preferredDate: '2026-12-29',
     sampleMode: 'Store Drop-off',
   });
@@ -86,280 +147,231 @@ export function AdvisoryPage() {
   const handleSoilSubmit = (e) => {
     e.preventDefault();
     if (!soilForm.farmerName.trim() || !soilForm.mobile.trim() || !soilForm.village.trim()) return;
-    addSoilBooking(soilForm);
+    const created = addSoilBooking({ ...soilForm, acreage: `${acres} Acres` });
+    setBookedId(created?.id || 'BOOKED');
     setSoilForm({
       farmerName: '',
       mobile: '',
       village: '',
       crop: 'Onion',
-      acreage: '3 Acres',
       preferredDate: '2026-12-29',
       sampleMode: 'Store Drop-off',
     });
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10 sm:space-y-14">
-      {/* Header */}
-      <div className="bg-[#173F2A] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 shadow-card">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D99B35]/20 text-[#FAE9C6] text-[11px] sm:text-xs font-bold mb-3">
-            <Sprout className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D99B35]" />
-            Krushi Doctor • Scientific Agronomy Desk
-          </span>
-          <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
-            Crop Dosage Calculator, Advisory & Soil Testing
-          </h1>
-          <p className="text-xs sm:text-base text-[#D5E6DB] mt-2">
-            Calculate exact fertilizer & medicine quantities per acre, read seasonal crop care guides, or book a soil health test.
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
+      {/* Compact Header */}
+      <div className="bg-[#173F2A] text-white rounded-2xl p-5 sm:p-7 flex items-center justify-between gap-4 shadow-card">
+        <div>
+          <h1 className="font-serif text-2xl sm:text-3xl font-semibold">Krushi Doctor</h1>
+          <p className="text-xs sm:text-sm text-[#D5E6DB] mt-1">
+            Calculate exact dose per acre or book a soil test.
           </p>
         </div>
+        <svg viewBox="0 0 64 64" className="w-12 h-12 sm:w-14 sm:h-14 shrink-0" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#FFFFFF" fillOpacity="0.1" />
+          <path d="M32 48 V26" stroke="#FAE9C6" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M32 36 C21 36 16 27 19 19 C28 20 32 27 32 36Z" fill="#2E754D" />
+          <path d="M32 30 C42 29 47 21 44 14 C36 15 32 22 32 30Z" fill="#D99B35" />
+        </svg>
       </div>
 
-      {/* 1. Crop & Dosage Calculator */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-[#173F2A]/10 p-6 sm:p-8 shadow-card space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#EEF5F0] text-[#173F2A] flex items-center justify-center">
-              <Calculator className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-xl font-extrabold text-[#173F2A]">Crop & Dosage Calculator</h2>
-              <p className="text-xs text-[#6B7D72]">Select your crop and farm area in acres</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-[#25332B] mb-1.5">Select Crop</label>
-              <select
-                value={cropKey}
-                onChange={(e) => setCropKey(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/20 text-base sm:text-sm font-semibold"
-              >
-                {Object.entries(CROP_DOSAGES).map(([key, val]) => (
-                  <option key={key} value={key}>
-                    {val.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#25332B] mb-1.5">
-                Farm Area (Acres): <span className="text-[#173F2A]">{acres} Acres</span>
-              </label>
-              <input
-                type="range"
-                min={1}
-                max={25}
-                value={acres}
-                onChange={(e) => setAcres(Number(e.target.value))}
-                className="w-full accent-[#173F2A] mt-2"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
-            <div className="p-3 sm:p-4 rounded-xl bg-[#F5F3E9] border border-[#173F2A]/10 text-center sm:text-left">
-              <p className="text-[10px] sm:text-xs text-[#6B7D72] font-semibold">Fertilizer</p>
-              <p className="text-lg sm:text-2xl font-extrabold text-[#173F2A] mt-0.5 tabular-nums">
-                {selectedCrop.npkPerAcre * acres} kg
-              </p>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-[#F5F3E9] border border-[#173F2A]/10 text-center sm:text-left">
-              <p className="text-[10px] sm:text-xs text-[#6B7D72] font-semibold">Nano Urea</p>
-              <p className="text-lg sm:text-2xl font-extrabold text-[#173F2A] mt-0.5 tabular-nums">
-                {selectedCrop.nanoUreaPerAcre * acres} Btl
-              </p>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-[#F5F3E9] border border-[#173F2A]/10 text-center sm:text-left">
-              <p className="text-[10px] sm:text-xs text-[#6B7D72] font-semibold">Protection</p>
-              <p className="text-lg sm:text-2xl font-extrabold text-[#173F2A] mt-0.5 tabular-nums">
-                {selectedCrop.fungicidePerAcre * acres} Pks
-              </p>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#EEF5F0] border border-[#ABD0B9] text-sm text-[#173F2A]">
-            <strong>Agronomist Note:</strong> {selectedCrop.notes}
+      {/* Block 1: Dosage Calculator */}
+      <section className="bg-white rounded-2xl border border-[#173F2A]/10 p-5 sm:p-7 shadow-card space-y-5">
+        <div className="flex items-center gap-4">
+          <DosageIllustration />
+          <div>
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#173F2A]">
+              1. Dose Calculator
+            </h2>
+            <p className="text-xs sm:text-sm text-[#6B7D72]">
+              Pick crop & acres → get exact quantities.
+            </p>
           </div>
         </div>
 
-        {/* Recommended Inputs */}
-        <div className="bg-white rounded-2xl border border-[#173F2A]/10 p-6 shadow-card space-y-4">
-          <h3 className="text-base font-extrabold text-[#173F2A]">Recommended Inputs</h3>
-          <div className="space-y-3">
-            {recommendedProducts.map((p) => (
-              <div
-                key={p.id}
-                className="p-3.5 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/10 flex items-center justify-between gap-3"
-              >
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#25332B] truncate">{getLocalized(p.name)}</p>
-                  <p className="text-xs font-extrabold text-[#173F2A] mt-0.5">₹{p.price}</p>
-                </div>
+        {/* Crop Pill Selector + Acres Stepper */}
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div className="sm:col-span-8 flex flex-wrap gap-2">
+            {Object.entries(CROP_DOSAGES).map(([key, val]) => {
+              const active = cropKey === key;
+              return (
                 <button
+                  key={key}
                   type="button"
-                  disabled={!p.available || p.stock <= 0}
-                  onClick={() => addToCart(p, 1)}
-                  className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#173F2A] text-white text-xs font-bold hover:bg-[#1F5638] disabled:opacity-40"
+                  onClick={() => setCropKey(key)}
+                  className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors border ${
+                    active
+                      ? 'bg-[#173F2A] text-white border-[#173F2A]'
+                      : 'bg-[#F5F3E9] text-[#25332B] border-transparent hover:border-[#173F2A]/20'
+                  }`}
                 >
-                  <ShoppingCart className="w-3.5 h-3.5" /> Add
+                  {val.label} <span className="opacity-75 font-medium">({val.local})</span>
                 </button>
-              </div>
-            ))}
+              );
+            })}
+          </div>
+
+          <div className="sm:col-span-4 flex items-center justify-between sm:justify-end gap-3 bg-[#F5F3E9] rounded-full px-3 py-1.5 w-fit">
+            <button
+              type="button"
+              onClick={() => setAcres((a) => Math.max(1, a - 1))}
+              className="w-8 h-8 rounded-full bg-white text-[#173F2A] flex items-center justify-center shadow-sm active:scale-95"
+              aria-label="Decrease acres"
+            >
+              <Minus className="w-4 h-4" />
+            </button>
+            <span className="text-sm font-extrabold text-[#173F2A] min-w-[68px] text-center tabular-nums">
+              {acres} {acres === 1 ? 'Acre' : 'Acres'}
+            </span>
+            <button
+              type="button"
+              onClick={() => setAcres((a) => Math.min(25, a + 1))}
+              className="w-8 h-8 rounded-full bg-white text-[#173F2A] flex items-center justify-center shadow-sm active:scale-95"
+              aria-label="Increase acres"
+            >
+              <Plus className="w-4 h-4" />
+            </button>
           </div>
         </div>
-      </section>
 
-      {/* 2. Krushi Doctor Advisory Articles */}
-      <section className="space-y-6">
-        <div className="flex items-center gap-2.5">
-          <BookOpen className="w-5 h-5 text-[#D99B35]" />
-          <h2 className="text-2xl font-extrabold text-[#173F2A]">Krushi Doctor Field Guides</h2>
+        {/* Visual Output Tiles */}
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div className="p-3 sm:p-4 rounded-2xl bg-[#EEF5F0] text-center">
+            <SackIcon />
+            <p className="text-[11px] font-semibold text-[#4A5B51]">Fertilizer</p>
+            <p className="text-lg sm:text-2xl font-extrabold text-[#173F2A] tabular-nums">
+              {selectedCrop.npkPerAcre * acres} kg
+            </p>
+          </div>
+          <div className="p-3 sm:p-4 rounded-2xl bg-[#EEF5F0] text-center">
+            <BottleIcon />
+            <p className="text-[11px] font-semibold text-[#4A5B51]">Nano Urea</p>
+            <p className="text-lg sm:text-2xl font-extrabold text-[#173F2A] tabular-nums">
+              {selectedCrop.nanoUreaPerAcre * acres} Btl
+            </p>
+          </div>
+          <div className="p-3 sm:p-4 rounded-2xl bg-[#EEF5F0] text-center">
+            <ShieldPouchIcon />
+            <p className="text-[11px] font-semibold text-[#4A5B51]">Protection</p>
+            <p className="text-lg sm:text-2xl font-extrabold text-[#173F2A] tabular-nums">
+              {selectedCrop.fungicidePerAcre * acres} Pks
+            </p>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {ADVISORY_ARTICLES.map((art) => (
+
+        <p className="text-xs sm:text-sm text-[#173F2A] bg-[#FCFCF8] border border-[#173F2A]/10 rounded-xl px-4 py-2.5">
+          <strong>Tip:</strong> {selectedCrop.notes}
+        </p>
+
+        {/* Quick Recommended Products */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          {recommendedProducts.map((p) => (
             <div
-              key={art.title}
-              className="bg-white rounded-2xl p-6 border border-[#173F2A]/10 shadow-card flex flex-col justify-between"
+              key={p.id}
+              className="p-3 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/10 flex items-center justify-between gap-2"
             >
-              <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EEF5F0] text-[#173F2A] text-[11px] font-bold">
-                  {art.tag}
-                </span>
-                <h3 className="text-base font-extrabold text-[#173F2A] mt-3">{art.title}</h3>
-                <p className="text-sm text-[#4A5B51] mt-2 leading-relaxed">{art.summary}</p>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#25332B] truncate">{getLocalized(p.name)}</p>
+                <p className="text-xs font-extrabold text-[#173F2A]">₹{p.price}</p>
               </div>
-              <p className="text-xs font-semibold text-[#D99B35] mt-4 pt-3 border-t border-[#173F2A]/10">
-                Applicable Crops: {art.crops}
-              </p>
+              <button
+                type="button"
+                disabled={!p.available || p.stock <= 0}
+                onClick={() => addToCart(p, 1)}
+                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#173F2A] text-white text-[11px] font-bold hover:bg-[#1F5638] disabled:opacity-40"
+              >
+                <ShoppingCart className="w-3 h-3" /> Add
+              </button>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 3. Soil Testing Booking */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <form
-          onSubmit={handleSoilSubmit}
-          className="bg-white rounded-2xl border border-[#173F2A]/10 p-6 sm:p-8 shadow-card space-y-4"
-        >
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-[#FDF6E7] text-[#D99B35] flex items-center justify-center">
-              <FlaskConical className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-xl font-extrabold text-[#173F2A]">
-                Book Soil Testing (माती परीक्षण बुकिंग)
-              </h2>
-              <p className="text-xs text-[#6B7D72]">pH, EC, Organic Carbon & NPK Micronutrient Report</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold mb-1">Farmer Name *</label>
-              <input
-                required
-                type="text"
-                autoComplete="name"
-                value={soilForm.farmerName}
-                onChange={(e) => setSoilForm({ ...soilForm, farmerName: e.target.value })}
-                placeholder="Full Name"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#173F2A]/15 text-base sm:text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1">Mobile Number *</label>
-              <input
-                required
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel"
-                value={soilForm.mobile}
-                onChange={(e) => setSoilForm({ ...soilForm, mobile: e.target.value })}
-                placeholder="10-digit mobile"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#173F2A]/15 text-base sm:text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1">Village / Taluka *</label>
-              <input
-                required
-                type="text"
-                value={soilForm.village}
-                onChange={(e) => setSoilForm({ ...soilForm, village: e.target.value })}
-                placeholder="e.g. Niphad"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#173F2A]/15 text-base sm:text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1">Next Planned Crop</label>
-              <input
-                type="text"
-                value={soilForm.crop}
-                onChange={(e) => setSoilForm({ ...soilForm, crop: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#173F2A]/15 text-base sm:text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1">Preferred Date</label>
-              <input
-                type="date"
-                value={soilForm.preferredDate}
-                onChange={(e) => setSoilForm({ ...soilForm, preferredDate: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#173F2A]/15 text-base sm:text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1">Sample Mode</label>
-              <select
-                value={soilForm.sampleMode}
-                onChange={(e) => setSoilForm({ ...soilForm, sampleMode: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#173F2A]/15 text-base sm:text-sm"
-              >
-                <option value="Store Drop-off">Store Drop-off (Niphad)</option>
-                <option value="Field Pickup">Field Sample Pickup</option>
-              </select>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#173F2A] hover:bg-[#1F5638] text-white font-bold text-sm"
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            Confirm Soil Test Booking (Demo)
-          </button>
-        </form>
-
-        <div className="bg-white rounded-2xl border border-[#173F2A]/10 p-6 shadow-card space-y-4">
-          <h3 className="text-base font-extrabold text-[#173F2A]">Recent Soil Test Bookings</h3>
-          <div className="space-y-3">
-            {soilBookings.map((b) => (
-              <div
-                key={b.id}
-                className="p-4 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/10 flex flex-wrap items-center justify-between gap-2.5"
-              >
-                <div className="min-w-0">
-                  <p className="font-mono text-xs font-bold text-[#173F2A]">{b.id}</p>
-                  <p className="text-sm font-bold text-[#25332B]">
-                    {b.farmerName} ({b.village})
-                  </p>
-                  <p className="text-xs text-[#6B7D72]">
-                    {b.crop} • {b.sampleMode} • {b.preferredDate}
-                  </p>
-                </div>
-                <Badge variant={getStatusVariant(b.status === 'Scheduled' ? 'Confirmed' : 'Delivered')}>
-                  {b.status}
-                </Badge>
-              </div>
-            ))}
+      {/* Block 2: Soil Testing Booking */}
+      <form
+        onSubmit={handleSoilSubmit}
+        className="bg-white rounded-2xl border border-[#173F2A]/10 p-5 sm:p-7 shadow-card space-y-4"
+      >
+        <div className="flex items-center gap-4">
+          <SoilTestIllustration />
+          <div>
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#173F2A]">
+              2. Book Soil Test
+            </h2>
+            <p className="text-xs sm:text-sm text-[#6B7D72]">
+              Drop sample at shop or request field pickup.
+            </p>
           </div>
         </div>
-      </section>
+
+        {bookedId && (
+          <div className="flex items-center gap-2 rounded-xl bg-[#EEF5F0] border border-[#173F2A]/15 px-4 py-3 text-xs sm:text-sm font-bold text-[#173F2A]">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+            Soil test booked! Ref ID: <span className="font-mono">{bookedId}</span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input
+            required
+            type="text"
+            autoComplete="name"
+            value={soilForm.farmerName}
+            onChange={(e) => setSoilForm({ ...soilForm, farmerName: e.target.value })}
+            placeholder="Farmer Name *"
+            className="px-3.5 py-2.5 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/15 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
+          />
+          <input
+            required
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
+            value={soilForm.mobile}
+            onChange={(e) => setSoilForm({ ...soilForm, mobile: e.target.value })}
+            placeholder="Mobile Number *"
+            className="px-3.5 py-2.5 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/15 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
+          />
+          <input
+            required
+            type="text"
+            value={soilForm.village}
+            onChange={(e) => setSoilForm({ ...soilForm, village: e.target.value })}
+            placeholder="Village / Taluka *"
+            className="px-3.5 py-2.5 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/15 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
+          />
+          <input
+            type="text"
+            value={soilForm.crop}
+            onChange={(e) => setSoilForm({ ...soilForm, crop: e.target.value })}
+            placeholder="Crop"
+            className="px-3.5 py-2.5 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/15 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
+          />
+          <input
+            type="date"
+            value={soilForm.preferredDate}
+            onChange={(e) => setSoilForm({ ...soilForm, preferredDate: e.target.value })}
+            className="px-3.5 py-2.5 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/15 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
+          />
+          <select
+            value={soilForm.sampleMode}
+            onChange={(e) => setSoilForm({ ...soilForm, sampleMode: e.target.value })}
+            className="px-3.5 py-2.5 rounded-xl bg-[#FCFCF8] border border-[#173F2A]/15 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#173F2A]/20"
+          >
+            <option value="Store Drop-off">Shop Drop-off (Niphad)</option>
+            <option value="Field Pickup">Field Sample Pickup</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#173F2A] hover:bg-[#1F5638] text-white font-bold text-sm transition-colors active:scale-95"
+        >
+          <CheckCircle2 className="w-4 h-4" />
+          Book Soil Test
+        </button>
+      </form>
     </div>
   );
 }
