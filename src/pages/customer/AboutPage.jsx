@@ -157,47 +157,46 @@ export function AboutPage() {
   const progressPct = (activeIdx / (CHAPTERS.length - 1)) * 100;
 
   return (
-    <div className="bg-[#FCFCF8] pb-14 sm:pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 space-y-8 sm:space-y-12">
+    <div className="bg-[#FCFCF8] pb-12 lg:pb-0 lg:h-[calc(100dvh-75px)] lg:flex lg:flex-col lg:justify-center lg:overflow-hidden">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-2 lg:pb-2 space-y-6 lg:space-y-6">
         {/* Clean Light-Theme Editorial Header */}
-        <header className="text-center max-w-3xl mx-auto space-y-3">
-          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#D99B35]">
+        <header className="text-center max-w-4xl mx-auto space-y-1.5 lg:space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D99B35]">
             {language === 'mr'
               ? 'आमचा प्रवास आणि ध्येय'
               : language === 'hi'
               ? 'हमारा सफ़र और उद्देश्य'
               : 'Our Founding Story & Mission'}
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#173F2A] leading-[1.15] tracking-tight text-balance">
+          <h1 className="font-serif text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-semibold text-[#173F2A] leading-[1.15] tracking-tight text-balance">
             {language === 'mr'
               ? 'शेतकऱ्यांच्या विश्वासाचा नवा अध्याय.'
               : language === 'hi'
               ? 'किसानों के भरोसे का नया अध्याय।'
-              : `Building Maharashtra’s Most Trusted Agri-Supply Network.`}
+              : 'Building Maharashtra’s Most Trusted Agri-Supply Network.'}
           </h1>
-          <p className="text-xs sm:text-sm text-[#4A5B51] max-w-xl mx-auto">
+          <p className="text-xs sm:text-[13px] text-[#4A5B51] max-w-xl mx-auto">
             {settings.shopName} • Niphad, Nashik • Since 2008
           </p>
         </header>
 
         {/* Interactive Vertical-Node Timeline (Left) + Content & Photo Card (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-          {/* LEFT: Vertical Nodes Timeline */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-[96px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+          {/* LEFT: Vertical Nodes Timeline (hover or click to switch) */}
+          <aside className="lg:col-span-4">
             <div className="relative pl-8 sm:pl-9">
-              {/* Background Vertical Track */}
+              {/* Background Vertical Track + Animated Active Progress Fill */}
               <div
                 aria-hidden="true"
-                className="absolute left-[11px] top-5 bottom-5 w-[2px] rounded-full bg-[#173F2A]/15"
-              />
-              {/* Animated Active Progress Fill */}
-              <div
-                aria-hidden="true"
-                className="absolute left-[11px] top-5 w-[2px] rounded-full bg-[#173F2A] transition-all duration-300"
-                style={{ height: `calc(${progressPct}% - ${progressPct === 0 ? 0 : 0}px)` }}
-              />
+                className="absolute left-[11px] top-[30px] bottom-[30px] w-[2px] rounded-full bg-[#173F2A]/15 overflow-hidden"
+              >
+                <div
+                  className="w-full rounded-full bg-[#173F2A] transition-all duration-300"
+                  style={{ height: `${progressPct}%` }}
+                />
+              </div>
 
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2.5">
                 {CHAPTERS.map((chap, idx) => {
                   const isActive = idx === activeIdx;
                   const isPast = idx < activeIdx;
@@ -205,8 +204,11 @@ export function AboutPage() {
                     <button
                       key={chap.id}
                       type="button"
+                      aria-pressed={isActive}
+                      onMouseEnter={() => setActiveIdx(idx)}
+                      onFocus={() => setActiveIdx(idx)}
                       onClick={() => setActiveIdx(idx)}
-                      className={`relative w-full text-left rounded-2xl px-4 py-3.5 transition-all border ${
+                      className={`relative w-full text-left rounded-2xl px-4 py-3 transition-all border cursor-pointer ${
                         isActive
                           ? 'bg-white border-[#173F2A]/20 shadow-card'
                           : 'bg-transparent border-transparent hover:bg-[#F5F3E9]/80'
@@ -227,14 +229,14 @@ export function AboutPage() {
                       </span>
 
                       <span
-                        className={`block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] ${
+                        className={`block text-[10px] font-extrabold uppercase tracking-[0.14em] ${
                           isActive ? 'text-[#D99B35]' : 'text-[#6B7D72]'
                         }`}
                       >
                         {chap.code}
                       </span>
                       <span
-                        className={`block text-sm sm:text-[15px] mt-0.5 leading-snug ${
+                        className={`block text-sm mt-0.5 leading-snug ${
                           isActive
                             ? 'font-bold text-[#173F2A]'
                             : 'font-semibold text-[#4A5B51]'
@@ -254,44 +256,44 @@ export function AboutPage() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.24, ease: 'easeOut' }}
-                className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch"
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+                className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch"
               >
                 {/* Story & Metrics Card */}
-                <div className="md:col-span-7 bg-white rounded-3xl border border-[#173F2A]/10 shadow-card p-6 sm:p-8 flex flex-col justify-between">
+                <div className="md:col-span-7 bg-white rounded-3xl border border-[#173F2A]/10 shadow-card p-5 sm:p-6 flex flex-col justify-between lg:min-h-[370px]">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5F0] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#173F2A]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5F0] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#173F2A]">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#D99B35]" />
                       {active.code}
                     </span>
 
-                    <h2 className="font-serif text-2xl sm:text-[28px] font-semibold text-[#173F2A] leading-snug mt-4">
+                    <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#173F2A] leading-snug mt-3">
                       {getLocalized(active.title)}
                     </h2>
 
-                    <p className="text-sm sm:text-[15px] font-semibold text-[#25332B] leading-relaxed mt-3">
+                    <p className="text-[13px] sm:text-sm font-semibold text-[#25332B] leading-relaxed mt-2">
                       {getLocalized(active.lead)}
                     </p>
 
-                    <p className="text-xs sm:text-sm text-[#4A5B51] leading-relaxed mt-3">
+                    <p className="text-xs sm:text-[13px] text-[#4A5B51] leading-relaxed mt-2">
                       {getLocalized(active.body)}
                     </p>
                   </div>
 
-                  <div className="mt-6 space-y-5">
-                    <div className="grid grid-cols-3 gap-2.5">
+                  <div className="mt-4 space-y-3.5">
+                    <div className="grid grid-cols-3 gap-2">
                       {active.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="rounded-2xl bg-[#F5F3E9] border border-[#173F2A]/5 p-3 text-center"
+                          className="rounded-xl bg-[#F5F3E9] border border-[#173F2A]/5 p-2.5 text-center"
                         >
-                          <div className="text-base sm:text-lg font-extrabold text-[#173F2A] leading-tight">
+                          <div className="text-sm sm:text-base font-extrabold text-[#173F2A] leading-tight">
                             {m.value}
                           </div>
-                          <div className="text-[10px] sm:text-[11px] font-medium text-[#6B7D72] mt-0.5 leading-tight">
+                          <div className="text-[10px] font-medium text-[#6B7D72] mt-0.5 leading-tight">
                             {m.label}
                           </div>
                         </div>
@@ -300,7 +302,7 @@ export function AboutPage() {
 
                     <Link
                       to={active.cta.to}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#173F2A]/20 bg-[#173F2A] hover:bg-[#1F5638] text-white px-5 py-2.5 text-xs sm:text-sm font-bold transition-colors active:scale-95"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#173F2A]/20 bg-[#173F2A] hover:bg-[#1F5638] text-white px-5 py-2 text-xs sm:text-sm font-bold transition-colors active:scale-95"
                     >
                       {active.cta.label}
                       <ArrowRight className="w-4 h-4" />
@@ -309,7 +311,7 @@ export function AboutPage() {
                 </div>
 
                 {/* Photo Proof Card with Subtle Overlay Badges */}
-                <div className="md:col-span-5 relative rounded-3xl overflow-hidden border border-[#173F2A]/10 shadow-card bg-[#F5F3E9] min-h-[260px] md:min-h-full">
+                <div className="md:col-span-5 relative rounded-3xl overflow-hidden border border-[#173F2A]/10 shadow-card bg-[#F5F3E9] min-h-[250px] md:min-h-full">
                   <img
                     src={active.image}
                     alt={active.imageAlt}
@@ -325,7 +327,7 @@ export function AboutPage() {
                   />
 
                   {/* Top Floating Verification Pill */}
-                  <div className="relative z-10 m-3.5 sm:m-4 rounded-2xl bg-white/95 backdrop-blur-md border border-[#173F2A]/10 p-3 shadow-md max-w-[90%] ml-auto">
+                  <div className="relative z-10 m-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#173F2A]/10 p-2.5 shadow-md max-w-[90%] ml-auto">
                     <div className="flex items-center gap-1.5 text-[10px] font-extrabold tracking-wide text-[#173F2A]">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                       <span className="truncate">{active.topBadge.label}</span>
@@ -336,7 +338,7 @@ export function AboutPage() {
                   </div>
 
                   {/* Bottom Floating Audit Pill */}
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-auto z-10 rounded-2xl bg-white/95 backdrop-blur-md border border-[#173F2A]/10 p-3 shadow-md sm:min-w-[170px]">
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:right-auto z-10 rounded-2xl bg-white/95 backdrop-blur-md border border-[#173F2A]/10 p-2.5 shadow-md sm:min-w-[165px]">
                     <div className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#D99B35]">
                       {active.bottomBadge.title}
                     </div>
