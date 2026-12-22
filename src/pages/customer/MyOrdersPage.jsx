@@ -55,9 +55,13 @@ export function MyOrdersPage() {
   const { orders, currentUser, updateOrderStatus, reorderItems, settings } = useApp();
   const { t } = useLanguage();
   const myOrders = currentUser
-    ? orders.filter((o) =>
-        (o.mobile || '').replace(/\D/g, '').endsWith(currentUser.mobile.replace(/\D/g, '').slice(-10))
-      )
+    ? orders.filter((o) => {
+        const uMob = (currentUser.mobile || '').replace(/\D/g, '').slice(-10);
+        const oMob = (o.mobile || '').replace(/\D/g, '').slice(-10);
+        const uEmail = (currentUser.email || '').trim().toLowerCase();
+        const oEmail = (o.email || '').trim().toLowerCase();
+        return (uMob.length === 10 && oMob === uMob) || (uEmail && oEmail === uEmail);
+      })
     : [];
   const [expandedId, setExpandedId] = useState(myOrders[0]?.id || null);
   const [invoiceOrder, setInvoiceOrder] = useState(null);

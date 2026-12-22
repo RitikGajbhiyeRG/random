@@ -1220,18 +1220,26 @@ export function AppProvider({ children }) {
   const loginUser = useCallback(
     (profile) => {
       setCurrentUser({
-        name: profile.name.trim(),
-        mobile: profile.mobile.trim(),
+        id: profile.id || undefined,
+        name: (profile.name || 'Farmer Member').trim(),
+        mobile: (profile.mobile || '').trim(),
         email: (profile.email || '').trim(),
+        avatarUrl: profile.avatarUrl || '',
         accountType: profile.accountType || 'farmer',
+        provider: profile.provider || 'local',
       });
-      showToast(`Welcome, ${profile.name.trim()}!`, 'success');
+      showToast(`Welcome, ${(profile.name || 'Farmer Member').trim()}!`, 'success');
     },
     [showToast]
   );
 
   const logoutUser = useCallback(() => {
     setCurrentUser(null);
+    try {
+      localStorage.removeItem('akk_customer_token');
+    } catch {
+      // ignore storage errors
+    }
     showToast('Signed out of your account.', 'info');
   }, [showToast]);
 

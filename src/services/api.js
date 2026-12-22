@@ -60,6 +60,8 @@ export const api = {
     apiRequest('/api/auth/register', { method: 'POST', body: payload }),
   customerLogin: (identifier, password) =>
     apiRequest('/api/auth/customer/login', { method: 'POST', body: { identifier, password } }),
+  googleLogin: (credential, accountType = 'farmer') =>
+    apiRequest('/api/auth/google', { method: 'POST', body: { credential, accountType } }),
 
   // Cart sync / merge
   mergeCart: (items, guestToken) =>

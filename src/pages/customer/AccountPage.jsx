@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   User,
@@ -18,8 +18,11 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { api } from '../../services/api';
 import advikLogo from '../../assets/advik-logo.png';
 import heroBannerImg from '../../assets/hero-banner.jpg';
+
+const GOOGLE_CLIENT_ID = (import.meta.env?.VITE_GOOGLE_CLIENT_ID || '').trim();
 
 const USERS_KEY = 'akk_registered_users';
 
@@ -71,13 +74,18 @@ export function AccountPage() {
     loginUser,
     logoutUser,
     orders,
+    cart,
     wishlist,
     savedAddresses,
     saveAddress,
     settings,
     showToast,
+    backendConnected,
   } = useApp();
   const { t, language } = useLanguage();
+  const googleBtnRef = useRef(null);
+  const [googleReady, setGoogleReady] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
 
   const [tab, setTab] = useState('login'); // 'login' | 'signup'
   const [accountType, setAccountType] = useState('farmer'); // 'farmer' | 'partner'
@@ -109,13 +117,100 @@ export function AccountPage() {
 
   const roleLabel = accountType === 'partner' ? 'Bulk / FPO Partner' : 'Farmer / Buyer';
 
-  const handlePasswordLogin = (e) => {
+  const handleGoogleCredential = async (response) => {
+    if (!response?.credential) return;
+    setGoogleBusy(true);
+    try {
+      const data = await api.googleLogin(response.credential, accountType);
+      try {
+        localStorage.setItem('akk_customer_token', data.token);
+      } catch {
+        // ignore storage errors
+      }
+      // Merge guest cart into authenticated PostgreSQL cart if backend has items
+      if (cart?.length > 0) {
+        try {
+          const guestToken = localStorage.getItem('akk_guest_cart_token') || undefined;
+          await api.mergeCart(
+            cart.map((c) => ({ variantId: c.variantId || `${c.productId}-v1`, quantity: c.quantity })),
+            guestToken
+          );
+        } catch {
+          // non-blocking cart merge
+        }
+      }
+      loginUser({ ...data.user, provider: 'google' });
+    } catch (err) {
+      if (err.message === 'BACKEND_UNREACHABLE') {
+        showToast('Backend server is unreachable. Start advikkrushi/backend or set VITE_API_URL to verify Google login.', 'error');
+      } else {
+        showToast(err.message || 'Google Sign-In failed.', 'error');
+      }
+    } finally {
+      setGoogleBusy(false);
+    }
+  };
+
+  useEffect(() => {
+    if (currentUser || !GOOGLE_CLIENT_ID) return undefined;
+    let attempts = 0;
+    const initGis = () => {
+      if (window.google?.accounts?.id && googleBtnRef.current) {
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential,
+          auto_select: false,
+        });
+        googleBtnRef.current.innerHTML = '';
+        window.google.accounts.id.renderButton(googleBtnRef.current, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          shape: 'pill',
+          text: 'continue_with',
+          width: Math.min(360, googleBtnRef.current.offsetWidth || 320),
+        });
+        setGoogleReady(true);
+        return true;
+      }
+      return false;
+    };
+    if (initGis()) return undefined;
+    const timer = setInterval(() => {
+      attempts += 1;
+      if (initGis() || attempts > 20) clearInterval(timer);
+    }, 300);
+    return () => clearInterval(timer);
+  }, [currentUser, accountType]);
+
+  const handlePasswordLogin = async (e) => {
     e.preventDefault();
     const rawId = pwForm.identifier.trim();
     const digits = rawId.replace(/\D/g, '').slice(-10);
     if (!rawId || pwForm.password.length < 4) {
       showToast('Enter your mobile/email and password (min 4 characters).', 'error');
       return;
+    }
+    if (backendConnected) {
+      try {
+        const data = await api.customerLogin(rawId, pwForm.password);
+        try {
+          localStorage.setItem('akk_customer_token', data.token);
+        } catch {
+          // ignore
+        }
+        loginUser({ ...data.user, provider: 'password' });
+        return;
+      } catch (err) {
+        if (err.message !== 'BACKEND_UNREACHABLE' && err.status === 401) {
+          showToast(err.message || 'Incorrect email/mobile or password.', 'error');
+          return;
+        }
+        if (err.status === 403) {
+          showToast(err.message, 'error');
+          return;
+        }
+      }
     }
     const users = loadRegisteredUsers();
     const match = users.find(
@@ -136,10 +231,21 @@ export function AccountPage() {
   };
 
   const handleGooglePlaceholder = () => {
-    showToast('Google Sign-In will be enabled soon once OAuth is connected.', 'info');
+    if (!GOOGLE_CLIENT_ID) {
+      showToast(
+        'Google OAuth is ready! Add VITE_GOOGLE_CLIENT_ID (frontend/Netlify) and GOOGLE_CLIENT_ID (backend/.env) to activate live Google Sign-In.',
+        'info'
+      );
+      return;
+    }
+    if (window.google?.accounts?.id) {
+      window.google.accounts.id.prompt();
+    } else {
+      showToast('Google Sign-In script is still loading. Please try again in a second.', 'info');
+    }
   };
 
-  const handleSignup = (e) => {
+  const handleSignup = async (e) => {
     e.preventDefault();
     const digits = signupForm.mobile.replace(/\D/g, '').slice(-10);
     if (!signupForm.name.trim() || digits.length !== 10) {
@@ -153,6 +259,23 @@ export function AccountPage() {
       password: signupForm.password.trim(),
       accountType,
     };
+    if (backendConnected) {
+      try {
+        const data = await api.customerRegister(newUser);
+        try {
+          localStorage.setItem('akk_customer_token', data.token);
+        } catch {
+          // ignore
+        }
+        loginUser({ ...data.user, provider: 'password' });
+        return;
+      } catch (err) {
+        if (err.message !== 'BACKEND_UNREACHABLE' && err.status && err.status < 500) {
+          showToast(err.message || 'Could not create account.', 'error');
+          return;
+        }
+      }
+    }
     saveRegisteredUser(newUser);
     loginUser({
       name: newUser.name,
@@ -245,20 +368,31 @@ export function AccountPage() {
           </span>
           <div className="flex-grow border-t border-[#173F2A]/10" />
         </div>
-        <button
-          type="button"
-          onClick={handleGooglePlaceholder}
-          className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#F5F3E9] border border-[#173F2A]/15 text-[#173F2A] font-bold text-sm transition-colors inline-flex items-center justify-center gap-2.5 shadow-sm active:scale-[0.99]"
-        >
-          <GoogleIcon />
-          <span>
-            {language === 'mr'
-              ? 'Google ने सुरू ठेवा'
-              : language === 'hi'
-              ? 'Google से जारी रखें'
-              : 'Continue with Google'}
-          </span>
-        </button>
+        {GOOGLE_CLIENT_ID && (
+          <div
+            ref={googleBtnRef}
+            className={`w-full flex justify-center ${googleReady ? '' : 'hidden'}`}
+          />
+        )}
+        {(!GOOGLE_CLIENT_ID || !googleReady) && (
+          <button
+            type="button"
+            disabled={googleBusy}
+            onClick={handleGooglePlaceholder}
+            className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#F5F3E9] border border-[#173F2A]/15 text-[#173F2A] font-bold text-sm transition-colors inline-flex items-center justify-center gap-2.5 shadow-sm active:scale-[0.99] disabled:opacity-60"
+          >
+            <GoogleIcon />
+            <span>
+              {googleBusy
+                ? 'Verifying Google account…'
+                : language === 'mr'
+                ? 'Google ने सुरू ठेवा'
+                : language === 'hi'
+                ? 'Google से जारी रखें'
+                : 'Continue with Google'}
+            </span>
+          </button>
+        )}
       </div>
     );
 
@@ -517,18 +651,31 @@ export function AccountPage() {
     );
   }
 
-  const userOrders = orders.filter((o) =>
-    (o.mobile || '').replace(/\D/g, '').endsWith((currentUser.mobile || '').slice(-10))
-  );
+  const userOrders = orders.filter((o) => {
+    const uMob = (currentUser.mobile || '').replace(/\D/g, '').slice(-10);
+    const oMob = (o.mobile || '').replace(/\D/g, '').slice(-10);
+    const uEmail = (currentUser.email || '').trim().toLowerCase();
+    const oEmail = (o.email || '').trim().toLowerCase();
+    return (uMob.length === 10 && oMob === uMob) || (uEmail && oEmail === uEmail);
+  });
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
       {/* Profile Card */}
       <div className="bg-white rounded-2xl border border-[#173F2A]/10 shadow-card p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-[#173F2A] text-[#FAE9C6] flex items-center justify-center shrink-0">
-            <User className="w-6 h-6" />
-          </div>
+          {currentUser.avatarUrl ? (
+            <img
+              src={currentUser.avatarUrl}
+              alt={currentUser.name}
+              className="w-12 h-12 rounded-2xl object-cover border border-[#173F2A]/15 shrink-0"
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            <div className="w-12 h-12 rounded-2xl bg-[#173F2A] text-[#FAE9C6] flex items-center justify-center shrink-0">
+              <User className="w-6 h-6" />
+            </div>
+          )}
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl font-extrabold text-[#173F2A] truncate">
