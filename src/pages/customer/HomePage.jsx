@@ -147,8 +147,16 @@ export function HomePage() {
     return () => ctx.revert();
   }, [activeShelf]);
 
-  const featuredProducts = products.filter((p) => p.featured).slice(0, 4);
-  const bestSellers = products.filter((p) => p.bestSeller).slice(0, 4);
+  const featuredOnly = products.filter((p) => p.featured);
+  const featuredProducts = [
+    ...featuredOnly,
+    ...products.filter((p) => !p.featured),
+  ].slice(0, 8);
+  const bestOnly = products.filter((p) => p.bestSeller);
+  const bestSellers = [
+    ...bestOnly,
+    ...products.filter((p) => !p.bestSeller),
+  ].slice(0, 8);
   const shelfProducts = activeShelf === 'featured' ? featuredProducts : bestSellers;
 
   return (
@@ -370,8 +378,12 @@ export function HomePage() {
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-5 gap-y-7 sm:gap-y-8">
-          {shelfProducts.map((product) => (
-            <div key={`${activeShelf}-${product.id}`} data-shelf-card="">
+          {shelfProducts.map((product, idx) => (
+            <div
+              key={`${activeShelf}-${product.id}`}
+              data-shelf-card=""
+              className={idx >= 4 ? 'hidden lg:block' : ''}
+            >
               <ProductCard product={product} />
             </div>
           ))}
