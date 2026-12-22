@@ -128,8 +128,8 @@ export function SplashScreen() {
         background: 'linear-gradient(180deg, #FFFFFF 0%, #FCFCF8 56%, #EEF5F0 100%)',
       }}
     >
-      {/* Top-Centered Overlay Brand Identity Block (always above hills, farmer optically centered) */}
-      <div className="absolute inset-x-0 top-0 z-20 flex flex-col items-center justify-center text-center px-6 pt-6 sm:pt-8 md:pt-10 pb-4">
+      {/* Full-Screen Centered Overlay Brand Identity Block (always above hills, farmer optically centered) */}
+      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 pb-[10vh] sm:pb-[12vh]">
         <div data-splash="logo" className="mb-1.5 sm:mb-2 w-full flex justify-center">
           <img
             src={splashFarmerImg}
