@@ -146,7 +146,7 @@ export function ProductCard({ product, view = 'grid', showBuyNow = false }) {
   }
 
   return (
-    <div className="group flex flex-col transition-transform duration-300 md:hover:-translate-y-1 active:scale-[0.99]">
+    <div className="group h-full flex flex-col transition-transform duration-300 md:hover:-translate-y-1 active:scale-[0.99]">
       <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#F3F5F4] shadow-card group-hover:shadow-card-hover transition-shadow duration-300">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
           <ImageWithFallback

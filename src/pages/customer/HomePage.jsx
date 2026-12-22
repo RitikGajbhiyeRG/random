@@ -382,7 +382,7 @@ export function HomePage() {
             <div
               key={`${activeShelf}-${product.id}`}
               data-shelf-card=""
-              className={idx >= 4 ? 'hidden lg:block' : ''}
+              className={idx >= 4 ? 'hidden lg:flex lg:flex-col h-full' : 'flex flex-col h-full'}
             >
               <ProductCard product={product} showBuyNow />
             </div>
