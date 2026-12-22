@@ -86,12 +86,6 @@ export function AdminLoginPage() {
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#EEF5F0] border border-[#ABD0B9] text-xs text-[#173F2A]">
-            <p className="font-bold">Demo Admin Credentials:</p>
-            <p className="mt-0.5 font-mono">Email: advik@advikkrushikendra.in</p>
-            <p className="font-mono">Password: admin123</p>
-          </div>
-
           <button
             type="submit"
             disabled={submitting}
