@@ -130,11 +130,11 @@ export function SplashScreen() {
 
       {/* Center Brand Identity Block */}
       <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 -mt-6 sm:-mt-8">
-        <div data-splash="logo" className="mb-3 sm:mb-4">
+        <div data-splash="logo" className="mb-2 sm:mb-3">
           <img
             src={splashFarmerImg}
             alt="Advik Krushi Kendra Farmer Emblem"
-            className="w-28 sm:w-36 md:w-40 h-auto object-contain mx-auto mix-blend-multiply drop-shadow-sm"
+            className="w-44 sm:w-52 md:w-56 h-auto object-contain mx-auto drop-shadow-sm"
           />
         </div>
 
