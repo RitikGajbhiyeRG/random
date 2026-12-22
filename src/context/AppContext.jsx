@@ -18,6 +18,7 @@ import {
   generatePickupOtp,
   computeOrderTaxBreakdown,
 } from '../utils/complianceAndTax';
+import { api } from '../services/api';
 
 const STORAGE_KEY = 'akk_store_v1';
 
@@ -187,6 +188,7 @@ export function AppProvider({ children }) {
   const [auditLogs, setAuditLogs] = useState(saved?.auditLogs || INITIAL_AUDIT_LOGS);
   const [customerOverrides, setCustomerOverrides] = useState(saved?.customerOverrides || {});
   const [processedKeys, setProcessedKeys] = useState([]);
+  const [backendConnected, setBackendConnected] = useState(false);
   const [currentUser, setCurrentUser] = useState(saved?.currentUser || null);
   const [adminToken, setAdminToken] = useState(() => {
     try {
@@ -199,6 +201,57 @@ export function AppProvider({ children }) {
 
   const [toasts, setToasts] = useState([]);
   const [confirmState, setConfirmState] = useState(null);
+
+  // Live PostgreSQL Backend Hydration (graceful no-op when static Netlify preview has no API)
+  useEffect(() => {
+    let active = true;
+    api
+      .bootstrap()
+      .then((data) => {
+        if (!active || !data) return;
+        setBackendConnected(true);
+        if (Array.isArray(data.categories) && data.categories.length) {
+          setCategories(
+            data.categories.map((c) => {
+              const fresh = initialCategories.find((ic) => ic.id === c.id);
+              const useLocal = !c.image || (typeof c.image === 'string' && c.image.includes('images.unsplash.com'));
+              return { ...c, image: useLocal && fresh ? fresh.image : c.image };
+            })
+          );
+        }
+        if (Array.isArray(data.products) && data.products.length) {
+          setProducts(
+            data.products.map((p) => {
+              const fresh = initialProducts.find((ip) => ip.id === p.id);
+              const useLocal =
+                !Array.isArray(p.images) ||
+                !p.images.length ||
+                p.images.some((u) => typeof u === 'string' && u.includes('images.unsplash.com'));
+              return { ...p, images: useLocal && fresh ? fresh.images : p.images };
+            })
+          );
+        }
+        if (Array.isArray(data.orders) && data.orders.length) setOrders(data.orders);
+        if (Array.isArray(data.coupons) && data.coupons.length) setCoupons(data.coupons);
+        if (Array.isArray(data.inventoryLogs)) setInventoryLogs(data.inventoryLogs);
+        if (data.settings && Object.keys(data.settings).length) {
+          setSettings((prev) => ({ ...prev, ...data.settings }));
+        }
+        if (data.refundStatuses) setRefundStatuses(data.refundStatuses);
+        if (Array.isArray(data.soilBookings)) setSoilBookings(data.soilBookings);
+        if (Array.isArray(data.khataAccounts)) setKhataAccounts(data.khataAccounts);
+        if (Array.isArray(data.savedAddresses)) setSavedAddresses(data.savedAddresses);
+        if (Array.isArray(data.inquiries)) setInquiries(data.inquiries);
+        if (Array.isArray(data.auditLogs) && data.auditLogs.length) setAuditLogs(data.auditLogs);
+        if (data.customerOverrides) setCustomerOverrides(data.customerOverrides);
+      })
+      .catch(() => {
+        if (active) setBackendConnected(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -600,10 +653,22 @@ export function AppProvider({ children }) {
       }
 
       clearCart();
+      if (backendConnected) {
+        api
+          .placeOrder(
+            {
+              customerForm,
+              items: orderItems,
+              couponCode: appliedCoupon?.code || null,
+            },
+            idempotencyKey || `idem-${Date.now()}`
+          )
+          .catch(() => {});
+      }
       showToast(isPickup ? `Order placed! Pickup Ref: ${newOrder.pickupRef}` : 'Order placed successfully!', 'success');
       return newOrder;
     },
-    [cartDetails, appliedCoupon, clearCart, showToast, orders, processedKeys, settings.storeState, settings.gstRate]
+    [cartDetails, appliedCoupon, clearCart, showToast, orders, processedKeys, settings.storeState, settings.gstRate, backendConnected]
   );
 
   const confirmCodOrder = useCallback(
@@ -629,10 +694,13 @@ export function AppProvider({ children }) {
           };
         })
       );
+      if (backendConnected) {
+        api.confirmCod(orderId).catch(() => {});
+      }
       recordAuditLog('Orders', 'COD Confirmed', `Verified COD hold for ${orderId}`, 'success');
       showToast(`COD order ${orderId} confirmed & unlocked!`, 'success');
     },
-    [settings?.adminName, recordAuditLog, showToast]
+    [settings?.adminName, recordAuditLog, showToast, backendConnected]
   );
 
   const updateOrderStatus = useCallback(
@@ -711,6 +779,9 @@ export function AppProvider({ children }) {
         setInventoryLogs((prev) => [...restockLogs, ...prev]);
       }
 
+      if (backendConnected) {
+        api.updateOrderStatus(orderId, nextStatus, { cancelReason: reason }).catch(() => {});
+      }
       recordAuditLog(
         'Orders',
         nextStatus === 'Cancelled' ? 'Order Cancelled (Restocked)' : 'Status Updated',
@@ -762,6 +833,9 @@ export function AppProvider({ children }) {
             : p
         )
       );
+      if (backendConnected) {
+        api.updateCompliance(productId, status).catch(() => {});
+      }
       recordAuditLog('Compliance', 'Status Changed', `Product ${productId} compliance set to ${status}`, status === 'approved' ? 'success' : 'warning');
       showToast(`Product marked as ${status}`, 'info');
     },
@@ -776,6 +850,9 @@ export function AppProvider({ children }) {
         ...prev,
         [key]: { status: 'active', codEligible: true, ...(prev[key] || {}), ...patch },
       }));
+      if (backendConnected) {
+        api.updateCustomerPolicy(key, patch).catch(() => {});
+      }
       recordAuditLog('Customers', 'Account Policy Updated', `Farmer ${key} updated (${JSON.stringify(patch)})`, 'info');
       showToast('Farmer account policy updated', 'success');
     },
@@ -804,6 +881,9 @@ export function AppProvider({ children }) {
         reviewsCount: 1,
       };
       setProducts((prev) => [newProd, ...prev]);
+      if (backendConnected) {
+        api.createProduct(newProd).catch(() => {});
+      }
       showToast('Product added successfully!', 'success');
     },
     [showToast]
@@ -812,6 +892,9 @@ export function AppProvider({ children }) {
   const updateProduct = useCallback(
     (id, updates) => {
       setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)));
+      if (backendConnected) {
+        api.updateProduct(id, updates).catch(() => {});
+      }
       showToast('Product updated successfully!', 'success');
     },
     [showToast]
@@ -820,6 +903,9 @@ export function AppProvider({ children }) {
   const deleteProduct = useCallback(
     (id) => {
       setProducts((prev) => prev.filter((p) => p.id !== id));
+      if (backendConnected) {
+        api.deleteProduct(id).catch(() => {});
+      }
       showToast('Product deleted.', 'info');
     },
     [showToast]
@@ -849,6 +935,9 @@ export function AppProvider({ children }) {
         },
         ...prev,
       ]);
+      if (backendConnected) {
+        api.adjustStock(productId, delta, note).catch(() => {});
+      }
       recordAuditLog(
         'Inventory',
         delta >= 0 ? 'Stock Restocked' : 'Stock Reduced',
@@ -968,6 +1057,9 @@ export function AppProvider({ children }) {
   const updateSettings = useCallback(
     (nextSettings) => {
       setSettings((prev) => ({ ...prev, ...nextSettings }));
+      if (backendConnected) {
+        api.updateSettings(nextSettings).catch(() => {});
+      }
       recordAuditLog('Settings', 'Store Settings Saved', 'Updated storefront identity, tax, or banner configuration', 'info');
       showToast('Settings saved successfully!', 'success');
     },
@@ -1118,8 +1210,11 @@ export function AppProvider({ children }) {
         if (exists) return prev;
         return [{ ...addr, id: `addr-${Date.now()}` }, ...prev];
       });
+      if (backendConnected) {
+        api.addAddress(addr).catch(() => {});
+      }
     },
-    []
+    [backendConnected]
   );
 
   const loginUser = useCallback(
@@ -1270,6 +1365,7 @@ export function AppProvider({ children }) {
     adminToken,
     adminLogin,
     adminLogout,
+    backendConnected,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
