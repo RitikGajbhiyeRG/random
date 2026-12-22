@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, LayoutGrid, List, SlidersHorizontal, X } from 'lucide-react';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { ProductCard } from '../../components/ui/ProductCard';
@@ -17,7 +17,6 @@ export function ProductsPage() {
   const [inStockOnly, setInStockOnly] = useState(false);
   const [wishlistOnly, setWishlistOnly] = useState(searchParams.get('wishlist') === '1');
   const [sortBy, setSortBy] = useState('popular');
-  const [viewMode, setViewMode] = useState('grid');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
@@ -283,29 +282,6 @@ export function ProductsPage() {
                 <option value="price-low">{t('sortPriceLow')}</option>
                 <option value="price-high">{t('sortPriceHigh')}</option>
               </select>
-
-              <div className="hidden sm:flex items-center bg-[#F5F3E9] p-1 rounded-xl">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded-lg ${
-                    viewMode === 'grid' ? 'bg-white text-[#173F2A] shadow-xs' : 'text-[#6B7D72]'
-                  }`}
-                  aria-label="Grid view"
-                >
-                  <LayoutGrid className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('list')}
-                  className={`p-1.5 rounded-lg ${
-                    viewMode === 'list' ? 'bg-white text-[#173F2A] shadow-xs' : 'text-[#6B7D72]'
-                  }`}
-                  aria-label="List view"
-                >
-                  <List className="w-4 h-4" />
-                </button>
-              </div>
             </div>
           </div>
 
@@ -329,16 +305,10 @@ export function ProductsPage() {
                 </button>
               }
             />
-          ) : viewMode === 'grid' ? (
+          ) : (
             <div className="grid grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-8">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} view="grid" />
-              ))}
-            </div>
-          ) : (
-            <div>
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} view="list" />
               ))}
             </div>
           )}
