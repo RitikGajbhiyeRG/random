@@ -440,89 +440,113 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Customer Testimonials — Staggered Speech-Bubble Layout */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 data-reveal="" className="text-2xl sm:text-3xl font-extrabold text-[#173F2A] mb-5 sm:mb-7 text-center sm:text-left">
-          {t('testimonialsTitle')}
-        </h2>
-        <div
-          data-stagger=""
-          className="rounded-3xl bg-[#F5F3E9] border border-[#173F2A]/10 shadow-card p-5 sm:p-8 lg:p-10 flex flex-col gap-5 sm:gap-6"
-        >
-          {TESTIMONIALS.map((item, index) => {
-            const isRight = index % 2 === 1;
-            const initials = item.name
-              .split(' ')
-              .map((w) => w[0])
-              .join('')
-              .slice(0, 2)
-              .toUpperCase();
+      {/* Customer Testimonials — Split Editorial on Desktop + Staggered Speech Bubbles */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Left Editorial Summary (Desktop anchor eliminates empty whitespace) */}
+          <div data-reveal="" className="lg:col-span-4 space-y-3 lg:space-y-4 text-center lg:text-left">
+            <span className="hidden lg:inline-block text-xs font-bold uppercase tracking-[0.16em] text-[#D99B35]">
+              Farmer Stories
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#173F2A] leading-tight">
+              {t('testimonialsTitle')}
+            </h2>
+            <p className="hidden lg:block text-sm text-[#4A5B51] leading-relaxed max-w-sm">
+              Real feedback from onion, grape, cotton, and tomato growers across Nashik, Pune & Ahilyanagar.
+            </p>
+            <div className="hidden lg:inline-flex items-center gap-3 rounded-2xl bg-white border border-[#173F2A]/10 shadow-card px-4 py-3 mt-2">
+              <div className="flex text-[#D99B35]">
+                {[...Array(5)].map((_, idx) => (
+                  <Star key={idx} className="w-4 h-4 fill-current" />
+                ))}
+              </div>
+              <div className="text-left leading-tight">
+                <div className="text-sm font-extrabold text-[#173F2A]">4.9 / 5 Rating</div>
+                <div className="text-[11px] text-[#6B7D72]">1,200+ Happy Farmers</div>
+              </div>
+            </div>
+          </div>
 
-            return (
-              <div
-                key={item.name}
-                data-stagger-item=""
-                className={`relative max-w-[92%] sm:max-w-[76%] lg:max-w-[66%] p-4 sm:p-6 shadow-card transition-transform duration-300 md:hover:-translate-y-0.5 ${
-                  isRight
-                    ? 'self-end bg-[#173F2A] text-[#F5F3E9] rounded-tl-[24px] rounded-tr-none rounded-b-[24px]'
-                    : 'self-start bg-white text-[#25332B] border border-[#173F2A]/10 rounded-tl-none rounded-tr-[24px] rounded-b-[24px]'
-                }`}
-              >
-                {/* Speech Bubble Corner Tail */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-0 w-0 h-0 border-solid ${
+          {/* Right Conversation Frame (Exact beloved mobile bubbles, tighter width on desktop) */}
+          <div
+            data-stagger=""
+            className="lg:col-span-8 rounded-3xl bg-[#F5F3E9] border border-[#173F2A]/10 shadow-card p-5 sm:p-7 flex flex-col gap-4 sm:gap-5"
+          >
+            {TESTIMONIALS.map((item, index) => {
+              const isRight = index % 2 === 1;
+              const initials = item.name
+                .split(' ')
+                .map((w) => w[0])
+                .join('')
+                .slice(0, 2)
+                .toUpperCase();
+
+              return (
+                <div
+                  key={item.name}
+                  data-stagger-item=""
+                  className={`relative max-w-[92%] sm:max-w-[82%] lg:max-w-[78%] p-4 sm:p-5 shadow-card transition-transform duration-300 md:hover:-translate-y-0.5 ${
                     isRight
-                      ? '-right-2.5 border-t-[14px] border-r-[12px] border-t-[#173F2A] border-r-transparent'
-                      : '-left-2.5 border-t-[14px] border-l-[12px] border-t-white border-l-transparent'
-                  }`}
-                />
-
-                <div className="flex items-center justify-between gap-3 mb-2.5">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span
-                      className={`w-8 h-8 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 ${
-                        isRight
-                          ? 'bg-[#D99B35] text-[#0B1F15]'
-                          : 'bg-[#EEF5F0] text-[#173F2A]'
-                      }`}
-                    >
-                      {initials}
-                    </span>
-                    <div className="min-w-0">
-                      <p
-                        className={`text-xs sm:text-sm font-bold truncate ${
-                          isRight ? 'text-white' : 'text-[#173F2A]'
-                        }`}
-                      >
-                        {item.name}
-                      </p>
-                      <p
-                        className={`text-[10px] sm:text-[11px] truncate ${
-                          isRight ? 'text-[#D5E6DB]' : 'text-[#6B7D72]'
-                        }`}
-                      >
-                        {item.location} • {item.crop}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex text-[#D99B35] shrink-0">
-                    {[...Array(5)].map((_, idx) => (
-                      <Star key={idx} className="w-3.5 h-3.5 fill-current" />
-                    ))}
-                  </div>
-                </div>
-
-                <p
-                  className={`text-[13px] sm:text-sm leading-relaxed ${
-                    isRight ? 'text-[#F5F3E9]' : 'text-[#25332B]'
+                      ? 'self-end bg-[#173F2A] text-[#F5F3E9] rounded-tl-[22px] rounded-tr-none rounded-b-[22px]'
+                      : 'self-start bg-white text-[#25332B] border border-[#173F2A]/10 rounded-tl-none rounded-tr-[22px] rounded-b-[22px]'
                   }`}
                 >
-                  “{item.quote}”
-                </p>
-              </div>
-            );
-          })}
+                  {/* Speech Bubble Corner Tail */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-0 w-0 h-0 border-solid ${
+                      isRight
+                        ? '-right-2.5 border-t-[14px] border-r-[12px] border-t-[#173F2A] border-r-transparent'
+                        : '-left-2.5 border-t-[14px] border-l-[12px] border-t-white border-l-transparent'
+                    }`}
+                  />
+
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`w-8 h-8 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 ${
+                          isRight
+                            ? 'bg-[#D99B35] text-[#0B1F15]'
+                            : 'bg-[#EEF5F0] text-[#173F2A]'
+                        }`}
+                      >
+                        {initials}
+                      </span>
+                      <div className="min-w-0">
+                        <p
+                          className={`text-xs sm:text-sm font-bold truncate ${
+                            isRight ? 'text-white' : 'text-[#173F2A]'
+                          }`}
+                        >
+                          {item.name}
+                        </p>
+                        <p
+                          className={`text-[10px] sm:text-[11px] truncate ${
+                            isRight ? 'text-[#D5E6DB]' : 'text-[#6B7D72]'
+                          }`}
+                        >
+                          {item.location} • {item.crop}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex text-[#D99B35] shrink-0">
+                      {[...Array(5)].map((_, idx) => (
+                        <Star key={idx} className="w-3.5 h-3.5 fill-current" />
+                      ))}
+                    </div>
+                  </div>
+
+                  <p
+                    className={`text-[13px] sm:text-sm leading-relaxed ${
+                      isRight ? 'text-[#F5F3E9]' : 'text-[#25332B]'
+                    }`}
+                  >
+                    “{item.quote}”
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
