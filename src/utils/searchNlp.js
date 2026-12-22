@@ -13,12 +13,12 @@ const STOP_WORDS = new Set([
 // Each group maps everyday farmer terms (EN / Hinglish / MR / HI) to canonical terms
 // found in our catalog names, descriptions, usage guides, and specs.
 const SYNONYM_GROUPS = [
-  ['fertilizer', 'fertilizers', 'fertiliser', 'khat', 'khad', 'खत', 'खते', 'खाद', 'उर्वरक', 'nutrition', 'nutrient', 'पोषण'],
+  ['fertilizer', 'fertilizers', 'fertiliser', 'khat', 'khad', 'खत', 'खते', 'खाद', 'उर्वरक'],
   ['npk', '19:19:19', '191919', 'water soluble', 'drip', 'ठिबक', 'smartek', 'mahadhan'],
   ['urea', 'nitrogen', 'युरिया', 'यूरिया', 'नायट्रोजन', 'नत्र', 'nano'],
   ['dap', 'phosphate', 'phosphorus', 'डीएपी', 'डी.ए.पी', 'स्फुरद', 'basal', 'gromor'],
   ['boron', 'बोरॉन', 'बोरोन', 'bortrac', 'flower drop', 'cracking', 'गळ', 'तडकणे', 'फळ'],
-  ['micronutrient', 'micronutrients', 'zinc', 'iron', 'chelated', 'agromin', 'सूक्ष्म', 'अन्नद्रव्ये', 'पोषक', 'झिंक'],
+  ['micronutrient', 'micronutrients', 'zinc', 'iron', 'chelated', 'agromin', 'nutrition', 'nutrient', 'सूक्ष्म', 'अन्नद्रव्ये', 'पोषक', 'झिंक'],
   ['medicine', 'medicines', 'दवा', 'दवाई', 'दवाइयाँ', 'औषध', 'औषधे', 'dawa', 'dawai', 'aushadh', 'spray', 'फवारणी', 'छिड़काव'],
   ['insecticide', 'pesticide', 'pesticides', 'keeda', 'kida', 'kide', 'kitaknashak', 'kitnashak', 'कीटक', 'कीटकनाशक', 'कीट', 'कीटनाशक', 'अळी', 'ali', 'worm', 'bollworm', 'borer', 'pest', 'coragen', 'कोराजेन', 'कोराजन'],
   ['fungicide', 'fungus', 'burshi', 'burshinashak', 'phaphund', 'बुरशी', 'बुरशीनाशक', 'फफूंद', 'फफूंदनाशक', 'blight', 'mildew', 'rot', 'wilt', 'leaf spot', 'karpa', 'करपा', 'nativo', 'bavistin', 'नेटिव्हो', 'नेटिवो', 'बाविस्टीन', 'बाविस्टिन'],
@@ -111,7 +111,7 @@ function normalize(text) {
   return (text || '')
     .toString()
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}:\-\s]/gu, ' ')
+    .replace(/[^\p{L}\p{M}\p{N}:\-\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -359,8 +359,9 @@ export function getSearchSuggestions(rawQuery, products = [], categories = [], l
     const hit = tokens.some((tok) => {
       const expanded = findSynonymExpansion(tok);
       return item.match.some((kw) =>
-        kw.includes(tok) ||
-        tok.startsWith(kw) ||
+        kw === tok ||
+        (tok.length >= 2 && kw.startsWith(tok)) ||
+        (kw.length >= 3 && tok.startsWith(kw)) ||
         expanded.some((syn) => kw === syn || (syn.length >= 4 && kw.includes(syn)))
       );
     });
