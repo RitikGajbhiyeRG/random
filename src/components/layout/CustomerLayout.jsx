@@ -47,7 +47,7 @@ export function CustomerLayout() {
   const { pathname } = useLocation();
   const hasMobileStickyAction =
     pathname.startsWith('/product/') || (pathname === '/cart' && cartDetails.items.length > 0);
-  const hideFooter = pathname === '/products';
+  const hideFooter = pathname !== '/';
 
   // Scroll progress hairline bar across bottom of sticky header
   useEffect(() => {
