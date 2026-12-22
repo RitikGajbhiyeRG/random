@@ -168,52 +168,60 @@ export function HomePage() {
             alt="Farmer hands cradling rich dark soil and a glistening three-leaf sprout over sunlit Maharashtra vineyards and Sahyadri hills"
             className="absolute inset-x-0 -top-[6%] w-full h-[112%] object-cover object-[72%_center] will-change-transform"
           />
-          {/* Smooth CSS Gradient Scrims (explicit rgba for reliable contrast) */}
+          {/* Lighter, cleaner gradient scrims so the background photo stays vivid on mobile & desktop */}
           <div
-            className="absolute inset-0 pointer-events-none"
+            className="hidden sm:block absolute inset-0 pointer-events-none"
             style={{
               background:
-                'linear-gradient(90deg, rgba(6,22,13,0.84) 0%, rgba(10,30,19,0.56) 44%, rgba(10,30,19,0.12) 72%, rgba(10,30,19,0) 100%)',
+                'linear-gradient(90deg, rgba(6,22,13,0.74) 0%, rgba(10,30,19,0.44) 44%, rgba(10,30,19,0.08) 72%, rgba(10,30,19,0) 100%)',
             }}
           />
           <div
-            className="absolute inset-0 sm:hidden pointer-events-none"
-            style={{ background: 'rgba(6,22,13,0.45)' }}
+            className="sm:hidden absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(105deg, rgba(6,22,13,0.62) 0%, rgba(6,22,13,0.28) 50%, rgba(6,22,13,0.04) 100%)',
+            }}
           />
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'linear-gradient(0deg, rgba(6,22,13,0.38) 0%, rgba(6,22,13,0) 32%)',
+                'linear-gradient(0deg, rgba(6,22,13,0.28) 0%, rgba(6,22,13,0) 34%)',
             }}
           />
 
           {/* Hero Foreground Content */}
-          <div className="relative z-10 w-full px-6 sm:px-10 lg:px-14 py-10 sm:py-14">
+          <div className="relative z-10 w-full px-6 sm:px-10 lg:px-14 py-9 sm:py-14">
             <div className="max-w-[600px]">
               <div
                 data-hero="eyebrow"
-                className="inline-flex items-center gap-3 text-[#FAE9C6] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] mb-4"
+                className="text-[#FAE9C6] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] mb-3.5 drop-shadow-sm"
               >
-                <span className="w-7 h-[2px] rounded-full bg-[#D99B35] shrink-0" />
-                <span>{t('heroBadge')}</span>
+                {t('heroBadge')}
               </div>
 
               <h1
                 data-hero="title"
-                className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-[-0.02em] leading-[1.12] text-white drop-shadow-sm text-balance"
+                className="font-serif text-[40px] sm:text-5xl lg:text-[52px] font-semibold tracking-[-0.02em] leading-[1.06] text-white drop-shadow-md"
               >
-                {t('heroTitle')}
+                {t('heroTitle')
+                  .split(' ')
+                  .map((word, idx) => (
+                    <span key={`${word}-${idx}`} className="block">
+                      {word}
+                    </span>
+                  ))}
               </h1>
 
               <p
                 data-hero="subtitle"
-                className="mt-4 text-sm sm:text-base lg:text-[17px] text-[#E6F0EA] leading-relaxed max-w-[490px]"
+                className="mt-4 text-sm sm:text-base lg:text-[17px] text-[#F2F7F4] leading-relaxed max-w-[440px] drop-shadow-sm"
               >
                 {t('heroSubtitle')}
               </p>
 
-              <div className="mt-7">
+              <div className="mt-6 sm:mt-7">
                 <Link
                   data-hero="cta"
                   to="/products"
@@ -226,16 +234,16 @@ export function HomePage() {
 
               <div
                 data-hero="trust"
-                className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#E6F0EA]/90"
+                className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] sm:text-xs font-medium text-[#F5F3E9] drop-shadow-sm"
               >
-                <span className="inline-flex items-center gap-1.5 font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#F4D490]" />
-                  100% Genuine Packs
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#F4D490] shrink-0" />
+                  Genuine Packs
                 </span>
-                <span className="text-white/35">•</span>
-                <span>18+ Yrs Experience</span>
-                <span className="text-white/35 hidden sm:inline">•</span>
-                <span>24–48h Dispatch</span>
+                <span className="text-white/50">•</span>
+                <span className="whitespace-nowrap">18+ Yrs</span>
+                <span className="text-white/50">•</span>
+                <span className="whitespace-nowrap">24–48h Dispatch</span>
               </div>
             </div>
           </div>

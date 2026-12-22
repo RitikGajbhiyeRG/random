@@ -33,7 +33,7 @@ export const translations = {
     catSeedsSub: 'High-Yield Hybrid & Certified Crop Seeds',
 
     // Hero & Home
-    heroBadge: 'Trusted Since 2008',
+    heroBadge: 'Since 2008',
     heroTitle: 'Advik Krushi Kendra',
     heroSubtitle: '100% genuine agri products delivered straight to your farm.',
     heroCtaPrimary: 'Explore All Products',
@@ -197,7 +197,7 @@ export const translations = {
     catSeedsSub: 'उच्च उत्पादन देणारे संकरित व प्रमाणित बियाणे',
 
     // Hero & Home
-    heroBadge: '२००८ पासून विश्वासार्ह',
+    heroBadge: '२००८ पासून',
     heroTitle: 'अद्विक कृषी केंद्र',
     heroSubtitle: '१००% अस्सल कृषी उत्पादने थेट तुमच्या शेतापर्यंत.',
     heroCtaPrimary: 'सर्व उत्पादने पहा',
@@ -361,7 +361,7 @@ export const translations = {
     catSeedsSub: 'उच्च उपज वाले हाइब्रिड और प्रमाणित बीज',
 
     // Hero & Home
-    heroBadge: '2008 से विश्वसनीय',
+    heroBadge: '2008 से',
     heroTitle: 'अद्विक कृषि केंद्र',
     heroSubtitle: '100% असली कृषि उत्पाद सीधे आपके खेत तक।',
     heroCtaPrimary: 'सभी उत्पाद देखें',
