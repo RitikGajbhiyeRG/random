@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
+import advikLogo from '../../assets/advik-logo.png';
+import heroBannerImg from '../../assets/hero-banner.jpg';
 
 const USERS_KEY = 'akk_registered_users';
 
@@ -264,27 +266,73 @@ export function AccountPage() {
       <div className="bg-[#FCFCF8] lg:min-h-[calc(100dvh-75px)] flex items-center py-8 sm:py-10 lg:py-6">
         <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            {/* LEFT: Deep Forest Atmospheric Visual Card */}
-            <div
-              className="md:col-span-5 relative rounded-3xl overflow-hidden text-white p-8 sm:p-10 flex flex-col items-center justify-center text-center shadow-card-hover min-h-[250px] md:min-h-[410px]"
-              style={{
-                background:
-                  'radial-gradient(circle at 82% 16%, rgba(217, 155, 53, 0.22) 0%, rgba(23, 63, 42, 0) 42%), radial-gradient(circle at 18% 85%, rgba(46, 117, 77, 0.45) 0%, rgba(11, 31, 21, 0) 50%), linear-gradient(155deg, #173F2A 0%, #0D2719 52%, #07160E 100%)',
-              }}
-            >
-              {/* Concentric Outline User Medallion */}
-              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-white/25 bg-white/[0.04] flex items-center justify-center shadow-inner">
-                <div className="w-20 h-20 sm:w-[88px] sm:h-[88px] rounded-full border border-white/35 bg-[#173F2A]/60 flex items-center justify-center">
-                  <User className="w-9 h-9 sm:w-10 sm:h-10 text-white" strokeWidth={1.6} />
+            {/* LEFT: Editorial Farm Photo Card */}
+            <div className="md:col-span-5 relative rounded-3xl overflow-hidden text-white p-6 sm:p-7 flex flex-col justify-between shadow-card-hover min-h-[250px] md:min-h-[420px] bg-[#173F2A]">
+              <img
+                src={heroBannerImg}
+                alt="Farmer cradling healthy green sprout in sunlit soil"
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(11, 31, 21, 0.35) 0%, rgba(11, 31, 21, 0.18) 38%, rgba(11, 31, 21, 0.86) 100%)',
+                }}
+              />
+
+              {/* Top Brand Pill (matches header logo) */}
+              <div className="relative z-10 flex items-center justify-between gap-3">
+                <div className="bg-white/95 rounded-xl px-2.5 py-1 shadow-sm inline-flex items-center">
+                  <img
+                    src={advikLogo}
+                    alt={settings.shopName}
+                    className="h-8 w-auto object-contain select-none"
+                  />
                 </div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FAE9C6] bg-[#0B1F15]/45 backdrop-blur-sm border border-white/15 px-2.5 py-1 rounded-full">
+                  Since 2008
+                </span>
               </div>
 
-              <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight mt-6">
-                {language === 'mr' ? 'लॉगिन / साइन अप' : language === 'hi' ? 'लॉगिन / साइन अप' : 'Login / Sign Up'}
-              </h1>
-              <p className="text-xs sm:text-sm text-[#D5E6DB] mt-1.5">
-                {settings.shopName} Account Access
-              </p>
+              {/* Bottom Editorial Copy + Trust Chips */}
+              <div className="relative z-10 space-y-3 mt-10 md:mt-0">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#EBB95A]">
+                    {language === 'mr'
+                      ? 'निफाड, नाशिक'
+                      : language === 'hi'
+                      ? 'निफाड़, नासिक'
+                      : 'Niphad, Nashik'}
+                  </p>
+                  <h1 className="font-serif text-2xl sm:text-[26px] font-semibold leading-snug tracking-tight mt-1 text-white">
+                    {language === 'mr'
+                      ? 'तुमचे शेती खाते, एकाच ठिकाणी.'
+                      : language === 'hi'
+                      ? 'आपका किसान खाता, एक ही जगह।'
+                      : 'Your Farm Account, All in One Place.'}
+                  </h1>
+                  <p className="text-xs text-[#E4EEE7] leading-relaxed mt-1.5">
+                    {language === 'mr'
+                      ? 'ऑर्डर ट्रॅक करा, पत्ता जतन करा आणि अस्सल कृषी उत्पादने सहज मागवा.'
+                      : language === 'hi'
+                      ? 'ऑर्डर ट्रैक करें, पता सेव करें और असली कृषि उत्पाद आसानी से मंगाएं।'
+                      : 'Track orders, save delivery addresses, and reorder genuine agri inputs effortlessly.'}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  {['Genuine Packs', 'GST Billing', 'Fast Dispatch'].map((label) => (
+                    <span
+                      key={label}
+                      className="text-[10px] font-semibold text-[#F5F3E9] bg-white/15 backdrop-blur-sm border border-white/20 px-2.5 py-1 rounded-full"
+                    >
+                      {label}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* RIGHT: Elevated Clean Tabbed Auth Form Card */}
