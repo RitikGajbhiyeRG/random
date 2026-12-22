@@ -752,19 +752,6 @@ export function CustomerLayout() {
               </div>
             </div>
 
-            {/* Krushi AI Prompt Pill */}
-            <div className="pt-1 flex justify-center">
-              <Link
-                to="/advisory"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D99B35]/50 bg-[#0B1F15]/60 hover:bg-[#0B1F15] px-4 py-2 text-xs font-medium text-[#FAE9C6] shadow-md transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-[#D99B35] shrink-0" />
-                <span className="font-bold text-white">Krushi AI</span>
-                <span className="text-[#D99B35]">•</span>
-                <span className="text-[#D5E6DB]">Ask about farming, crops & fertilizers</span>
-              </Link>
-            </div>
-
             {/* Bottom Copyright */}
             <div className="border-t border-white/10 pt-4 text-center text-[11px] text-[#ABD0B9]">
               © {new Date().getFullYear()} {settings.shopName}. All rights reserved.
