@@ -13,7 +13,6 @@ import {
   Leaf,
   FlaskConical,
   LayoutGrid,
-  Clock,
   ShieldCheck,
   Phone,
   Mail,
@@ -558,10 +557,6 @@ export function CustomerLayout() {
                     <Mail className="w-4 h-4 text-[#D99B35] shrink-0" />
                     <span>{settings.email}</span>
                   </a>
-                  <div className="flex items-center gap-2.5 text-xs text-[#D5E6DB]">
-                    <Clock className="w-4 h-4 text-[#D99B35] shrink-0" />
-                    <span>{settings.businessHours}</span>
-                  </div>
                 </div>
               </div>
             </div>
