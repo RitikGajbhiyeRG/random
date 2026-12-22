@@ -1,98 +1,356 @@
-import React from 'react';
-import { Award, ShieldCheck, Sprout, Users, Target, Eye } from 'lucide-react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
+import heroBannerImg from '../../assets/hero-banner.jpg';
+import catMedicinesImg from '../../assets/cat-medicines.jpg';
+import catFertilizersImg from '../../assets/cat-fertilizers.jpg';
+import catSeedsImg from '../../assets/cat-seeds.jpg';
+
+const CHAPTERS = [
+  {
+    id: 'origin',
+    code: 'CHAPTER 01: ORIGIN',
+    shortLabel: {
+      en: 'Rooted in Niphad, 2008',
+      mr: 'बीज व मातीची नाळ',
+      hi: 'बीज और मिट्टी की जड़',
+    },
+    title: {
+      en: 'Started with One Promise to Every Farmer',
+      mr: 'विश्वासार्ह शेती, संपन्न शेतकरी',
+      hi: 'विश्वसनीय खेती, समृद्ध किसान',
+    },
+    lead: {
+      en: 'Founded near Niphad APMC Market Yard to protect farmers from counterfeit inputs and confusing dosage advice.',
+      mr: 'बनावट मालापासून शेतकऱ्यांचे संरक्षण करण्यासाठी आणि अचूक पीक सल्ल्यासाठी २००८ मध्ये स्थापना.',
+      hi: 'नकली उत्पादों से किसानों की रक्षा और सही खुराक सलाह के लिए 2008 में निफाड़ में शुरुआत।',
+    },
+    body: {
+      en: 'Led by Pravin Nanhore, Advik Krushi Kendra has grown over 18+ years into a dependable agricultural partner for onion, grape, tomato, cotton, and sugarcane growers across Maharashtra.',
+      mr: 'प्रवीण नन्होरे यांच्या मार्गदर्शनाखाली गेली १८+ वर्षे कांदा, द्राक्ष, टोमॅटो, कापूस आणि ऊस उत्पादकांचा विश्वास संपादन केला आहे.',
+      hi: 'प्रवीण नन्होरे के नेतृत्व में 18+ वर्षों से प्याज, अंगूर, टमाटर, कपास और गन्ना किसानों का भरोसेमंद केंद्र।',
+    },
+    metrics: [
+      { value: '2008', label: 'Founded' },
+      { value: '18+ Yrs', label: 'Field Trust' },
+      { value: '12,000+', label: 'Farmers Served' },
+    ],
+    image: heroBannerImg,
+    imageAlt: 'Farmer cradling healthy sprout and soil in sunlight',
+    topBadge: { label: 'EST. 2008 • NIPHAD APMC', sub: 'Authorized Regional Dealer' },
+    bottomBadge: { title: 'LOCAL HERITAGE', line1: 'Pravin Nanhore', line2: 'Nashik, Maharashtra' },
+    cta: { label: 'Explore Products', to: '/products' },
+  },
+  {
+    id: 'verification',
+    code: 'CHAPTER 02: VERIFICATION',
+    shortLabel: {
+      en: 'Verified Genuine Inputs',
+      mr: 'प्रमाणित कृषी उत्पादने',
+      hi: 'प्रमाणित कृषि उत्पाद',
+    },
+    title: {
+      en: 'Every Pack Checked Before It Reaches You',
+      mr: 'प्रत्येक पॅकची बॅच व एक्सपायरी खात्री',
+      hi: 'हर पैक की बैच और एक्सपायरी जांच',
+    },
+    lead: {
+      en: 'Direct sourcing from authorized depots of Mahadhan, Bayer, Syngenta, FMC, IFFCO, and Coromandel.',
+      mr: 'महाधन, बायर, सिंजेंटा, FMC, इफको व कोरोमंडलच्या अधिकृत डेपोमधून थेट खरेदी.',
+      hi: 'महाधन, बायर, सिंजेंटा, FMC, इफको और कोरोमंडल के अधिकृत डिपो से सीधी खरीद।',
+    },
+    body: {
+      en: 'Zero middlemen means zero counterfeit risk. Every fertilizer sack, medicine bottle, and hybrid seed pouch ships with intact company seals, batch traceability, and proper GST billing.',
+      mr: 'प्रत्येक खत, कीटकनाशक आणि बियाणे पॅक कंपनी सील, बॅच नंबर आणि GST बिलासह मिळते.',
+      hi: 'हर खाद, दवा और बीज पैक कंपनी सील, बैच नंबर और पक्के GST बिल के साथ मिलता है।',
+    },
+    metrics: [
+      { value: '100%', label: 'Genuine Packs' },
+      { value: '0%', label: 'Counterfeit Risk' },
+      { value: '45+', label: 'Trusted Brands' },
+    ],
+    image: catMedicinesImg,
+    imageAlt: 'Authentic crop protection medicine bottle beside fresh grapevine leaves',
+    topBadge: { label: 'BATCH #249A-2026 • CHECKED', sub: 'License Verified Stock' },
+    bottomBadge: { title: 'QUALITY AUDIT', line1: 'Seal: Intact', line2: 'Traceability: Confirmed' },
+    cta: { label: 'Browse Catalog', to: '/products' },
+  },
+  {
+    id: 'logistics',
+    code: 'CHAPTER 03: LOGISTICS',
+    shortLabel: {
+      en: 'Farm-Gate Delivery',
+      mr: 'थेट बांधावर व पिकअप',
+      hi: 'सीधे खेत पर डिलीवरी',
+    },
+    title: {
+      en: 'Built for Rural Speed & Zero Wasted Days',
+      mr: 'वेळेवर गावात आणि शेतात डिलिव्हरी',
+      hi: 'समय पर गाँव और खेत तक डिलीवरी',
+    },
+    lead: {
+      en: 'Order from your phone in two minutes and receive farm-gate dispatch within 24–48 hours or quick counter pickup.',
+      mr: 'मोबाईलवरून २ मिनिटांत ऑर्डर करा — २४–४८ तासांत घरपोच किंवा दुकानातून त्वरित पिकअप.',
+      hi: 'मोबाइल से 2 मिनट में ऑर्डर करें — 24–48 घंटे में डिलीवरी या दुकान से तुरंत पिकअप।',
+    },
+    body: {
+      en: 'Peak spraying and sowing windows cannot wait. We coordinate local dispatch routes across Nashik, Pune, and Ahilyanagar so your inputs arrive right when your crop needs them.',
+      mr: 'फवारणी व पेरणीच्या काळात वेळ महत्त्वाची असते. आम्ही वेळेवर डिस्पॅचची पूर्ण काळजी घेतो.',
+      hi: 'बुवाई और छिड़काव के समय में देरी न हो, इसलिए हम तेज़ डिस्पैच सुनिश्चित करते हैं।',
+    },
+    metrics: [
+      { value: '24–48h', label: 'Dispatch' },
+      { value: '₹0', label: 'Store Pickup' },
+      { value: 'GST', label: 'Digital Invoice' },
+    ],
+    image: catFertilizersImg,
+    imageAlt: 'Balanced NPK fertilizer granules in burlap sack beside green sprout',
+    topBadge: { label: 'DISPATCH STATUS • READY', sub: 'Same-Day Packing Desk' },
+    bottomBadge: { title: 'COVERAGE', line1: 'Nashik • Pune', line2: 'Ahilyanagar Belt' },
+    cta: { label: 'Contact Dispatch', to: '/contact' },
+  },
+  {
+    id: 'impact',
+    code: 'CHAPTER 04: IMPACT',
+    shortLabel: {
+      en: 'Prosperous Harvests',
+      mr: 'समृद्ध शेतकरी, उज्ज्वल भविष्य',
+      hi: 'समृद्ध किसान, उज्ज्वल भविष्य',
+    },
+    title: {
+      en: 'Bridging Soil Science & Local Care',
+      mr: 'आधुनिक कृषी विज्ञान आणि आपुलकीचा सल्ला',
+      hi: 'आधुनिक कृषि विज्ञान और भरोसा',
+    },
+    lead: {
+      en: 'We measure our success not by sales volume, but by healthier soil, higher yields, and confident growers.',
+      mr: 'केवळ विक्री नाही, तर निरोगी माती आणि भरघोस उत्पन्न हेच आमचे खरे यश आहे.',
+      hi: 'सिर्फ बिक्री नहीं, बल्कि स्वस्थ मिट्टी और बेहतर पैदावार ही हमारी असली सफलता है।',
+    },
+    body: {
+      en: 'Through our Krushi Doctor dosage calculator, soil testing desk, and direct WhatsApp guidance in Marathi, Hindi, and English, every grower gets clear answers before spending a rupee.',
+      mr: 'कृषी डॉक्टर कॅल्क्युलेटर, माती परीक्षण आणि मराठी-हिंदी-इंग्रजी मार्गदर्शनाद्वारे प्रत्येक शेतकऱ्याला अचूक साथ.',
+      hi: 'कृषि डॉक्टर कैलकुलेटर, मिट्टी जांच और सीधा व्हाट्सएप मार्गदर्शन हर किसान के लिए उपलब्ध।',
+    },
+    metrics: [
+      { value: '4.9/5', label: 'Farmer Rating' },
+      { value: '95%+', label: 'Seed Germination' },
+      { value: '3 Lang', label: 'MR • HI • EN' },
+    ],
+    image: catSeedsImg,
+    imageAlt: 'Certified hybrid seeds in wooden bowls on fertile soil',
+    topBadge: { label: 'LAB TESTED • CERTIFIED', sub: 'High-Yield Seed Lots' },
+    bottomBadge: { title: 'CROP CARE', line1: 'Moisture: Optimal', line2: 'Purity: 98.5%+' },
+    cta: { label: 'Try Krushi Doctor', to: '/advisory' },
+  },
+];
 
 export function AboutPage() {
   const { settings } = useApp();
+  const { language, getLocalized } = useLanguage();
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const active = CHAPTERS[activeIdx];
+  const progressPct = (activeIdx / (CHAPTERS.length - 1)) * 100;
 
   return (
-    <div className="pb-14">
-      <section className="bg-[#173F2A] text-white py-10 sm:py-16 lg:py-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[#D99B35]/20 text-[#FAE9C6] text-xs font-bold mb-4">
-            Serving Farmers Since 2008
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold">{settings.shopName}</h1>
-          <p className="text-base sm:text-lg text-[#D5E6DB] max-w-2xl mx-auto mt-3 leading-relaxed">
-            Built on scientific agronomy, honest pricing, and unwavering commitment to every farmer’s harvest prosperity.
+    <div className="bg-[#FCFCF8] pb-14 sm:pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 space-y-8 sm:space-y-12">
+        {/* Clean Light-Theme Editorial Header */}
+        <header className="text-center max-w-3xl mx-auto space-y-3">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#D99B35]">
+            {language === 'mr'
+              ? 'आमचा प्रवास आणि ध्येय'
+              : language === 'hi'
+              ? 'हमारा सफ़र और उद्देश्य'
+              : 'Our Founding Story & Mission'}
           </p>
-        </div>
-      </section>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#173F2A] leading-[1.15] tracking-tight text-balance">
+            {language === 'mr'
+              ? 'शेतकऱ्यांच्या विश्वासाचा नवा अध्याय.'
+              : language === 'hi'
+              ? 'किसानों के भरोसे का नया अध्याय।'
+              : `Building Maharashtra’s Most Trusted Agri-Supply Network.`}
+          </h1>
+          <p className="text-xs sm:text-sm text-[#4A5B51] max-w-xl mx-auto">
+            {settings.shopName} • Niphad, Nashik • Since 2008
+          </p>
+        </header>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div className="rounded-2xl overflow-hidden bg-[#F5F3E9] aspect-[4/3] shadow-card">
-            <img
-              src="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&w=1000&q=80"
-              alt="Indian farmer inspecting healthy green crop"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="space-y-4">
-            <h2 className="text-2xl font-extrabold text-[#173F2A]">Our Story & Heritage</h2>
-            <p className="text-sm text-[#4A5B51] leading-relaxed">
-              Founded in 2008 near the Niphad APMC Market Yard in Nashik district, {settings.shopName} started with a simple promise: no farmer should ever suffer crop loss due to counterfeit inputs or wrong dosage advice.
-            </p>
-            <p className="text-sm text-[#4A5B51] leading-relaxed">
-              Over 18 years, we have grown into a trusted regional agricultural hub serving more than 12,000 grape, onion, tomato, cotton, and sugarcane growers across Maharashtra with direct manufacturer-sourced fertilizers, crop protection medicines, and certified seeds.
-            </p>
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-3">
-              <div className="p-2.5 sm:p-3.5 rounded-xl bg-[#F5F3E9] text-center">
-                <p className="text-lg sm:text-xl font-extrabold text-[#173F2A]">12,000+</p>
-                <p className="text-[10px] sm:text-[11px] text-[#4A5B51] font-medium">Happy Farmers</p>
-              </div>
-              <div className="p-2.5 sm:p-3.5 rounded-xl bg-[#F5F3E9] text-center">
-                <p className="text-lg sm:text-xl font-extrabold text-[#173F2A]">45+</p>
-                <p className="text-[10px] sm:text-[11px] text-[#4A5B51] font-medium">Trusted Brands</p>
-              </div>
-              <div className="p-2.5 sm:p-3.5 rounded-xl bg-[#F5F3E9] text-center">
-                <p className="text-lg sm:text-xl font-extrabold text-[#173F2A]">18 Yrs</p>
-                <p className="text-[10px] sm:text-[11px] text-[#4A5B51] font-medium">Field Expertise</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Interactive Vertical-Node Timeline (Left) + Content & Photo Card (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* LEFT: Vertical Nodes Timeline */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-[96px]">
+            <div className="relative pl-8 sm:pl-9">
+              {/* Background Vertical Track */}
+              <div
+                aria-hidden="true"
+                className="absolute left-[11px] top-5 bottom-5 w-[2px] rounded-full bg-[#173F2A]/15"
+              />
+              {/* Animated Active Progress Fill */}
+              <div
+                aria-hidden="true"
+                className="absolute left-[11px] top-5 w-[2px] rounded-full bg-[#173F2A] transition-all duration-300"
+                style={{ height: `calc(${progressPct}% - ${progressPct === 0 ? 0 : 0}px)` }}
+              />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-2xl p-7 border border-[#173F2A]/10 shadow-card">
-            <div className="w-11 h-11 rounded-xl bg-[#EEF5F0] text-[#173F2A] flex items-center justify-center mb-4">
-              <Target className="w-5 h-5" />
-            </div>
-            <h3 className="text-xl font-bold text-[#173F2A]">Our Mission</h3>
-            <p className="text-sm text-[#4A5B51] mt-2 leading-relaxed">
-              To empower Indian farmers with authentic, lab-tested agricultural inputs, accurate crop-stage advisory, and timely farm-gate delivery at fair, transparent prices.
-            </p>
-          </div>
-          <div className="bg-white rounded-2xl p-7 border border-[#173F2A]/10 shadow-card">
-            <div className="w-11 h-11 rounded-xl bg-[#FDF6E7] text-[#D99B35] flex items-center justify-center mb-4">
-              <Eye className="w-5 h-5" />
-            </div>
-            <h3 className="text-xl font-bold text-[#173F2A]">Our Vision</h3>
-            <p className="text-sm text-[#4A5B51] mt-2 leading-relaxed">
-              To bridge traditional farming wisdom with modern soil science and digital convenience—making every Krushi Kendra interaction dependable, educational, and rewarding.
-            </p>
-          </div>
-        </div>
+              <div className="flex flex-col gap-3">
+                {CHAPTERS.map((chap, idx) => {
+                  const isActive = idx === activeIdx;
+                  const isPast = idx < activeIdx;
+                  return (
+                    <button
+                      key={chap.id}
+                      type="button"
+                      onClick={() => setActiveIdx(idx)}
+                      className={`relative w-full text-left rounded-2xl px-4 py-3.5 transition-all border ${
+                        isActive
+                          ? 'bg-white border-[#173F2A]/20 shadow-card'
+                          : 'bg-transparent border-transparent hover:bg-[#F5F3E9]/80'
+                      }`}
+                    >
+                      {/* Timeline Node Dot */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute -left-[29px] sm:-left-[33px] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all ${
+                          isActive
+                            ? 'bg-[#173F2A] border-[#D99B35] ring-4 ring-[#D99B35]/25 scale-110'
+                            : isPast
+                            ? 'bg-[#173F2A] border-[#173F2A]'
+                            : 'bg-[#FCFCF8] border-[#173F2A]/30'
+                        }`}
+                      >
+                        {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#FAE9C6]" />}
+                      </span>
 
-        <div className="bg-[#EEF5F0] rounded-2xl p-8 border border-[#ABD0B9] flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#173F2A] text-[#D99B35] flex items-center justify-center shrink-0">
-              <Sprout className="w-6 h-6" />
+                      <span
+                        className={`block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] ${
+                          isActive ? 'text-[#D99B35]' : 'text-[#6B7D72]'
+                        }`}
+                      >
+                        {chap.code}
+                      </span>
+                      <span
+                        className={`block text-sm sm:text-[15px] mt-0.5 leading-snug ${
+                          isActive
+                            ? 'font-bold text-[#173F2A]'
+                            : 'font-semibold text-[#4A5B51]'
+                        }`}
+                      >
+                        {getLocalized(chap.shortLabel)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div>
-              <h3 className="text-lg font-extrabold text-[#173F2A]">Certified Agronomy Team</h3>
-              <p className="text-sm text-[#25332B] mt-1">
-                Every recommendation is backed by qualified B.Sc. (Agri) advisors who understand local soil pH, weather, and pest cycles.
-              </p>
-            </div>
+          </aside>
+
+          {/* RIGHT: Active Chapter Content Card + Visual Card */}
+          <div className="lg:col-span-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.24, ease: 'easeOut' }}
+                className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch"
+              >
+                {/* Story & Metrics Card */}
+                <div className="md:col-span-7 bg-white rounded-3xl border border-[#173F2A]/10 shadow-card p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5F0] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#173F2A]">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#D99B35]" />
+                      {active.code}
+                    </span>
+
+                    <h2 className="font-serif text-2xl sm:text-[28px] font-semibold text-[#173F2A] leading-snug mt-4">
+                      {getLocalized(active.title)}
+                    </h2>
+
+                    <p className="text-sm sm:text-[15px] font-semibold text-[#25332B] leading-relaxed mt-3">
+                      {getLocalized(active.lead)}
+                    </p>
+
+                    <p className="text-xs sm:text-sm text-[#4A5B51] leading-relaxed mt-3">
+                      {getLocalized(active.body)}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 space-y-5">
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {active.metrics.map((m) => (
+                        <div
+                          key={m.label}
+                          className="rounded-2xl bg-[#F5F3E9] border border-[#173F2A]/5 p-3 text-center"
+                        >
+                          <div className="text-base sm:text-lg font-extrabold text-[#173F2A] leading-tight">
+                            {m.value}
+                          </div>
+                          <div className="text-[10px] sm:text-[11px] font-medium text-[#6B7D72] mt-0.5 leading-tight">
+                            {m.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <Link
+                      to={active.cta.to}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#173F2A]/20 bg-[#173F2A] hover:bg-[#1F5638] text-white px-5 py-2.5 text-xs sm:text-sm font-bold transition-colors active:scale-95"
+                    >
+                      {active.cta.label}
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Photo Proof Card with Subtle Overlay Badges */}
+                <div className="md:col-span-5 relative rounded-3xl overflow-hidden border border-[#173F2A]/10 shadow-card bg-[#F5F3E9] min-h-[260px] md:min-h-full">
+                  <img
+                    src={active.image}
+                    alt={active.imageAlt}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(11,31,21,0.22) 0%, rgba(11,31,21,0) 40%, rgba(11,31,21,0.48) 100%)',
+                    }}
+                  />
+
+                  {/* Top Floating Verification Pill */}
+                  <div className="relative z-10 m-3.5 sm:m-4 rounded-2xl bg-white/95 backdrop-blur-md border border-[#173F2A]/10 p-3 shadow-md max-w-[90%] ml-auto">
+                    <div className="flex items-center gap-1.5 text-[10px] font-extrabold tracking-wide text-[#173F2A]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      <span className="truncate">{active.topBadge.label}</span>
+                    </div>
+                    <p className="text-[11px] font-medium text-[#4A5B51] mt-0.5">
+                      {active.topBadge.sub}
+                    </p>
+                  </div>
+
+                  {/* Bottom Floating Audit Pill */}
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-auto z-10 rounded-2xl bg-white/95 backdrop-blur-md border border-[#173F2A]/10 p-3 shadow-md sm:min-w-[170px]">
+                    <div className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#D99B35]">
+                      {active.bottomBadge.title}
+                    </div>
+                    <div className="text-xs font-bold text-[#173F2A] mt-0.5">
+                      {active.bottomBadge.line1}
+                    </div>
+                    <div className="text-[11px] text-[#4A5B51]">
+                      {active.bottomBadge.line2}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
-          <Link
-            to="/products"
-            className="shrink-0 px-6 py-3 rounded-xl bg-[#173F2A] text-white font-bold text-sm hover:bg-[#1F5638]"
-          >
-            Browse Catalog
-          </Link>
         </div>
       </div>
     </div>
