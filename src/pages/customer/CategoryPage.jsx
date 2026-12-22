@@ -6,6 +6,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { ProductCard } from '../../components/ui/ProductCard';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { ImageWithFallback } from '../../components/ui/ImageWithFallback';
+import { isStorefrontVisible } from '../../utils/complianceAndTax';
 import catFertilizersImg from '../../assets/cat-fertilizers.jpg';
 import catMedicinesImg from '../../assets/cat-medicines.jpg';
 import catSeedsImg from '../../assets/cat-seeds.jpg';
@@ -28,7 +29,7 @@ export function CategoryPage() {
   const category = categories.find((c) => c.slug === slug);
 
   const categoryProducts = useMemo(() => {
-    return products.filter((p) => p.categorySlug === slug);
+    return products.filter((p) => p.categorySlug === slug && isStorefrontVisible(p));
   }, [products, slug]);
 
   const brands = useMemo(() => {

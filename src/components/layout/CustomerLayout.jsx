@@ -612,6 +612,24 @@ export function CustomerLayout() {
                         Terms & Conditions
                       </Link>
                     </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
+                      <Link to="/shipping-policy" className="hover:text-[#FAE9C6] transition-colors">
+                        Shipping & Delivery
+                      </Link>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
+                      <Link to="/refund-policy" className="hover:text-[#FAE9C6] transition-colors">
+                        Return & Refund
+                      </Link>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D99B35] shrink-0" />
+                      <Link to="/faq" className="hover:text-[#FAE9C6] transition-colors">
+                        FAQ
+                      </Link>
+                    </li>
                   </ul>
                 </div>
               </div>

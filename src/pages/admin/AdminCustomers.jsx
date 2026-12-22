@@ -7,7 +7,7 @@ import { Badge, getStatusVariant } from '../../components/ui/Badge';
 import { exportToCsv, useTableDragScroll } from '../../utils/adminTools';
 
 export function AdminCustomers() {
-  const { customers, khataAccounts, recordAuditLog, showToast } = useApp();
+  const { customers, khataAccounts, updateCustomerOverride, recordAuditLog, showToast } = useApp();
   const { t } = useLanguage();
   const [search, setSearch] = useState('');
   const [districtFilter, setDistrictFilter] = useState('All');
@@ -152,6 +152,7 @@ export function AdminCustomers() {
               <th className="px-4 py-3.5">Location</th>
               <th className="px-4 py-3.5">Orders</th>
               <th className="px-4 py-3.5">Total Spend</th>
+              <th className="px-4 py-3.5">Account / COD</th>
               <th className="px-4 py-3.5">Khata Due</th>
               <th className="px-4 py-3.5 text-right">Actions</th>
             </tr>
@@ -172,6 +173,38 @@ export function AdminCustomers() {
                   <td className="px-4 py-3.5 font-semibold">{cust.ordersCount}</td>
                   <td className="px-4 py-3.5 font-extrabold text-[#173F2A]">
                     ₹{cust.totalSpent.toLocaleString('en-IN')}
+                  </td>
+                  <td className="px-4 py-3.5 whitespace-nowrap">
+                    <div className="flex flex-col items-start gap-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateCustomerOverride(cust.mobile, {
+                            status: cust.accountStatus === 'suspended' ? 'active' : 'suspended',
+                          })
+                        }
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                          cust.accountStatus === 'suspended'
+                            ? 'bg-red-50 text-red-700 border-red-200'
+                            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        }`}
+                      >
+                        {cust.accountStatus === 'suspended' ? 'Suspended' : 'Active'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateCustomerOverride(cust.mobile, { codEligible: !cust.codEligible })
+                        }
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                          cust.codEligible
+                            ? 'bg-[#EEF5F0] text-[#173F2A] border-[#ABD0B9]'
+                            : 'bg-amber-50 text-amber-800 border-amber-200'
+                        }`}
+                      >
+                        {cust.codEligible ? 'COD Allowed' : 'COD Blocked'}
+                      </button>
+                    </div>
                   </td>
                   <td className="px-4 py-3.5">
                     {due > 0 ? (

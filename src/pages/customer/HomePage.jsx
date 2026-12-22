@@ -14,6 +14,7 @@ import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { ProductCard } from '../../components/ui/ProductCard';
 import { ImageWithFallback } from '../../components/ui/ImageWithFallback';
+import { isStorefrontVisible } from '../../utils/complianceAndTax';
 import heroBannerImg from '../../assets/hero-banner.jpg';
 import catFertilizersImg from '../../assets/cat-fertilizers.jpg';
 import catMedicinesImg from '../../assets/cat-medicines.jpg';
@@ -147,17 +148,27 @@ export function HomePage() {
     return () => ctx.revert();
   }, [activeShelf]);
 
-  const featuredOnly = products.filter((p) => p.featured);
+  const visibleProducts = products.filter(isStorefrontVisible);
+  const featuredOnly = visibleProducts.filter((p) => p.featured);
   const featuredProducts = [
     ...featuredOnly,
-    ...products.filter((p) => !p.featured),
+    ...visibleProducts.filter((p) => !p.featured),
   ].slice(0, 12);
-  const bestOnly = products.filter((p) => p.bestSeller);
+  const bestOnly = visibleProducts.filter((p) => p.bestSeller);
   const bestSellers = [
     ...bestOnly,
-    ...products.filter((p) => !p.bestSeller),
+    ...visibleProducts.filter((p) => !p.bestSeller),
   ].slice(0, 12);
-  const shelfProducts = activeShelf === 'featured' ? featuredProducts : bestSellers;
+  const newArrivals = [...visibleProducts]
+    .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+    .slice(0, 12);
+  const activePromo = (settings.promoBanners || []).find((b) => b.active);
+  const shelfProducts =
+    activeShelf === 'featured'
+      ? featuredProducts
+      : activeShelf === 'bestSellers'
+      ? bestSellers
+      : newArrivals;
 
   return (
     <div ref={pageRef} className="pb-10">
@@ -265,6 +276,24 @@ export function HomePage() {
 
       {/* Product Categories — Compact infinite slider */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-14 overflow-x-clip">
+        {activePromo && (
+          <div className="mb-8 rounded-2xl bg-gradient-to-r from-[#173F2A] via-[#1E5136] to-[#173F2A] text-white px-5 py-4 sm:px-7 sm:py-5 flex flex-wrap items-center justify-between gap-4 shadow-card border border-[#D99B35]/30">
+            <div>
+              <span className="inline-block text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#EBB95A]">
+                Seasonal Offer
+              </span>
+              <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5">{activePromo.title}</h3>
+              <p className="text-xs sm:text-sm text-[#D5E6DB] mt-0.5">{activePromo.subtitle}</p>
+            </div>
+            <Link
+              to={activePromo.ctaTo || '/products'}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D99B35] hover:bg-[#EBB95A] text-[#0B1F15] text-xs font-extrabold shrink-0 transition-colors"
+            >
+              {activePromo.ctaLabel || 'Explore'}
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        )}
         <div data-reveal="" className="mb-5 sm:mb-7">
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#173F2A]">
             {t('shopByCategory')}
@@ -351,21 +380,35 @@ export function HomePage() {
                   : language === 'hi'
                   ? 'कृषि विशेषज्ञों द्वारा सुझाए गए'
                   : 'Agronomist Recommended'
+                : activeShelf === 'bestSellers'
+                ? language === 'mr'
+                  ? 'या महिन्यात सर्वाधिक मागणी'
+                  : language === 'hi'
+                  ? 'इस महीने सर्वाधिक ऑर्डर'
+                  : 'Most Ordered This Month'
                 : language === 'mr'
-                ? 'या महिन्यात सर्वाधिक मागणी'
+                ? 'नवीन दाखल झालेले'
                 : language === 'hi'
-                ? 'इस महीने सर्वाधिक ऑर्डर'
-                : 'Most Ordered This Month'}
+                ? 'नए कृषि उत्पाद'
+                : 'Freshly Added Stock'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#173F2A] mt-1">
-              {activeShelf === 'featured' ? t('featuredProducts') : t('bestSellers')}
+              {activeShelf === 'featured'
+                ? t('featuredProducts')
+                : activeShelf === 'bestSellers'
+                ? t('bestSellers')
+                : language === 'mr'
+                ? 'नवीन उत्पादने'
+                : language === 'hi'
+                ? 'नए उत्पाद'
+                : 'New Arrivals'}
             </h2>
           </div>
 
           <div
             role="tablist"
             aria-label="Product showcase"
-            className="inline-flex self-start sm:self-auto items-center bg-[#E7DCC6] border border-[#D99B35]/25 rounded-full p-1 gap-0.5"
+            className="inline-flex self-start sm:self-auto items-center bg-[#E7DCC6] border border-[#D99B35]/25 rounded-full p-1 gap-0.5 overflow-x-auto max-w-full"
           >
             {[
               {
@@ -375,6 +418,10 @@ export function HomePage() {
               {
                 id: 'bestSellers',
                 label: language === 'mr' ? 'बेस्ट सेलर' : language === 'hi' ? 'बेस्ट सेलर' : 'Best Sellers',
+              },
+              {
+                id: 'newArrivals',
+                label: language === 'mr' ? 'नवीन' : language === 'hi' ? 'नए उत्पाद' : 'New Arrivals',
               },
             ].map((tab) => {
               const active = activeShelf === tab.id;

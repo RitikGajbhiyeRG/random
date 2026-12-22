@@ -7,6 +7,9 @@ import { ProductCard } from '../../components/ui/ProductCard';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { SmartSearchBar } from '../../components/ui/SmartSearchBar';
 import { filterAndRankProducts } from '../../utils/searchNlp';
+import { isStorefrontVisible } from '../../utils/complianceAndTax';
+
+const PAGE_SIZE = 12;
 
 export function ProductsPage() {
   const { products, categories, wishlist, currentUser } = useApp();
@@ -21,6 +24,11 @@ export function ProductsPage() {
     Boolean(currentUser) && searchParams.get('wishlist') === '1'
   );
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, selectedCategory, maxPrice, inStockOnly, wishlistOnly]);
 
   useEffect(() => {
     setQuery(searchParams.get('q') || '');
@@ -31,6 +39,7 @@ export function ProductsPage() {
 
   const { products: filteredProducts, correctedQuery } = useMemo(() => {
     const base = products.filter((p) => {
+      if (!isStorefrontVisible(p)) return false;
       if (currentUser && wishlistOnly && !wishlist.includes(p.id)) return false;
       if (selectedCategory !== 'all' && p.categorySlug !== selectedCategory) return false;
       if (p.price > maxPrice) return false;
@@ -39,6 +48,12 @@ export function ProductsPage() {
     });
     return filterAndRankProducts(base, query);
   }, [products, wishlist, wishlistOnly, selectedCategory, maxPrice, inStockOnly, query, currentUser]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedProducts = filteredProducts.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const rangeStart = filteredProducts.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(filteredProducts.length, safePage * PAGE_SIZE);
 
   const clearAll = () => {
     setQuery('');
@@ -216,7 +231,7 @@ export function ProductsPage() {
               {wishlistOnly ? t('wishlist') : t('navProducts')}
             </h1>
             <p className="text-sm text-[#4A5B51] mt-1">
-              {t('showingResults')} {filteredProducts.length} {t('productsLabel')}
+              {t('showingResults')} {rangeStart}–{rangeEnd} of {filteredProducts.length} {t('productsLabel')}
             </p>
           </div>
 
@@ -289,10 +304,60 @@ export function ProductsPage() {
               }
             />
           ) : (
-            <div className="grid grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-8">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} view="grid" />
-              ))}
+            <div className="space-y-8">
+              <div className="grid grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-8">
+                {paginatedProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} view="grid" />
+                ))}
+              </div>
+              {totalPages > 1 && (
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#173F2A]/15">
+                  <span className="text-xs font-semibold text-[#4A5B51]">
+                    Showing {rangeStart}–{rangeEnd} of {filteredProducts.length} products
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={safePage <= 1}
+                      onClick={() => {
+                        setPage((p) => Math.max(1, p - 1));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="px-3.5 py-1.5 rounded-xl border border-[#173F2A]/20 bg-[#FAFBF6] text-xs font-bold text-[#173F2A] disabled:opacity-40"
+                    >
+                      Prev
+                    </button>
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => {
+                          setPage(n);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className={`w-8 h-8 rounded-xl text-xs font-bold transition-colors ${
+                          safePage === n
+                            ? 'bg-[#173F2A] text-[#FAE9C6]'
+                            : 'bg-[#FAFBF6] border border-[#173F2A]/15 text-[#173F2A] hover:bg-[#E2EFE4]'
+                        }`}
+                      >
+                        {n}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      disabled={safePage >= totalPages}
+                      onClick={() => {
+                        setPage((p) => Math.min(totalPages, p + 1));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="px-3.5 py-1.5 rounded-xl border border-[#173F2A]/20 bg-[#FAFBF6] text-xs font-bold text-[#173F2A] disabled:opacity-40"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

@@ -24,15 +24,22 @@ export function Badge({ children, variant = 'neutral', className = '' }) {
 export function getStatusVariant(status) {
   switch (status) {
     case 'Delivered':
+    case 'Collected':
     case 'Paid':
     case 'Active':
     case 'Completed':
+    case 'Approved':
       return 'green';
     case 'Confirmed':
     case 'Processing':
+    case 'Packed':
     case 'Shipped':
+    case 'Out for Delivery':
+    case 'Ready for Pickup':
       return 'blue';
     case 'Pending':
+    case 'COD Pending Confirmation':
+    case 'Pending Review':
     case 'Low Stock':
     case 'Refund Initiated':
       return 'gold';
@@ -40,7 +47,11 @@ export function getStatusVariant(status) {
     case 'Out of Stock':
     case 'Inactive':
     case 'Failed':
+    case 'Restricted':
+    case 'Suspended':
       return 'red';
+    case 'Draft':
+      return 'neutral';
     default:
       return 'neutral';
   }
