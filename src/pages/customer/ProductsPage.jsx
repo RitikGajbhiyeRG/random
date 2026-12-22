@@ -9,7 +9,7 @@ import { SmartSearchBar } from '../../components/ui/SmartSearchBar';
 import { filterAndRankProducts } from '../../utils/searchNlp';
 
 export function ProductsPage() {
-  const { products, categories, wishlist } = useApp();
+  const { products, categories, wishlist, currentUser } = useApp();
   const { t, language, getLocalized } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -17,26 +17,28 @@ export function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'all');
   const [maxPrice, setMaxPrice] = useState(4000);
   const [inStockOnly, setInStockOnly] = useState(false);
-  const [wishlistOnly, setWishlistOnly] = useState(searchParams.get('wishlist') === '1');
+  const [wishlistOnly, setWishlistOnly] = useState(
+    Boolean(currentUser) && searchParams.get('wishlist') === '1'
+  );
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
     setQuery(searchParams.get('q') || '');
-    setWishlistOnly(searchParams.get('wishlist') === '1');
+    setWishlistOnly(Boolean(currentUser) && searchParams.get('wishlist') === '1');
     const cat = searchParams.get('category');
     if (cat) setSelectedCategory(cat);
-  }, [searchParams]);
+  }, [searchParams, currentUser]);
 
   const { products: filteredProducts, correctedQuery } = useMemo(() => {
     const base = products.filter((p) => {
-      if (wishlistOnly && !wishlist.includes(p.id)) return false;
+      if (currentUser && wishlistOnly && !wishlist.includes(p.id)) return false;
       if (selectedCategory !== 'all' && p.categorySlug !== selectedCategory) return false;
       if (p.price > maxPrice) return false;
       if (inStockOnly && (!p.available || p.stock <= 0)) return false;
       return true;
     });
     return filterAndRankProducts(base, query);
-  }, [products, wishlist, wishlistOnly, selectedCategory, maxPrice, inStockOnly, query]);
+  }, [products, wishlist, wishlistOnly, selectedCategory, maxPrice, inStockOnly, query, currentUser]);
 
   const clearAll = () => {
     setQuery('');
@@ -145,20 +147,22 @@ export function ProductsPage() {
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setWishlistOnly((v) => !v)}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-colors border ${
-            wishlistOnly
-              ? 'bg-[#FAE9C6]/50 border-[#D99B35] text-[#173F2A]'
-              : 'bg-[#FCFCF8] border-[#173F2A]/10 text-[#4A5B51] hover:border-[#173F2A]/25'
-          }`}
-        >
-          <span>{t('wishlist')}</span>
-          <span className="px-2 py-0.5 rounded-full bg-white text-[#173F2A] text-[11px] font-extrabold">
-            {wishlist.length}
-          </span>
-        </button>
+        {currentUser && (
+          <button
+            type="button"
+            onClick={() => setWishlistOnly((v) => !v)}
+            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-colors border ${
+              wishlistOnly
+                ? 'bg-[#FAE9C6]/50 border-[#D99B35] text-[#173F2A]'
+                : 'bg-[#FCFCF8] border-[#173F2A]/10 text-[#4A5B51] hover:border-[#173F2A]/25'
+            }`}
+          >
+            <span>{t('wishlist')}</span>
+            <span className="px-2 py-0.5 rounded-full bg-white text-[#173F2A] text-[11px] font-extrabold">
+              {wishlist.length}
+            </span>
+          </button>
+        )}
       </div>
     </div>
   );

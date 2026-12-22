@@ -185,13 +185,17 @@ export function AppProvider({ children }) {
 
   const toggleWishlist = useCallback(
     (productId) => {
+      if (!currentUser) {
+        showToast('Please sign in to save items to your wishlist.', 'info');
+        return;
+      }
       setWishlist((prev) => {
         const exists = prev.includes(productId);
         showToast(exists ? 'Removed from wishlist' : 'Added to wishlist', exists ? 'info' : 'success');
         return exists ? prev.filter((id) => id !== productId) : [...prev, productId];
       });
     },
-    [showToast]
+    [showToast, currentUser]
   );
 
   // Cart Calculations

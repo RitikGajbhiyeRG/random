@@ -7,7 +7,7 @@ import { ImageWithFallback } from './ImageWithFallback';
 import { gsap, prefersReducedMotion } from '../../utils/gsap';
 
 export function ProductCard({ product, view = 'grid' }) {
-  const { addToCart, wishlist, toggleWishlist, cart } = useApp();
+  const { addToCart, wishlist, toggleWishlist, cart, currentUser } = useApp();
   const { t, getLocalized } = useLanguage();
   const heartRef = useRef(null);
   const addBtnRef = useRef(null);
@@ -78,19 +78,21 @@ export function ProductCard({ product, view = 'grid' }) {
                   </h3>
                 </Link>
               </div>
-              <button
-                ref={heartRef}
-                type="button"
-                onClick={handleToggleWishlist}
-                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors active:scale-90 ${
-                  isWishlisted
-                    ? 'bg-red-50 text-red-600'
-                    : 'bg-[#F3F5F4] text-[#4A5B51] hover:text-red-500'
-                }`}
-                aria-label="Toggle wishlist"
-              >
-                <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
-              </button>
+              {currentUser && (
+                <button
+                  ref={heartRef}
+                  type="button"
+                  onClick={handleToggleWishlist}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors active:scale-90 ${
+                    isWishlisted
+                      ? 'bg-red-50 text-red-600'
+                      : 'bg-[#F3F5F4] text-[#4A5B51] hover:text-red-500'
+                  }`}
+                  aria-label="Toggle wishlist"
+                >
+                  <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
+                </button>
+              )}
             </div>
             <p className="text-xs sm:text-sm text-[#4A5B51] mt-1.5 line-clamp-2">{product.description}</p>
           </div>
@@ -151,19 +153,21 @@ export function ProductCard({ product, view = 'grid' }) {
             -{discount}%
           </span>
         )}
-        <button
-          ref={heartRef}
-          type="button"
-          onClick={handleToggleWishlist}
-          className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm transition-colors active:scale-90 ${
-            isWishlisted
-              ? 'bg-red-500 text-white'
-              : 'bg-white/90 text-[#25332B] hover:bg-white hover:text-red-500'
-          }`}
-          aria-label="Toggle wishlist"
-        >
-          <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-current' : ''}`} />
-        </button>
+        {currentUser && (
+          <button
+            ref={heartRef}
+            type="button"
+            onClick={handleToggleWishlist}
+            className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm transition-colors active:scale-90 ${
+              isWishlisted
+                ? 'bg-red-500 text-white'
+                : 'bg-white/90 text-[#25332B] hover:bg-white hover:text-red-500'
+            }`}
+            aria-label="Toggle wishlist"
+          >
+            <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-current' : ''}`} />
+          </button>
+        )}
         {isOut && (
           <div className="absolute inset-0 bg-[#0B1F15]/45 flex items-center justify-center">
             <span className="bg-white text-red-700 text-[11px] font-bold px-2.5 py-1 rounded-full">

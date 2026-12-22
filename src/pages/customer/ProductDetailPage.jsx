@@ -22,7 +22,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 export function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { products, addToCart, wishlist, toggleWishlist, settings } = useApp();
+  const { products, addToCart, wishlist, toggleWishlist, settings, currentUser } = useApp();
   const { t, getLocalized } = useLanguage();
 
   const product = products.find((p) => p.id === id);
@@ -226,18 +226,20 @@ export function ProductDetailPage() {
                 {t('buyNow')}
               </button>
 
-              <button
-                type="button"
-                onClick={() => toggleWishlist(product.id)}
-                className={`p-3.5 rounded-xl border transition-colors ${
-                  isWishlisted
-                    ? 'bg-red-50 border-red-200 text-red-600'
-                    : 'border-[#173F2A]/20 text-[#25332B] hover:bg-[#F5F3E9]'
-                }`}
-                aria-label="Wishlist"
-              >
-                <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-current' : ''}`} />
-              </button>
+              {currentUser && (
+                <button
+                  type="button"
+                  onClick={() => toggleWishlist(product.id)}
+                  className={`p-3.5 rounded-xl border transition-colors ${
+                    isWishlisted
+                      ? 'bg-red-50 border-red-200 text-red-600'
+                      : 'border-[#173F2A]/20 text-[#25332B] hover:bg-[#F5F3E9]'
+                  }`}
+                  aria-label="Wishlist"
+                >
+                  <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-current' : ''}`} />
+                </button>
+              )}
 
               <a
                 href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(

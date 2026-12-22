@@ -245,20 +245,22 @@ export function CustomerLayout() {
                 )}
               </div>
 
-              {/* Wishlist Icon */}
-              <Link
-                to="/products?wishlist=1"
-                className="relative hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#173F2A]/15 bg-white hover:bg-[#F3F5F4] text-[#173F2A] transition-colors"
-                title={t('wishlist')}
-                aria-label={t('wishlist')}
-              >
-                <Heart className="w-[18px] h-[18px]" />
-                {wishlist.length > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#D99B35] text-white text-[10px] font-bold flex items-center justify-center leading-none">
-                    {wishlist.length}
-                  </span>
-                )}
-              </Link>
+              {/* Wishlist Icon (only when signed in) */}
+              {currentUser && (
+                <Link
+                  to="/products?wishlist=1"
+                  className="relative hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#173F2A]/15 bg-white hover:bg-[#F3F5F4] text-[#173F2A] transition-colors"
+                  title={t('wishlist')}
+                  aria-label={t('wishlist')}
+                >
+                  <Heart className="w-[18px] h-[18px]" />
+                  {wishlist.length > 0 && (
+                    <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#D99B35] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+                      {wishlist.length}
+                    </span>
+                  )}
+                </Link>
+              )}
 
               {/* Customer Account / Login Icon */}
               <Link
