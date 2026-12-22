@@ -203,12 +203,15 @@ export function HomePage() {
 
               <h1
                 data-hero="title"
-                className="font-serif text-[40px] sm:text-5xl lg:text-[52px] font-semibold tracking-[-0.02em] leading-[1.06] text-white drop-shadow-md"
+                className="font-serif text-[40px] sm:text-5xl lg:text-[52px] font-semibold tracking-[-0.02em] leading-[1.06] sm:leading-[1.12] text-white drop-shadow-md"
               >
                 {t('heroTitle')
                   .split(' ')
-                  .map((word, idx) => (
-                    <span key={`${word}-${idx}`} className="block">
+                  .map((word, idx, arr) => (
+                    <span
+                      key={`${word}-${idx}`}
+                      className={`block sm:inline ${idx < arr.length - 1 ? 'sm:mr-3' : ''}`}
+                    >
                       {word}
                     </span>
                   ))}
