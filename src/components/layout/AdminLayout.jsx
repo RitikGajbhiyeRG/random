@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, Outlet, Link } from 'react-router-dom';
+import { NavLink, Outlet, Link, Navigate, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Package,
@@ -18,6 +18,7 @@ import {
   X,
   ArrowLeft,
   Globe,
+  LogOut,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useApp } from '../../context/AppContext';
@@ -25,7 +26,17 @@ import { useApp } from '../../context/AppContext';
 export function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { language, setLanguage, t, LANGUAGES } = useLanguage();
-  const { settings, orders, products } = useApp();
+  const { settings, orders, products, adminToken, adminLogout } = useApp();
+  const navigate = useNavigate();
+
+  if (!adminToken) {
+    return <Navigate to="/admin/login" replace />;
+  }
+
+  const handleLogout = () => {
+    adminLogout();
+    navigate('/admin/login', { replace: true });
+  };
 
   const pendingOrdersCount = orders.filter((o) => o.orderStatus === 'Pending').length;
   const lowStockCount = products.filter((p) => p.stock <= 10).length;
@@ -99,7 +110,15 @@ export function AdminLayout() {
         })}
       </nav>
 
-      <div className="p-4 border-t border-white/10">
+      <div className="p-4 border-t border-white/10 space-y-2">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 text-sm font-semibold text-[#FAE9C6] hover:text-white transition-colors"
+        >
+          <LogOut className="w-4 h-4" />
+          Sign Out
+        </button>
         <Link
           to="/"
           className="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold text-white transition-colors"

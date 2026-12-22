@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link, Navigate } from 'react-router-dom';
-import { Lock, Mail, Eye, EyeOff, Sprout, ArrowLeft } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import advikLogo from '../../assets/advik-logo.png';
 

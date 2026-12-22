@@ -20,6 +20,7 @@ import { LegalPage } from './pages/customer/LegalPage';
 import { AdvisoryPage } from './pages/customer/AdvisoryPage';
 
 import { AdminLayout } from './components/layout/AdminLayout';
+import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { AdminProducts } from './pages/admin/AdminProducts';
 import { AdminCategories } from './pages/admin/AdminCategories';
@@ -56,7 +57,8 @@ export function App() {
               <Route path="/terms" element={<LegalPage type="terms" />} />
             </Route>
 
-            {/* Admin Dashboard */}
+            {/* Admin Login & Protected Dashboard */}
+            <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
               <Route path="products" element={<AdminProducts />} />

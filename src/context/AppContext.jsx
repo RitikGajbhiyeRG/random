@@ -69,6 +69,13 @@ export function AppProvider({ children }) {
   const [khataAccounts, setKhataAccounts] = useState(saved?.khataAccounts || initialKhataAccounts);
   const [savedAddresses, setSavedAddresses] = useState(saved?.savedAddresses || initialSavedAddresses);
   const [currentUser, setCurrentUser] = useState(saved?.currentUser || null);
+  const [adminToken, setAdminToken] = useState(() => {
+    try {
+      return localStorage.getItem('akk_admin_token') || null;
+    } catch {
+      return null;
+    }
+  });
   const [appliedCoupon, setAppliedCoupon] = useState(null);
 
   const [toasts, setToasts] = useState([]);
@@ -650,6 +657,69 @@ export function AppProvider({ children }) {
     showToast('Signed out of your account.', 'info');
   }, [showToast]);
 
+  const adminLogin = useCallback(
+    async (email, password) => {
+      const cleanEmail = (email || '').trim().toLowerCase();
+      const expectedEmail = (settings?.adminEmail || 'advik@advikkrushikendra.in').toLowerCase();
+
+      // Try real backend auth first when an actual JSON API is reachable
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: cleanEmail, password }),
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const data = await res.json();
+          if (res.ok && data?.token) {
+            setAdminToken(data.token);
+            try {
+              localStorage.setItem('akk_admin_token', data.token);
+            } catch {
+              // ignore storage errors
+            }
+            showToast('Signed in to Admin Panel!', 'success');
+            return true;
+          }
+          showToast(data?.message || 'Invalid admin email or password.', 'error');
+          return false;
+        }
+      } catch {
+        // Backend unreachable (e.g. static Netlify preview) — fall back to demo credentials
+      }
+
+      if (
+        (cleanEmail === expectedEmail || cleanEmail === 'advik@advikkrushikendra.in') &&
+        password === 'admin123'
+      ) {
+        const demoToken = `demo-admin-${Date.now()}`;
+        setAdminToken(demoToken);
+        try {
+          localStorage.setItem('akk_admin_token', demoToken);
+        } catch {
+          // ignore storage errors
+        }
+        showToast('Signed in to Admin Panel!', 'success');
+        return true;
+      }
+
+      showToast('Invalid admin email or password.', 'error');
+      return false;
+    },
+    [settings?.adminEmail, showToast]
+  );
+
+  const adminLogout = useCallback(() => {
+    setAdminToken(null);
+    try {
+      localStorage.removeItem('akk_admin_token');
+    } catch {
+      // ignore storage errors
+    }
+    showToast('Signed out of Admin Panel.', 'info');
+  }, [showToast]);
+
   const value = {
     products,
     categories,
@@ -701,6 +771,9 @@ export function AppProvider({ children }) {
     currentUser,
     loginUser,
     logoutUser,
+    adminToken,
+    adminLogin,
+    adminLogout,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
