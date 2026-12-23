@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://advikkrushikendra.in/sitemap.xml
+Sitemap: https://advikkrushi.com/sitemap.xml
