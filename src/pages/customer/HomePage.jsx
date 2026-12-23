@@ -9,6 +9,10 @@ import {
   MapPin,
   Phone,
   Star,
+  Layers,
+  FileBadge2,
+  PackageCheck,
+  ReceiptText,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -167,8 +171,8 @@ export function HomePage() {
     activeShelf === 'featured'
       ? featuredProducts
       : activeShelf === 'bestSellers'
-      ? bestSellers
-      : newArrivals;
+        ? bestSellers
+        : newArrivals;
 
   return (
     <div ref={pageRef} className="pb-10">
@@ -371,183 +375,381 @@ export function HomePage() {
       {/* Unified Product Showcase — Featured & Best Sellers tabs (Warm Harvest-Cream Band) */}
       <section ref={shelfGridRef} className="bg-[#F4EDE0] border-y border-[#D99B35]/20 py-12 sm:py-14 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div data-reveal="" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#D99B35]">
-              {activeShelf === 'featured'
-                ? language === 'mr'
-                  ? 'कृषी तज्ज्ञांनी सुचवलेले'
-                  : language === 'hi'
-                  ? 'कृषि विशेषज्ञों द्वारा सुझाए गए'
-                  : 'Agronomist Recommended'
-                : activeShelf === 'bestSellers'
-                ? language === 'mr'
-                  ? 'या महिन्यात सर्वाधिक मागणी'
-                  : language === 'hi'
-                  ? 'इस महीने सर्वाधिक ऑर्डर'
-                  : 'Most Ordered This Month'
-                : language === 'mr'
-                ? 'नवीन दाखल झालेले'
-                : language === 'hi'
-                ? 'नए कृषि उत्पाद'
-                : 'Freshly Added Stock'}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#173F2A] mt-1">
-              {activeShelf === 'featured'
-                ? t('featuredProducts')
-                : activeShelf === 'bestSellers'
-                ? t('bestSellers')
-                : language === 'mr'
-                ? 'नवीन उत्पादने'
-                : language === 'hi'
-                ? 'नए उत्पाद'
-                : 'New Arrivals'}
-            </h2>
-          </div>
+          <div data-reveal="" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#D99B35]">
+                {activeShelf === 'featured'
+                  ? language === 'mr'
+                    ? 'कृषी तज्ज्ञांनी सुचवलेले'
+                    : language === 'hi'
+                      ? 'कृषि विशेषज्ञों द्वारा सुझाए गए'
+                      : 'Agronomist Recommended'
+                  : activeShelf === 'bestSellers'
+                    ? language === 'mr'
+                      ? 'या महिन्यात सर्वाधिक मागणी'
+                      : language === 'hi'
+                        ? 'इस महीने सर्वाधिक ऑर्डर'
+                        : 'Most Ordered This Month'
+                    : language === 'mr'
+                      ? 'नवीन दाखल झालेले'
+                      : language === 'hi'
+                        ? 'नए कृषि उत्पाद'
+                        : 'Freshly Added Stock'}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#173F2A] mt-1">
+                {activeShelf === 'featured'
+                  ? t('featuredProducts')
+                  : activeShelf === 'bestSellers'
+                    ? t('bestSellers')
+                    : language === 'mr'
+                      ? 'नवीन उत्पादने'
+                      : language === 'hi'
+                        ? 'नए उत्पाद'
+                        : 'New Arrivals'}
+              </h2>
+            </div>
 
-          <div
-            role="tablist"
-            aria-label="Product showcase"
-            className="inline-flex self-start sm:self-auto items-center bg-[#E7DCC6] border border-[#D99B35]/25 rounded-full p-1 gap-0.5 overflow-x-auto max-w-full"
-          >
-            {[
-              {
-                id: 'featured',
-                label: language === 'mr' ? 'खास उत्पादने' : language === 'hi' ? 'खास उत्पाद' : 'Featured',
-              },
-              {
-                id: 'bestSellers',
-                label: language === 'mr' ? 'बेस्ट सेलर' : language === 'hi' ? 'बेस्ट सेलर' : 'Best Sellers',
-              },
-              {
-                id: 'newArrivals',
-                label: language === 'mr' ? 'नवीन' : language === 'hi' ? 'नए उत्पाद' : 'New Arrivals',
-              },
-            ].map((tab) => {
-              const active = activeShelf === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveShelf(tab.id)}
-                  className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${
-                    active
+            <div
+              role="tablist"
+              aria-label="Product showcase"
+              className="inline-flex self-start sm:self-auto items-center bg-[#E7DCC6] border border-[#D99B35]/25 rounded-full p-1 gap-0.5 overflow-x-auto max-w-full"
+            >
+              {[
+                {
+                  id: 'featured',
+                  label: language === 'mr' ? 'खास उत्पादने' : language === 'hi' ? 'खास उत्पाद' : 'Featured',
+                },
+                {
+                  id: 'bestSellers',
+                  label: language === 'mr' ? 'बेस्ट सेलर' : language === 'hi' ? 'बेस्ट सेलर' : 'Best Sellers',
+                },
+                {
+                  id: 'newArrivals',
+                  label: language === 'mr' ? 'नवीन' : language === 'hi' ? 'नए उत्पाद' : 'New Arrivals',
+                },
+              ].map((tab) => {
+                const active = activeShelf === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveShelf(tab.id)}
+                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${active
                       ? 'bg-[#173F2A] text-white shadow-sm'
                       : 'text-[#4A5B51] hover:text-[#173F2A]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-5 gap-y-7 sm:gap-y-8">
-          {shelfProducts.map((product, idx) => (
-            <div
-              key={`${activeShelf}-${product.id}`}
-              data-shelf-card=""
-              className={idx >= 4 ? 'hidden lg:flex lg:flex-col h-full' : 'flex flex-col h-full'}
-            >
-              <ProductCard product={product} showBuyNow />
+                      }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          </div>
 
-        <div className="mt-8 text-center">
-          <Link
-            to="/products"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#173F2A]/20 bg-[#FCFDF9] hover:bg-[#173F2A] text-[#173F2A] hover:text-white text-sm font-semibold shadow-card transition-colors"
-          >
-            {t('viewAll')} {t('navProducts')}
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-5 gap-y-7 sm:gap-y-8">
+            {shelfProducts.map((product, idx) => (
+              <div
+                key={`${activeShelf}-${product.id}`}
+                data-shelf-card=""
+                className={idx >= 4 ? 'hidden lg:flex lg:flex-col h-full' : 'flex flex-col h-full'}
+              >
+                <ProductCard product={product} showBuyNow />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#173F2A]/20 bg-[#FCFDF9] hover:bg-[#173F2A] text-[#173F2A] hover:text-white text-sm font-semibold shadow-card transition-colors"
+            >
+              {t('viewAll')} {t('navProducts')}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Why Choose Our Krushi Kendra — Soft Sage-Mint Band + Pastel Cards */}
       <section className="bg-[#DAE8D4]/75 border-b border-[#173F2A]/10 py-12 sm:py-14 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div data-reveal="" className="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
-          <h2 className="text-xl sm:text-3xl font-extrabold text-[#173F2A] leading-snug">
-            {t('whyChooseTitle')}
-          </h2>
-        </div>
-        <div data-stagger="" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
-          {[
-            {
-              icon: ShieldCheck,
-              cardCls: 'bg-[#F3F9F2] border-[#173F2A]/15',
-              iconCls: 'bg-[#D6EBD8] text-[#173F2A]',
-              title: language === 'mr' ? '१००% अस्सल उत्पादने' : language === 'hi' ? '100% असली उत्पाद' : '100% Authentic',
-              desc:
-                language === 'mr'
-                  ? 'बॅच व एक्सपायरी खात्री असलेला अधिकृत माल.'
-                  : language === 'hi'
-                  ? 'बैच और एक्सपायरी जांच वाला अधिकृत माल।'
-                  : 'Authorized depots with verified batch & expiry dates.',
-            },
-            {
-              icon: Sprout,
-              cardCls: 'bg-[#FDF6E6] border-[#D99B35]/25',
-              iconCls: 'bg-[#F7E6BC] text-[#926015]',
-              title: language === 'mr' ? 'तज्ज्ञ कृषी सल्ला' : language === 'hi' ? 'विशेषज्ञ कृषि सलाह' : 'Expert Advice',
-              desc:
-                language === 'mr'
-                  ? 'B.Sc. Agri टीमकडून अचूक डोस मार्गदर्शन.'
-                  : language === 'hi'
-                  ? 'B.Sc. Agri टीम से सटीक खुराक मार्गदर्शन।'
-                  : 'Dosage & crop stage guidance from B.Sc. Agri team.',
-            },
-            {
-              icon: Truck,
-              cardCls: 'bg-[#EDF7F6] border-[#2E754D]/20',
-              iconCls: 'bg-[#D2EAE6] text-[#1B5E54]',
-              title: language === 'mr' ? 'जलद घरपोच डिलिव्हरी' : language === 'hi' ? 'तेज़ डिलीवरी' : 'Fast Delivery',
-              desc:
-                language === 'mr'
-                  ? 'शेताच्या बांधावर किंवा दुकानातून त्वरित पिकअप.'
-                  : language === 'hi'
-                  ? 'खेत तक डिलीवरी और दुकान से तुरंत पिकअप।'
-                  : 'Village & farm-gate dispatch plus counter pickup.',
-            },
-            {
-              icon: Award,
-              cardCls: 'bg-[#F4F9EA] border-[#4F966D]/20',
-              iconCls: 'bg-[#E1EECB] text-[#3B6221]',
-              title: language === 'mr' ? 'योग्य व पारदर्शक दर' : language === 'hi' ? 'उचित व पारदर्शी दरें' : 'Fair Pricing',
-              desc:
-                language === 'mr'
-                  ? 'MRP पेक्षा कमी दर व पक्के GST बिल.'
-                  : language === 'hi'
-                  ? 'MRP से कम कीमत और पक्का GST बिल।'
-                  : 'Below-MRP discounts with proper GST billing.',
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                data-stagger-item=""
-                className={`rounded-2xl p-3.5 sm:p-5 border shadow-card hover:shadow-card-hover transition-all duration-300 md:hover:-translate-y-1 ${item.cardCls}`}
-              >
-                <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center mb-2.5 sm:mb-3.5 ${item.iconCls}`}>
-                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+          <div data-reveal="" className="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
+            <h2 className="text-xl sm:text-3xl font-extrabold text-[#173F2A] leading-snug">
+              {t('whyChooseTitle')}
+            </h2>
+          </div>
+          <div data-stagger="" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
+            {[
+              {
+                icon: ShieldCheck,
+                cardCls: 'bg-[#F3F9F2] border-[#173F2A]/15',
+                iconCls: 'bg-[#D6EBD8] text-[#173F2A]',
+                title: language === 'mr' ? '१००% अस्सल उत्पादने' : language === 'hi' ? '100% असली उत्पाद' : '100% Authentic',
+                desc:
+                  language === 'mr'
+                    ? 'बॅच व एक्सपायरी खात्री असलेला अधिकृत माल.'
+                    : language === 'hi'
+                      ? 'बैच और एक्सपायरी जांच वाला अधिकृत माल।'
+                      : 'Authorized depots with verified batch & expiry dates.',
+              },
+              {
+                icon: Sprout,
+                cardCls: 'bg-[#FDF6E6] border-[#D99B35]/25',
+                iconCls: 'bg-[#F7E6BC] text-[#926015]',
+                title: language === 'mr' ? 'तज्ज्ञ कृषी सल्ला' : language === 'hi' ? 'विशेषज्ञ कृषि सलाह' : 'Expert Advice',
+                desc:
+                  language === 'mr'
+                    ? 'B.Sc. Agri टीमकडून अचूक डोस मार्गदर्शन.'
+                    : language === 'hi'
+                      ? 'B.Sc. Agri टीम से सटीक खुराक मार्गदर्शन।'
+                      : 'Dosage & crop stage guidance from B.Sc. Agri team.',
+              },
+              {
+                icon: Truck,
+                cardCls: 'bg-[#EDF7F6] border-[#2E754D]/20',
+                iconCls: 'bg-[#D2EAE6] text-[#1B5E54]',
+                title: language === 'mr' ? 'जलद घरपोच डिलिव्हरी' : language === 'hi' ? 'तेज़ डिलीवरी' : 'Fast Delivery',
+                desc:
+                  language === 'mr'
+                    ? 'शेताच्या बांधावर किंवा दुकानातून त्वरित पिकअप.'
+                    : language === 'hi'
+                      ? 'खेत तक डिलीवरी और दुकान से तुरंत पिकअप।'
+                      : 'Village & farm-gate dispatch plus counter pickup.',
+              },
+              {
+                icon: Award,
+                cardCls: 'bg-[#F4F9EA] border-[#4F966D]/20',
+                iconCls: 'bg-[#E1EECB] text-[#3B6221]',
+                title: language === 'mr' ? 'योग्य व पारदर्शक दर' : language === 'hi' ? 'उचित व पारदर्शी दरें' : 'Fair Pricing',
+                desc:
+                  language === 'mr'
+                    ? 'MRP पेक्षा कमी दर व पक्के GST बिल.'
+                    : language === 'hi'
+                      ? 'MRP से कम कीमत और पक्का GST बिल।'
+                      : 'Below-MRP discounts with proper GST billing.',
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  data-stagger-item=""
+                  className={`rounded-2xl p-3.5 sm:p-5 border shadow-card hover:shadow-card-hover transition-all duration-300 md:hover:-translate-y-1 ${item.cardCls}`}
+                >
+                  <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center mb-2.5 sm:mb-3.5 ${item.iconCls}`}>
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </div>
+                  <h3 className="text-[13px] sm:text-base font-bold text-[#173F2A] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-[11px] sm:text-[13px] text-[#4A5B51] mt-1 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
+                    {item.desc}
+                  </p>
                 </div>
-                <h3 className="text-[13px] sm:text-base font-bold text-[#173F2A] leading-snug">
-                  {item.title}
-                </h3>
-                <p className="text-[11px] sm:text-[13px] text-[#4A5B51] mt-1 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
-                  {item.desc}
-                </p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
+      </section>
+
+      {/* Product Standards & USPs — Focused on What's Inside Every Pack */}
+      <section className="bg-[#FAF5E9] border-b border-[#D99B35]/20 py-12 sm:py-14 lg:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-reveal="" className="max-w-2xl mb-6 sm:mb-9">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D99B35]">
+              {language === 'mr'
+                ? 'उत्पादन दर्जा व वैशिष्ट्ये'
+                : language === 'hi'
+                ? 'उत्पाद मानक व विशेषताएँ'
+                : 'Product Standards & USPs'}
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#173F2A] leading-tight mt-1">
+              {language === 'mr'
+                ? 'प्रत्येक उत्पादन शेतकरी-योग्य का आहे?'
+                : language === 'hi'
+                ? 'हर पैक खेती के लिए भरोसेमंद क्यों है?'
+                : 'What Makes Every Pack Farm-Ready'}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#4A5B51] mt-2 leading-relaxed">
+              {language === 'mr'
+                ? 'पॅक साईझ पर्याय, अधिकृत रजिस्ट्रेशन माहिती, ताजा बॅच स्टॉक आणि पारदर्शक GST बिल — प्रत्येक उत्पादनावर उपलब्ध.'
+                : language === 'hi'
+                ? 'पैक साइज विकल्प, अधिकृत लाइसेंस विवरण, ताज़ा बैच स्टॉक और पारदर्शी GST बिल — हर उत्पाद पर उपलब्ध।'
+                : 'Flexible pack sizes, verified regulatory labels, batch-fresh inventory, and clear GST slabs on every item we stock.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+            {/* Left: Authorized Brands & Product Snapshot Card */}
+            <div
+              data-reveal=""
+              className="lg:col-span-5 rounded-3xl bg-[#173F2A] text-white p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-card border border-[#D99B35]/20"
+            >
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { value: `${categories.length} Categories`, label: language === 'mr' ? 'संपूर्ण कृषी श्रेणी' : language === 'hi' ? 'संपूर्ण कृषि श्रेणी' : 'Full Input Range' },
+                    { value: `${products.length}+ SKUs`, label: language === 'mr' ? 'तपासलेले उत्पादने' : language === 'hi' ? 'सत्यापित उत्पाद' : 'Verified Products' },
+                    { value: '0% – 18%', label: language === 'mr' ? 'स्पष्ट GST दर' : language === 'hi' ? 'स्पष्ट GST दरें' : 'Clear Tax Slabs' },
+                    { value: '₹0 Pickup', label: language === 'mr' ? 'काउंटर पिकअप मोफत' : language === 'hi' ? 'मुफ्त काउंटर पिकअप' : 'APMC Counter Free' },
+                  ].map((stat) => (
+                    <div
+                      key={stat.value}
+                      className="rounded-2xl bg-white/10 border border-white/15 px-3.5 py-3"
+                    >
+                      <div className="text-base sm:text-lg font-extrabold text-[#FAE9C6] leading-tight">
+                        {stat.value}
+                      </div>
+                      <div className="text-[11px] text-[#D5E6DB] mt-0.5">{stat.label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#EBB95A] mb-2.5">
+                    {language === 'mr'
+                      ? 'अधिकृत भागीदार ब्रँड्स'
+                      : language === 'hi'
+                      ? 'अधिकृत भागीदार ब्रांड्स'
+                      : 'Authorized Partner Brands'}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {['Mahadhan', 'Bayer', 'Syngenta', 'FMC', 'IFFCO', 'Coromandel', 'BASF', 'UPL', 'Mahyco', 'Yara'].map((brand) => (
+                      <span
+                        key={brand}
+                        className="text-[11px] font-semibold text-[#F5F3E9] bg-[#0F2B1D] border border-white/15 px-2.5 py-1 rounded-full"
+                      >
+                        {brand}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15">
+                <span className="text-xs text-[#D5E6DB]">
+                  {language === 'mr'
+                    ? 'अस्सल सील व बॅच नंबरसह'
+                    : language === 'hi'
+                    ? 'असली सील व बैच नंबर सहित'
+                    : 'Sealed packs with batch tracking'}
+                </span>
+                <Link
+                  to="/products"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D99B35] hover:bg-[#EBB95A] text-[#0B1F15] text-xs font-extrabold transition-colors shrink-0"
+                >
+                  {language === 'mr' ? 'सर्व उत्पादने पहा' : language === 'hi' ? 'सभी उत्पाद देखें' : 'Browse Catalog'}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: 4 Concrete Product-Level USPs */}
+            <div data-stagger="" className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+              {[
+                {
+                  icon: Layers,
+                  badge: language === 'mr' ? 'पॅक पर्याय' : language === 'hi' ? 'पैक विकल्प' : 'Variants',
+                  cardCls: 'bg-[#FCFDF9] border-[#173F2A]/15',
+                  iconCls: 'bg-[#D6EBD8] text-[#173F2A]',
+                  title:
+                    language === 'mr'
+                      ? 'प्रत्येक एकरासाठी योग्य पॅक साईझ'
+                      : language === 'hi'
+                      ? 'हर एकड़ के लिए सही पैक साइज'
+                      : 'Multi-Pack Flexibility',
+                  desc:
+                    language === 'mr'
+                      ? 'लहान चाचणी पॅक (250 ml / 500 g) ते मोठ्या शेतीच्या गोण्या (25 kg / 50 kg) — एकाच पेजवर किंमत, SKU आणि स्टॉक तपासा.'
+                      : language === 'hi'
+                      ? 'छोटे ट्रायल पैक (250 ml / 500 g) से बड़े बैग (25 kg / 50 kg) तक — एक ही पेज पर लाइव कीमत, SKU और स्टॉक देखें।'
+                      : 'Switch between trial pouches (250 ml / 500 g) and bulk sacks (25 kg / 50 kg) with live SKU, MRP, discount, and stock updates.',
+                },
+                {
+                  icon: FileBadge2,
+                  badge: language === 'mr' ? 'नोंदणीकृत' : language === 'hi' ? 'प्रमाणित' : 'Compliance',
+                  cardCls: 'bg-[#FDF8EC] border-[#D99B35]/25',
+                  iconCls: 'bg-[#F7E6BC] text-[#926015]',
+                  title:
+                    language === 'mr'
+                      ? 'CIB&RC व FCO लेबल पडताळणी'
+                      : language === 'hi'
+                      ? 'CIB&RC व FCO लेबल जांच'
+                      : 'Verified Label & License Data',
+                  desc:
+                    language === 'mr'
+                      ? 'उत्पादनावर उत्पादक कंपनी, लायसन्स नंबर, बॅच कोड, एक्सपायरी तारीख आणि सुरक्षिततेची सूचना तपासल्यानंतरच ते उपलब्ध होते.'
+                      : language === 'hi'
+                      ? 'हर उत्पाद पर निर्माता कंपनी, लाइसेंस नंबर, बैच कोड, एक्सपायरी तिथि और सुरक्षा चेतावनी सत्यापित होने के बाद ही बिक्री हेतु दिखती है।'
+                      : 'Every medicine and fertilizer lists manufacturer details, license/registration number, batch code, expiry date, and safety warnings.',
+                },
+                {
+                  icon: PackageCheck,
+                  badge: language === 'mr' ? 'ताजा स्टॉक' : language === 'hi' ? 'ताज़ा स्टॉक' : 'Fresh Lots',
+                  cardCls: 'bg-[#EFF7F5] border-[#2E754D]/20',
+                  iconCls: 'bg-[#D2EAE6] text-[#1B5E54]',
+                  title:
+                    language === 'mr'
+                      ? 'ताज्या बॅचचा सीलबंद माल'
+                      : language === 'hi'
+                      ? 'ताज़े बैच का सीलबंद माल'
+                      : 'Batch-Fresh Sealed Packs',
+                  desc:
+                    language === 'mr'
+                      ? 'जुना किंवा एक्सपायरी जवळचा माल नाही — कंपनीच्या अस्सल सीलसह आणि थेट नोंदवलेल्या स्टॉक मोजणीसह डिस्पॅच.'
+                      : language === 'hi'
+                      ? 'पुराना या एक्सपायरी के करीब माल नहीं — कंपनी सील और लाइव इन्वेंटरी ट्रैकिंग के साथ भरोसेमंद डिस्पैच।'
+                      : 'Zero near-expiry clearance lots — direct depot restocking keeps seeds at high germination and chemicals at full potency.',
+                },
+                {
+                  icon: ReceiptText,
+                  badge: language === 'mr' ? 'GST बिलिंग' : language === 'hi' ? 'GST बिलिंग' : 'Tax Clarity',
+                  cardCls: 'bg-[#F3F8EA] border-[#4F966D]/20',
+                  iconCls: 'bg-[#E1EECB] text-[#3B6221]',
+                  title:
+                    language === 'mr'
+                      ? 'HSN कोडसह पारदर्शक GST बिल'
+                      : language === 'hi'
+                      ? 'HSN कोड सहित पारदर्शी GST बिल'
+                      : 'Itemized HSN & GST Invoices',
+                  desc:
+                    language === 'mr'
+                      ? 'बियाणे करमुक्त (0%), खते (5%), सूक्ष्म अन्नद्रव्ये (12%) व औषधे (18%) — प्रत्येक ऑर्डरवर CGST/SGST किंवा IGST बिल डाउनलोड करा.'
+                      : language === 'hi'
+                      ? 'बीज कर-मुक्त (0%), उर्वरक (5%), सूक्ष्म तत्व (12%) व दवाइयाँ (18%) — हर ऑर्डर पर CGST/SGST या IGST बिल उपलब्ध।'
+                      : 'Seeds exempt (0%), fertilizers (5%), micronutrients (12%), crop care (18%) — exact CGST/SGST or IGST itemized on every invoice.',
+                },
+              ].map((usp) => {
+                const Icon = usp.icon;
+                return (
+                  <div
+                    key={usp.title}
+                    data-stagger-item=""
+                    className={`rounded-2xl p-4 sm:p-5 border shadow-card hover:shadow-card-hover transition-all duration-300 md:hover:-translate-y-0.5 flex flex-col justify-between gap-2.5 ${usp.cardCls}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${usp.iconCls}`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 text-[#173F2A] border border-[#173F2A]/10">
+                        {usp.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-sm sm:text-[15px] font-extrabold text-[#173F2A] leading-snug">
+                        {usp.title}
+                      </h3>
+                      <p className="text-xs sm:text-[13px] text-[#4A5B51] mt-1 leading-relaxed">
+                        {usp.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -596,45 +798,40 @@ export function HomePage() {
                 <div
                   key={item.name}
                   data-stagger-item=""
-                  className={`relative max-w-[92%] sm:max-w-[82%] lg:max-w-[78%] p-4 sm:p-5 shadow-card transition-transform duration-300 md:hover:-translate-y-0.5 ${
-                    isRight
-                      ? 'self-end bg-[#173F2A] text-[#F5F3E9] rounded-tl-[22px] rounded-tr-none rounded-b-[22px]'
-                      : 'self-start bg-white text-[#25332B] border border-[#173F2A]/10 rounded-tl-none rounded-tr-[22px] rounded-b-[22px]'
-                  }`}
+                  className={`relative max-w-[92%] sm:max-w-[82%] lg:max-w-[78%] p-4 sm:p-5 shadow-card transition-transform duration-300 md:hover:-translate-y-0.5 ${isRight
+                    ? 'self-end bg-[#173F2A] text-[#F5F3E9] rounded-tl-[22px] rounded-tr-none rounded-b-[22px]'
+                    : 'self-start bg-white text-[#25332B] border border-[#173F2A]/10 rounded-tl-none rounded-tr-[22px] rounded-b-[22px]'
+                    }`}
                 >
                   {/* Speech Bubble Corner Tail */}
                   <span
                     aria-hidden="true"
-                    className={`absolute top-0 w-0 h-0 border-solid ${
-                      isRight
-                        ? '-right-2.5 border-t-[14px] border-r-[12px] border-t-[#173F2A] border-r-transparent'
-                        : '-left-2.5 border-t-[14px] border-l-[12px] border-t-white border-l-transparent'
-                    }`}
+                    className={`absolute top-0 w-0 h-0 border-solid ${isRight
+                      ? '-right-2.5 border-t-[14px] border-r-[12px] border-t-[#173F2A] border-r-transparent'
+                      : '-left-2.5 border-t-[14px] border-l-[12px] border-t-white border-l-transparent'
+                      }`}
                   />
 
                   <div className="flex items-center justify-between gap-3 mb-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
-                        className={`w-8 h-8 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 ${
-                          isRight
-                            ? 'bg-[#D99B35] text-[#0B1F15]'
-                            : 'bg-[#EEF5F0] text-[#173F2A]'
-                        }`}
+                        className={`w-8 h-8 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 ${isRight
+                          ? 'bg-[#D99B35] text-[#0B1F15]'
+                          : 'bg-[#EEF5F0] text-[#173F2A]'
+                          }`}
                       >
                         {initials}
                       </span>
                       <div className="min-w-0">
                         <p
-                          className={`text-xs sm:text-sm font-bold truncate ${
-                            isRight ? 'text-white' : 'text-[#173F2A]'
-                          }`}
+                          className={`text-xs sm:text-sm font-bold truncate ${isRight ? 'text-white' : 'text-[#173F2A]'
+                            }`}
                         >
                           {item.name}
                         </p>
                         <p
-                          className={`text-[10px] sm:text-[11px] truncate ${
-                            isRight ? 'text-[#D5E6DB]' : 'text-[#6B7D72]'
-                          }`}
+                          className={`text-[10px] sm:text-[11px] truncate ${isRight ? 'text-[#D5E6DB]' : 'text-[#6B7D72]'
+                            }`}
                         >
                           {item.location} • {item.crop}
                         </p>
@@ -648,9 +845,8 @@ export function HomePage() {
                   </div>
 
                   <p
-                    className={`text-[13px] sm:text-sm leading-relaxed ${
-                      isRight ? 'text-[#F5F3E9]' : 'text-[#25332B]'
-                    }`}
+                    className={`text-[13px] sm:text-sm leading-relaxed ${isRight ? 'text-[#F5F3E9]' : 'text-[#25332B]'
+                      }`}
                   >
                     “{item.quote}”
                   </p>
